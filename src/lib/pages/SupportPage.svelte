@@ -20,19 +20,19 @@
     <li class="bezel">
       <h2>GitHub Sponsors</h2>
       <p>{t('sup.sponsors')}</p>
-      <a class="button" href={SPONSORS_URL} rel="noopener">{t('sup.sponsorsCta')}</a>
+      <a class="button" href={SPONSORS_URL} rel="noopener noreferrer">{t('sup.sponsorsCta')}</a>
     </li>
     {#if PATRONITE_URL}
       <li class="bezel">
         <h2>Patronite</h2>
         <p>{t('sup.patronite')}</p>
-        <a class="button" href={PATRONITE_URL} rel="noopener">{t('sup.patroniteCta')}</a>
+        <a class="button" href={PATRONITE_URL} rel="noopener noreferrer">{t('sup.patroniteCta')}</a>
       </li>
     {/if}
     <li class="bezel">
       <h2>{t('sup.codeTitle')}</h2>
       <p>{t('sup.code')}</p>
-      <a class="button" href={REPO_URL} rel="noopener">{t('sup.codeCta')}</a>
+      <a class="button" href={REPO_URL} rel="noopener noreferrer">{t('sup.codeCta')}</a>
     </li>
   </ul>
 </div>

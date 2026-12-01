@@ -168,7 +168,7 @@ The site targets WCAG 2.2 Level AA in both themes.
 
 ```bash
 npm run verify        # secrets, typecheck, lint, formatting, unit and data tests, build
-npm run test:browser  # theme, interaction and axe suites (needs npm run serve)
+npm run test:browser  # theme, interaction, layout and axe suites (needs npm run serve)
 ```
 
 | Suite                               | Covers                                                                                |
@@ -181,6 +181,7 @@ npm run test:browser  # theme, interaction and axe suites (needs npm run serve)
 | `tests/data-shape.spec.mjs`         | The committed snapshots, including that both CEPiK datasets agree                     |
 | `tests/theme.spec.mjs`              | Theme at first paint, explicit choice across the language switch                      |
 | `tests/interaction.spec.mjs`        | Filters in the address, keyboard choice, maps and charts draw, skip link, mobile menu |
+| `tests/layout.spec.mjs`             | No sideways scroll or off-screen element at six widths, menu keys, back to top, CSP   |
 | `tests/a11y.spec.mjs`               | axe on every page, both themes and phone width                                        |
 
 ---

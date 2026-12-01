@@ -40,6 +40,7 @@ const errors = [];
     'the keyboard chooses a voivodeship from the table',
     (await page.textContent('#panel-title')) === 'Pomorskie',
   );
+  await page.locator('.map-frame').hover();
   await page.waitForSelector('.maplibregl-canvas');
   check('the map draws', (await page.locator('.maplibregl-canvas').count()) === 1);
   await page.close();

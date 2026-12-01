@@ -6,6 +6,7 @@
 -->
 <script lang="ts">
   import { page } from '$app/state';
+  import { afterNavigate } from '$app/navigation';
   import { useI18n } from '$lib/context';
   import { NAV, PAGES, findPage, pathFor } from '$lib/routes';
   import Logo from './Logo.svelte';
@@ -16,7 +17,35 @@
   const other = $derived(i18n.locale === 'pl' ? 'en' : 'pl');
   const otherPath = $derived(current ? PAGES[current.id][other] : pathFor('home', other));
   let open = $state(false);
+  let toggle: HTMLButtonElement | undefined = $state();
+  let nav: HTMLElement | undefined = $state();
+
+  afterNavigate(() => {
+    open = false;
+  });
+
+  function onKeydown(event: KeyboardEvent) {
+    if (!open) return;
+    if (event.key === 'Escape') {
+      open = false;
+      toggle?.focus();
+      return;
+    }
+    if (event.key !== 'Tab' || !nav || !toggle) return;
+    const items = [toggle, ...nav.querySelectorAll<HTMLElement>('a[href], button')];
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
 </script>
+
+<svelte:window onkeydown={onKeydown} />
 
 <header class="site-header">
   <div class="wrap bar">
@@ -27,13 +56,14 @@
     <button
       type="button"
       class="menu"
+      bind:this={toggle}
       aria-expanded={open}
       aria-controls="site-nav"
       onclick={() => (open = !open)}
     >
       {i18n.t(open ? 'nav.close' : 'nav.menu')}
     </button>
-    <nav id="site-nav" class:open aria-label={i18n.t('nav.label')}>
+    <nav id="site-nav" bind:this={nav} class:open aria-label={i18n.t('nav.label')}>
       <ul>
         {#each NAV as id (id)}
           <li>

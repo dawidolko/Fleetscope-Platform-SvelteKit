@@ -3,6 +3,7 @@
   the period they cover and when the snapshot was last fetched.
 -->
 <script lang="ts">
+  import { onMount } from 'svelte';
   import { useI18n } from '$lib/context';
   import { formatDate } from '$lib/format';
   import { pathFor } from '$lib/routes';
@@ -11,6 +12,13 @@
     sources,
   }: { sources: { name: string; period: string; fetchedAt: string; href?: string }[] } = $props();
   const i18n = $derived(useI18n());
+  const REFRESH_DAYS = 30;
+  let now = $state(0);
+  onMount(() => {
+    now = Date.now();
+  });
+  const stale = (fetchedAt: string) =>
+    now > 0 && now - Date.parse(fetchedAt) > REFRESH_DAYS * 3 * 86_400_000;
 </script>
 
 <aside class="source-note" aria-label={i18n.t('source.label')}>
@@ -20,6 +28,9 @@
         <span class="name">{i18n.t('source.from')} {source.name}</span>
         <span>{i18n.t('source.period')} {source.period}</span>
         <span>{i18n.t('source.fetched')} {formatDate(i18n.locale, source.fetchedAt)}</span>
+        {#if stale(source.fetchedAt)}
+          <strong class="stale">{i18n.t('source.stale')}</strong>
+        {/if}
       </li>
     {/each}
   </ul>
@@ -57,5 +68,12 @@
   .name {
     color: var(--ink);
     font-weight: 500;
+  }
+
+  .stale {
+    color: var(--ink);
+    border: 1px solid var(--amber);
+    border-radius: 999px;
+    padding: 0 0.5rem;
   }
 </style>

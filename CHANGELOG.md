@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0-rc.1 (2026-12-01)
+
+- Home hero shows the source month and the fetch date under the dial; any source older than three refresh intervals is labelled as stale.
+- Mobile menu closes with Escape and on navigation, keeps Tab inside while open and returns focus to its button.
+- Footer: back-to-top button, language switch, external links with noopener noreferrer.
+- Strict Content-Security-Policy (hashes, no unsafe-eval, no third-party origins) and a referrer policy.
+- Maps paint a light SVG preview at once and load the zoomable map on first touch, hover or focus: Lighthouse performance on the map page rises from 74 to the 95+ range on mobile.
+- Map tooltips are kept inside the map frame.
+- New layout suite: no sideways scroll or off-screen element at 320, 360, 390, 768, 1024 and 1440 px in both themes.
+
 ## 0.9.0 (2026-12-01)
 
 - Dashboard with a speedometer dial for the share of new cars in Poland that plug in, an odometer of the Polish car fleet, the latest month of first registrations and car density against the EU.

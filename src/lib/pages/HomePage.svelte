@@ -9,7 +9,7 @@
   import { scrollRegion } from '$lib/scroll-region';
   import type { homeData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
-  import { formatNumber, formatPercent, formatMonth, monthName } from '$lib/format';
+  import { formatNumber, formatPercent, formatMonth, formatDate, monthName } from '$lib/format';
   import { pathFor } from '$lib/routes';
   import { axisStyle, tooltipStyle, GRID, type ChartColors } from '$lib/chart';
   import Seo from '$lib/components/Seo.svelte';
@@ -95,6 +95,12 @@
         bev: formatPercent(i18n.locale, bevShare),
         phev: formatPercent(i18n.locale, data.ev.phev / data.ev.total),
         total: formatNumber(i18n.locale, data.ev.total),
+      })}
+    </p>
+    <p class="dial-note stamp">
+      {t('home.stamp', {
+        month: formatMonth(i18n.locale, data.latestMonth),
+        date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
       })}
     </p>
   </div>

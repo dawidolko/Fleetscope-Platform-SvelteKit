@@ -66,6 +66,11 @@ for (const shot of SHOTS) {
   });
   const page = await context.newPage();
   await page.goto(BASE + shot.path, { waitUntil: 'networkidle' });
+  await page
+    .locator('.map-frame')
+    .first()
+    .hover({ timeout: 2000 })
+    .catch(() => {});
   await page.waitForTimeout(2500);
   if (shot.scrollTo) {
     await page
