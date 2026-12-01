@@ -1,0 +1,14 @@
+{
+ "meta": {
+  "source": "CEPiK API, Ministerstwo Cyfryzacji (api.cepik.gov.pl)",
+  "license": "Open government data, attribution required",
+  "measure": "Passenger cars registered in Poland for the first time in the month",
+  "lastAttempt": {
+   "month": "2026-11",
+   "at": "2026-12-01"
+  },
+  "status": "unavailable",
+  "fetchedAt": "2026-12-01T16:49:32.106Z"
+ },
+ "months": {}
+}
