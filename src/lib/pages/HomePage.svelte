@@ -18,6 +18,8 @@
   import Readout from '$lib/components/Readout.svelte';
   import Change from '$lib/components/Change.svelte';
   import Chart from '$lib/components/Chart.svelte';
+  import Photo from '$lib/components/Photo.svelte';
+  import Sparkline from '$lib/components/Sparkline.svelte';
   import SourceNote from '$lib/components/SourceNote.svelte';
 
   let { data }: { data: ReturnType<typeof homeData> } = $props();
@@ -68,43 +70,59 @@
 
 <Seo id="home" title={t('home.title')} description={t('home.description')} />
 
-<section class="hero wrap" aria-labelledby="hero-title">
-  <div class="intro">
-    <h1 id="hero-title">{t('home.h1')}</h1>
-    <p class="lead">{t('home.lead')}</p>
-    <p class="links">
-      <a class="button" href={pathFor('map', i18n.locale)}>{t('home.ctaMap')}</a>
-      <a class="button" href={pathFor('electric', i18n.locale)}>{t('home.ctaElectric')}</a>
-    </p>
+<svelte:head>
+  <link
+    rel="preload"
+    as="image"
+    type="image/avif"
+    imagesrcset="/img/hero-traffic-640.avif 640w, /img/hero-traffic-1024.avif 1024w, /img/hero-traffic-1600.avif 1600w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  />
+</svelte:head>
+
+<div class="hero-band">
+  <div class="photo">
+    <Photo name="hero-traffic" alt="" priority />
   </div>
-  <div class="gauge">
-    <Dial
-      value={pluginShare}
-      max={dialMax}
-      reference={data.ev.euPluginShare}
-      readout={formatPercent(i18n.locale, pluginShare)}
-      caption={t('home.dialCaption', { year: data.ev.year })}
-      referenceLabel={t('home.dialReference', {
-        value: formatPercent(i18n.locale, data.ev.euPluginShare),
-      })}
-      ticks={Math.round(dialMax * 10)}
-      tickFormat={(v) => formatPercent(i18n.locale, v, 0)}
-    />
-    <p class="dial-note">
-      {t('home.dialNote', {
-        bev: formatPercent(i18n.locale, bevShare),
-        phev: formatPercent(i18n.locale, data.ev.phev / data.ev.total),
-        total: formatNumber(i18n.locale, data.ev.total),
-      })}
-    </p>
-    <p class="dial-note stamp">
-      {t('home.stamp', {
-        month: formatMonth(i18n.locale, data.latestMonth),
-        date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
-      })}
-    </p>
-  </div>
-</section>
+  <section class="hero wrap" aria-labelledby="hero-title">
+    <div class="intro">
+      <h1 id="hero-title">{t('home.h1')}</h1>
+      <p class="lead">{t('home.lead')}</p>
+      <p class="links">
+        <a class="button" href={pathFor('map', i18n.locale)}>{t('home.ctaMap')}</a>
+        <a class="button" href={pathFor('electric', i18n.locale)}>{t('home.ctaElectric')}</a>
+      </p>
+    </div>
+    <div class="gauge">
+      <Dial
+        value={pluginShare}
+        max={dialMax}
+        reference={data.ev.euPluginShare}
+        readout={formatPercent(i18n.locale, pluginShare)}
+        caption={t('home.dialCaption', { year: data.ev.year })}
+        referenceLabel={t('home.dialReference', {
+          value: formatPercent(i18n.locale, data.ev.euPluginShare),
+        })}
+        ticks={Math.round(dialMax * 10)}
+        tickFormat={(v) => formatPercent(i18n.locale, v, 0)}
+      />
+      <p class="dial-note">
+        {t('home.dialNote', {
+          bev: formatPercent(i18n.locale, bevShare),
+          phev: formatPercent(i18n.locale, data.ev.phev / data.ev.total),
+          total: formatNumber(i18n.locale, data.ev.total),
+        })}
+      </p>
+      <p class="dial-note stamp">
+        {t('home.stamp', {
+          month: formatMonth(i18n.locale, data.latestMonth),
+          date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
+        })}
+      </p>
+    </div>
+  </section>
+</div>
 
 <section class="wrap" aria-labelledby="cluster-title">
   <h2 id="cluster-title" class="visually-hidden">{t('home.clusterTitle')}</h2>
@@ -130,6 +148,10 @@
           (<Change value={ytdChange} />)
         {/snippet}
       </Readout>
+      <div class="spark">
+        <span class="cell-detail">{t('home.trendSpark')}</span>
+        <Sparkline values={data.trend.slice(-12).map((point) => point.value)} />
+      </div>
     </div>
     <div class="cell">
       <Readout
@@ -193,6 +215,73 @@
   </ul>
 </section>
 
+<section class="band how" aria-labelledby="how-title">
+  <div class="wrap">
+    <h2 id="how-title">{t('home.howTitle')}</h2>
+    <ol class="steps">
+      {#each [1, 2, 3] as n (n)}
+        <li class="card">
+          <span class="step-no" aria-hidden="true">{n}</span>
+          <h3>{t(`home.how${n}Title`)}</h3>
+          <p>{t(`home.how${n}Text`)}</p>
+        </li>
+      {/each}
+    </ol>
+  </div>
+</section>
+
+<section class="wrap status" aria-labelledby="status-title">
+  <h2 id="status-title">{t('home.statusTitle')}</h2>
+  <p>{t('home.statusText')}</p>
+  <ul class="cards">
+    <li class="card">
+      <h3>{t('home.statusCepik')}</h3>
+      <p>
+        {t('home.statusUpTo', {
+          period: formatMonth(i18n.locale, data.stamps.cepik.period),
+          date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
+        })}
+      </p>
+    </li>
+    <li class="card">
+      <h3>{t('home.statusEurostat')}</h3>
+      <p>
+        {t('home.statusUpTo', {
+          period: data.stamps.eurostat.period,
+          date: formatDate(i18n.locale, data.stamps.eurostat.fetchedAt),
+        })}
+      </p>
+    </li>
+    <li class="card">
+      <h3>{t('home.statusApi')}</h3>
+      <p>{data.stamps.api.status === 'ok' ? t('home.statusOk') : t('home.statusWaiting')}</p>
+    </li>
+  </ul>
+</section>
+
+<section class="band faq" aria-labelledby="faq-title">
+  <div class="wrap narrow">
+    <h2 id="faq-title">{t('home.faqTitle')}</h2>
+    {#each [1, 2, 3, 4] as n (n)}
+      <details>
+        <summary>{t(`home.faq${n}q`)}</summary>
+        <p>{t(`home.faq${n}a`)}</p>
+      </details>
+    {/each}
+  </div>
+</section>
+
+<section class="closing" aria-labelledby="close-title">
+  <div class="photo">
+    <Photo name="closing-interchange" alt="" sizes="100vw" />
+  </div>
+  <div class="wrap closing-inner">
+    <h2 id="close-title">{t('home.closeTitle')}</h2>
+    <p>{t('home.closeText')}</p>
+    <a class="button primary" href={pathFor('map', i18n.locale)}>{t('home.closeCta')}</a>
+  </div>
+</section>
+
 <div class="wrap">
   <SourceNote
     sources={[
@@ -211,6 +300,173 @@
 </div>
 
 <style>
+  .hero-band {
+    position: relative;
+    isolation: isolate;
+    color: #f4f5f6;
+  }
+
+  .hero-band + section {
+    margin-top: 2rem;
+  }
+
+  .photo {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
+  }
+
+  .hero-band::after,
+  .closing::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      90deg,
+      rgb(14 15 17 / 0.94) 0%,
+      rgb(14 15 17 / 0.82) 55%,
+      rgb(14 15 17 / 0.62) 100%
+    );
+  }
+
+  .hero-band h1 {
+    color: #fff;
+  }
+
+  .hero-band .lead {
+    color: #e6e8ea;
+  }
+
+  .hero-band .button {
+    background: rgb(14 15 17 / 0.75);
+    color: #fff;
+    border-color: rgb(255 255 255 / 0.55);
+  }
+
+  .hero-band .button:first-child {
+    background: var(--amber);
+    color: var(--on-amber);
+    border-color: var(--amber);
+  }
+
+  .hero-band .gauge {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-bezel);
+    padding: 1.25rem 1rem;
+    color: var(--ink);
+  }
+
+  .spark {
+    margin-top: 0.5rem;
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .band {
+    background: var(--surface);
+    border-block: 1px solid var(--line);
+    padding-block: 3rem;
+    margin-top: 3rem;
+  }
+
+  .steps,
+  .cards {
+    list-style: none;
+    margin: 1.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    padding: 1.25rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-bezel);
+    background: var(--bg);
+  }
+
+  .card h3 {
+    margin: 0.5rem 0;
+    font-size: var(--step-1);
+  }
+
+  .card p {
+    margin: 0;
+    color: var(--ink-muted);
+  }
+
+  .step-no {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 50%;
+    background: var(--amber);
+    color: var(--on-amber);
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+
+  .status {
+    margin-top: 3rem;
+  }
+
+  .narrow {
+    max-width: 52rem;
+  }
+
+  .faq details {
+    border-bottom: 1px solid var(--line);
+    padding: 0.25rem 0;
+  }
+
+  .faq summary {
+    cursor: pointer;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    font-weight: 600;
+  }
+
+  .faq details p {
+    margin: 0 0 1rem;
+    color: var(--ink-muted);
+  }
+
+  .closing {
+    position: relative;
+    isolation: isolate;
+    margin-top: 3rem;
+    color: #f4f5f6;
+  }
+
+  .closing-inner {
+    padding-block: 4rem;
+    display: grid;
+    gap: 0.75rem;
+    justify-items: start;
+  }
+
+  .closing h2 {
+    color: #fff;
+  }
+
+  .closing p {
+    margin: 0;
+    color: #e6e8ea;
+  }
+
+  .primary {
+    background: var(--amber);
+    color: var(--on-amber);
+    border-color: var(--amber);
+  }
+
   .hero {
     display: grid;
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);

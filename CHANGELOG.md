@@ -8,6 +8,7 @@
 - Strict Content-Security-Policy (hashes, no unsafe-eval, no third-party origins) and a referrer policy.
 - Maps paint a light SVG preview at once and load the zoomable map on first touch, hover or focus: Lighthouse performance on the map page rises from 74 to the 95+ range on mobile.
 - Map tooltips are kept inside the map frame.
+- Home: photographic hero (CC0 motorway traffic) with scrim, live dial and stat tiles with a sparkline; How it works, data source status, FAQ and a closing call to action; image credits on the Sources page and in credits.json.
 - New layout suite: no sideways scroll or off-screen element at 320, 360, 390, 768, 1024 and 1440 px in both themes.
 
 ## 0.9.0 (2026-12-01)

@@ -8,6 +8,7 @@
   import { useI18n } from '$lib/context';
   import { formatDate, formatMonth } from '$lib/format';
   import Seo from '$lib/components/Seo.svelte';
+  import credits from '../../../static/credits.json';
   import StatusLamp from '$lib/components/StatusLamp.svelte';
 
   let { data }: { data: ReturnType<typeof sourcesData> } = $props();
@@ -111,6 +112,21 @@
     <h2 id="src-geo">{t('src.geoTitle')}</h2>
     <p>{t('src.geoText')}</p>
     <p>© EuroGeographics for the administrative boundaries.</p>
+  </section>
+
+  <section class="source bezel" aria-labelledby="src-credits">
+    <h2 id="src-credits">{t('src.creditsTitle')}</h2>
+    <p>{t('src.creditsText')}</p>
+    <ul>
+      {#each credits as credit (credit.file)}
+        <li>
+          <a href={credit.source} rel="noopener noreferrer">{credit.title}</a>
+          {t('src.creditsBy')}
+          {credit.author},
+          <a href={credit.licenseUrl} rel="noopener noreferrer">{credit.license}</a>
+        </li>
+      {/each}
+    </ul>
   </section>
 
   <section aria-labelledby="src-method">
