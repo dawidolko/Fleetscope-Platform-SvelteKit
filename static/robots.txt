@@ -1,0 +1,5 @@
+# Fleetscope: every page may be crawled.
+User-agent: *
+Allow: /
+
+Sitemap: https://fleetscope.dawidolko.pl/sitemap.xml

@@ -1,0 +1,17 @@
+{
+  "name": "Fleetscope: what the roads really drive",
+  "short_name": "Fleetscope",
+  "description": "Vehicle registration data from Poland's CEPiK and Eurostat as maps, gauges and tables.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#191b1f",
+  "theme_color": "#191b1f",
+  "lang": "pl-PL",
+  "categories": ["education", "utilities"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
