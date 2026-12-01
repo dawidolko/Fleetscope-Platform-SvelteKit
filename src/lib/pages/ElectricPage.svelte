@@ -10,8 +10,8 @@
   import { onMount } from 'svelte';
   import type { electricData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
-  import { countryName, formatNumber, formatPercent } from '$lib/format';
-  import { readParams, writeParams } from '$lib/url-state';
+  import { countryName, formatDate, formatNumber, formatPercent } from '$lib/format';
+  import { readInt, readParams, writeParams } from '$lib/url-state';
   import { axisStyle, legendStyle, tooltipStyle, GRID, type ChartColors } from '$lib/chart';
   import Seo from '$lib/components/Seo.svelte';
   import Dial from '$lib/components/Dial.svelte';
@@ -19,6 +19,9 @@
   import Chart from '$lib/components/Chart.svelte';
   import ShareLink from '$lib/components/ShareLink.svelte';
   import SourceNote from '$lib/components/SourceNote.svelte';
+  import PageLayout from '$lib/components/PageLayout.svelte';
+  import Pagination from '$lib/components/Pagination.svelte';
+
   import ApiNotice from '$lib/components/ApiNotice.svelte';
 
   let { data }: { data: ReturnType<typeof electricData> } = $props();
@@ -27,17 +30,21 @@
   const name = (code: string) => countryName(i18n.locale, code, t('common.eu27'));
 
   let country = $state('PL');
+  let page = $state(1);
+  let size = $state(10);
   let ready = false;
 
   onMount(() => {
     const c = readParams().get('country');
     if (c && data.countries.some((x) => x.code === c)) country = c;
+    page = readInt(readParams(), 'page', 1);
+    size = readInt(readParams(), 'size', 10, [10, 25, 50]);
     ready = true;
   });
 
   $effect(() => {
-    const values = { country };
-    if (ready) writeParams(values, { country: 'PL' });
+    const values = { country, page: String(page), size: String(size) };
+    if (ready) writeParams(values, { country: 'PL', page: '1', size: '10' });
   });
 
   const sorted = $derived(
@@ -172,6 +179,13 @@
       },
     ],
   });
+  const sections = $derived([
+    { id: 'ev-new', label: t('ev.newNav') },
+    { id: 'ev-fleet', label: t('ev.fleetNav') },
+    { id: 'ev-rank', label: t('ev.rankTitle') },
+    { id: 'ev-monthly', label: t('ev.monthlyTitle') },
+    { id: 'next-steps', label: t('home.nextTitle') },
+  ]);
 </script>
 
 <Seo
@@ -194,7 +208,14 @@
   ]}
 />
 
-<div class="wrap page">
+<PageLayout
+  {sections}
+  current="electric"
+  stamp={t('common.stampEurostat', {
+    period: data.stamps.eurostat.period,
+    date: formatDate(i18n.locale, data.stamps.eurostat.fetchedAt),
+  })}
+>
   <h1>{t('ev.h1')}</h1>
   <p class="lead">{t('ev.lead')}</p>
 
@@ -339,7 +360,7 @@
           </tr>
         </thead>
         <tbody>
-          {#each ranking as row (row.code)}
+          {#each ranking.slice((page - 1) * size, page * size) as row (row.code)}
             <tr aria-current={row.code === country ? 'true' : undefined}>
               <th scope="row">{name(row.code)}</th>
               <td class="n">{formatPercent(i18n.locale, row.share)}</td>
@@ -353,6 +374,7 @@
         </tbody>
       </table>
     </div>
+    <Pagination total={ranking.length} bind:page bind:size label={t('pager.label')} />
   </section>
 
   <section aria-labelledby="ev-monthly">
@@ -369,13 +391,9 @@
       },
     ]}
   />
-</div>
+</PageLayout>
 
 <style>
-  .page {
-    padding-top: 2.5rem;
-  }
-
   .controls {
     display: flex;
     flex-wrap: wrap;

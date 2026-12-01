@@ -11,7 +11,7 @@
   import { onMount } from 'svelte';
   import type { europeData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
-  import { countryName, formatNumber, formatPercent } from '$lib/format';
+  import { countryName, formatDate, formatNumber, formatPercent } from '$lib/format';
   import { classify } from '$lib/classify';
   import { readParams, writeParams } from '$lib/url-state';
   import Seo from '$lib/components/Seo.svelte';
@@ -19,6 +19,8 @@
   import Legend from '$lib/components/Legend.svelte';
   import ShareLink from '$lib/components/ShareLink.svelte';
   import SourceNote from '$lib/components/SourceNote.svelte';
+  import PageLayout from '$lib/components/PageLayout.svelte';
+  import Pagination from '$lib/components/Pagination.svelte';
 
   let { data }: { data: ReturnType<typeof europeData> } = $props();
   const i18n = $derived(useI18n());
@@ -34,6 +36,10 @@
   let metric = $state<Metric>('per1000');
   let country = $state('PL');
   let compare = $state('DE');
+  let page = $state(1);
+  let size = $state(10);
+  let rpage = $state(1);
+  let rsize = $state(10);
   let ready = false;
 
   const regionCountries = $derived(
@@ -50,13 +56,39 @@
     if (c && regionCountries.includes(c)) country = c;
     const k = p.get('compare');
     if (k && regionCountries.includes(k)) compare = k;
+    const num = (key: string, fallback: number, allowed?: number[]) => {
+      const n = Number(p.get(key));
+      return Number.isInteger(n) && n >= 1 && (!allowed || allowed.includes(n)) ? n : fallback;
+    };
+    page = num('page', 1);
+    size = num('size', 10, [10, 25, 50]);
+    rpage = num('rpage', 1);
+    rsize = num('rsize', 10, [10, 25, 50]);
     ready = true;
   });
 
   $effect(() => {
-    const values = { level, metric, country, compare };
+    const values = {
+      level,
+      metric,
+      country,
+      compare,
+      page: String(page),
+      size: String(size),
+      rpage: String(rpage),
+      rsize: String(rsize),
+    };
     if (ready)
-      writeParams(values, { level: 'countries', metric: 'per1000', country: 'PL', compare: 'DE' });
+      writeParams(values, {
+        level: 'countries',
+        metric: 'per1000',
+        country: 'PL',
+        compare: 'DE',
+        page: '1',
+        size: '10',
+        rpage: '1',
+        rsize: '10',
+      });
   });
 
   const activeMetric = $derived(level === 'regions' ? 'per1000' : metric);
@@ -79,6 +111,15 @@
   const ranked = $derived(
     [...countryRows].sort((a, b) => (b[activeMetric] ?? -1) - (a[activeMetric] ?? -1)),
   );
+  const selectedRow = $derived(countryRows.find((c) => c.code === country));
+  const rank = $derived(ranked.findIndex((c) => c.code === country) + 1);
+  const pagedRanked = $derived(ranked.slice((page - 1) * size, page * size));
+  const sections = $derived([
+    { id: 'eu-map', label: t('pagenav.map') },
+    ...(level === 'countries' ? [{ id: 'eu-table', label: t('pagenav.table') }] : []),
+    { id: 'eu-regions', label: t('eu.regionsTitle') },
+    { id: 'next-steps', label: t('home.nextTitle') },
+  ]);
   const yearOf = (row: (typeof data.countries)[number], m: Metric) =>
     m === 'per1000'
       ? row.per1000Year
@@ -97,6 +138,7 @@
       .filter((r) => r.country === compare)
       .sort((a, b) => (b.per1000 ?? 0) - (a.per1000 ?? 0)),
   );
+  const regionRows = $derived(Math.max(regionsA.length, regionsB.length));
   const names = $derived(
     level === 'countries'
       ? Object.fromEntries(countryRows.map((c) => [c.code, name(c.code)]))
@@ -124,7 +166,14 @@
   ]}
 />
 
-<div class="wrap page">
+<PageLayout
+  {sections}
+  current="europe"
+  stamp={t('common.stampEurostat', {
+    period: data.stamps.eurostat.period,
+    date: formatDate(i18n.locale, data.stamps.eurostat.fetchedAt),
+  })}
+>
   <h1>{t('eu.h1')}</h1>
   <p class="lead">{t('eu.lead')}</p>
 
@@ -151,22 +200,54 @@
     <ShareLink />
   </div>
 
-  {#key level}
-    <MapView
-      outline={level === 'countries' ? '/geo/europe-countries.json' : '/geo/europe-regions.json'}
-      {values}
-      {names}
-      {classes}
-      selected={level === 'countries' ? country : null}
-      onselect={level === 'countries' ? (id) => (country = id) : undefined}
-      format={(v) => fmt(activeMetric, v)}
-      label={t('eu.mapLabel')}
-      height={520}
-    />
-  {/key}
-  <div class="legend-row">
-    <Legend {classes} format={(v) => fmt(activeMetric, v)} />
-  </div>
+  <section id="eu-map" class="stage" aria-labelledby="eu-map-title">
+    <h2 id="eu-map-title" class="visually-hidden">{t('eu.mapLabel')}</h2>
+    <div class="stage-map">
+      {#key level}
+        <MapView
+          outline={level === 'countries'
+            ? '/geo/europe-countries.json'
+            : '/geo/europe-regions.json'}
+          {values}
+          {names}
+          {classes}
+          selected={level === 'countries' ? country : null}
+          onselect={level === 'countries' ? (id) => (country = id) : undefined}
+          format={(v) => fmt(activeMetric, v)}
+          label={t('eu.mapLabel')}
+          height={520}
+        />
+      {/key}
+      <div class="legend-row">
+        <Legend {classes} format={(v) => fmt(activeMetric, v)} />
+      </div>
+    </div>
+    <aside class="panel bezel" aria-live="polite" aria-labelledby="eu-panel-title">
+      {#if level === 'countries' && selectedRow}
+        <h3 id="eu-panel-title">{name(country)}</h3>
+        <p class="rank">
+          {t('eu.panelRank', {
+            rank,
+            total: ranked.length,
+            metric: t(`eu.metric.${activeMetric}`),
+          })}
+        </p>
+        <dl>
+          {#each METRICS as m (m)}
+            <dt>{t(`eu.metric.${m}`)}</dt>
+            <dd>
+              {fmt(m, selectedRow[m])}<span class="year">
+                {selectedRow[m] === null ? '' : (yearOf(selectedRow, m) ?? '')}
+              </span>
+            </dd>
+          {/each}
+        </dl>
+      {:else}
+        <h3 id="eu-panel-title">{t('eu.panelTitle')}</h3>
+        <p>{t('eu.panelHint')}</p>
+      {/if}
+    </aside>
+  </section>
 
   {#if level === 'countries'}
     <section aria-labelledby="eu-table">
@@ -194,7 +275,7 @@
                 {/each}
               </tr>
             {/if}
-            {#each ranked as row (row.code)}
+            {#each pagedRanked as row (row.code)}
               <tr aria-current={row.code === country ? 'true' : undefined}>
                 <th scope="row">{name(row.code)}</th>
                 {#each METRICS as m (m)}
@@ -209,6 +290,7 @@
           </tbody>
         </table>
       </div>
+      <Pagination total={ranked.length} bind:page bind:size label={t('pager.label')} />
       <p class="note">{t('eu.tableNote')}</p>
     </section>
   {/if}
@@ -247,7 +329,7 @@
               </tr>
             </thead>
             <tbody>
-              {#each side.rows as r (r.code)}
+              {#each side.rows.slice((rpage - 1) * rsize, rpage * rsize) as r (r.code)}
                 <tr>
                   <th scope="row">{r.name}</th>
                   <td class="n">
@@ -261,6 +343,7 @@
         </div>
       {/each}
     </div>
+    <Pagination total={regionRows} bind:page={rpage} bind:size={rsize} label={t('pager.label')} />
   </section>
 
   <SourceNote
@@ -272,13 +355,9 @@
       },
     ]}
   />
-</div>
+</PageLayout>
 
 <style>
-  .page {
-    padding-top: 2.5rem;
-  }
-
   .controls,
   .pickers {
     display: flex;
@@ -311,6 +390,60 @@
   tr.eu th,
   tr.eu td {
     border-bottom: 2px solid var(--amber);
+  }
+
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .stage-map {
+    min-width: 0;
+  }
+
+  .panel {
+    padding: 1.25rem;
+    position: sticky;
+    top: 1rem;
+  }
+
+  .panel h3 {
+    margin-top: 0;
+  }
+
+  .rank {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  dl {
+    margin: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  dt {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  dd {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+
+  @media (max-width: 900px) {
+    .stage {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .panel {
+      position: static;
+    }
   }
 
   .pair {

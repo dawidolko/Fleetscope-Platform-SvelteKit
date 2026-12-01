@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-rc.2 (2026-12-02)
+
+- Map controls rebuilt: zoom in, zoom out, reset view and full screen as 44 px buttons with strong contrast, tooltips and a visible focus ring.
+- Every inner page has an "On this page" navigation with scroll-spy (sticky on wide screens, a collapsible bar on phones), anchors with scroll margin, an animated indicator and a closing strip of related pages.
+- Pagination (10, 25, 50 rows, previous, next, numbered pages, range, address state) for the country, region, voivodeship, county, ranking and make-model tables.
+- Europe shows the selected country's figures and rank in a side panel next to the map.
+- Each page shows the source and date of its data at the top.
+- Motion: sections fade in as they scroll into view, page transitions with the View Transitions API, hover and focus micro-interactions; all of it off under reduced motion.
+
 ## 1.0.0-rc.1 (2026-12-01)
 
 - Home hero shows the source month and the fetch date under the dial; any source older than three refresh intervals is labelled as stale.

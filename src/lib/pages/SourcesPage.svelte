@@ -9,6 +9,7 @@
   import { formatDate, formatMonth } from '$lib/format';
   import Seo from '$lib/components/Seo.svelte';
   import credits from '../../../static/credits.json';
+  import PageLayout from '$lib/components/PageLayout.svelte';
   import StatusLamp from '$lib/components/StatusLamp.svelte';
 
   let { data }: { data: ReturnType<typeof sourcesData> } = $props();
@@ -16,11 +17,19 @@
   const t = $derived(i18n.t);
   const eurostatLink = (code: string) =>
     `https://ec.europa.eu/eurostat/databrowser/view/${code}/default/table`;
+  const sections = $derived([
+    { id: 'src-cepik', label: t('src.cepikTitle') },
+    { id: 'src-api', label: t('src.apiTitle') },
+    { id: 'src-eurostat', label: t('src.eurostatTitle') },
+    { id: 'src-geo', label: t('src.geoTitle') },
+    { id: 'src-credits', label: t('src.creditsTitle') },
+    { id: 'src-method', label: t('src.methodTitle') },
+  ]);
 </script>
 
 <Seo id="sources" title={t('src.title')} description={t('src.description')} />
 
-<div class="wrap page">
+<PageLayout {sections} current="sources">
   <h1>{t('src.h1')}</h1>
   <p class="lead">{t('src.lead')}</p>
 
@@ -135,13 +144,9 @@
     <p>{t('src.method2')}</p>
     <p>{t('src.method3')}</p>
   </section>
-</div>
+</PageLayout>
 
 <style>
-  .page {
-    padding-top: 2.5rem;
-  }
-
   .source {
     margin-top: 1.5rem;
     padding: 1.5rem;

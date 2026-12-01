@@ -8,6 +8,7 @@
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { useI18n } from '$lib/context';
   import type { Map as MapLibreMap } from 'maplibre-gl';
   import { rampColor, readVar, type Classes } from '$lib/classify';
 
@@ -33,6 +34,13 @@
     height?: number;
   } = $props();
 
+  const i18n = $derived(useI18n());
+  let frame: HTMLDivElement | undefined = $state();
+  let fullscreen = $state(false);
+  let canFullscreen = $state(false);
+  let fitted: unknown;
+  let resolveMap: (map: MapLibreMap) => void = () => {};
+  const whenMap = new Promise<MapLibreMap>((resolve) => (resolveMap = resolve));
   let container: HTMLDivElement | undefined = $state();
   let map: MapLibreMap | undefined = $state();
   let ready = $state(false);
@@ -189,7 +197,7 @@
         });
         map = instance;
         instance.touchZoomRotate.disableRotation();
-        instance.addControl(new maplibregl.NavigationControl({ showCompass: false }), 'top-right');
+        fitted = bounds;
         instance.addControl(
           new maplibregl.AttributionControl({
             compact: true,
@@ -214,6 +222,7 @@
           });
           ready = true;
           paint();
+          resolveMap(instance);
         });
         instance.on('mousemove', 'areas', (event) => {
           const id = event.features?.[0]?.properties?.id as string | undefined;
@@ -248,9 +257,36 @@
     })();
   }
 
+  async function zoom(direction: 1 | -1) {
+    start();
+    const instance = await whenMap;
+    if (direction > 0) instance.zoomIn();
+    else instance.zoomOut();
+  }
+
+  async function reset() {
+    start();
+    const instance = await whenMap;
+    instance.fitBounds(fitted as never, { padding: 16 });
+  }
+
+  async function toggleFullscreen() {
+    if (!frame) return;
+    if (document.fullscreenElement) await document.exitFullscreen();
+    else await frame.requestFullscreen();
+  }
+
+  function onFullscreenChange() {
+    fullscreen = document.fullscreenElement === frame;
+    map?.resize();
+  }
+
   onMount(() => {
+    canFullscreen = document.fullscreenEnabled;
+    document.addEventListener('fullscreenchange', onFullscreenChange);
     loadPreview();
     return () => {
+      document.removeEventListener('fullscreenchange', onFullscreenChange);
       disposed = true;
       observer?.disconnect();
       map?.remove();
@@ -260,6 +296,7 @@
 
 <div
   class="map-frame"
+  bind:this={frame}
   style={`height: ${height}px`}
   role="presentation"
   onpointerenter={start}
@@ -268,6 +305,57 @@
 >
   <p class="visually-hidden">{label}</p>
   <div class="map" bind:this={container}></div>
+  <div class="controls" role="group" aria-label={i18n.t('map.controls')}>
+    <button
+      type="button"
+      onclick={() => zoom(1)}
+      title={i18n.t('map.zoomIn')}
+      aria-label={i18n.t('map.zoomIn')}
+    >
+      <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true" focusable="false">
+        <path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="2.5" fill="none" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      onclick={() => zoom(-1)}
+      title={i18n.t('map.zoomOut')}
+      aria-label={i18n.t('map.zoomOut')}
+    >
+      <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true" focusable="false">
+        <path d="M3 10h14" stroke="currentColor" stroke-width="2.5" fill="none" />
+      </svg>
+    </button>
+    <button
+      type="button"
+      onclick={reset}
+      title={i18n.t('map.reset')}
+      aria-label={i18n.t('map.reset')}
+    >
+      <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true" focusable="false">
+        <circle cx="10" cy="10" r="6.5" stroke="currentColor" stroke-width="2.2" fill="none" />
+        <circle cx="10" cy="10" r="2" fill="currentColor" />
+      </svg>
+    </button>
+    {#if canFullscreen}
+      <button
+        type="button"
+        onclick={toggleFullscreen}
+        aria-pressed={fullscreen}
+        title={i18n.t('map.fullscreen')}
+        aria-label={i18n.t('map.fullscreen')}
+      >
+        <svg viewBox="0 0 20 20" width="22" height="22" aria-hidden="true" focusable="false">
+          <path
+            d="M3 7V3h4M17 7V3h-4M3 13v4h4M17 13v4h-4"
+            stroke="currentColor"
+            stroke-width="2.5"
+            fill="none"
+          />
+        </svg>
+      </button>
+    {/if}
+  </div>
   {#if !ready && preview.length}
     <svg class="preview" {viewBox} preserveAspectRatio="xMidYMid meet" aria-hidden="true">
       {#each preview as area (area.id)}
@@ -307,6 +395,59 @@
   .map {
     position: absolute;
     inset: 0;
+  }
+
+  .controls {
+    position: absolute;
+    top: 0.75rem;
+    right: 0.75rem;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-small);
+    overflow: hidden;
+    background: var(--bg);
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+  }
+
+  .controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    cursor: pointer;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+
+  .controls button:last-child {
+    border-bottom: 0;
+  }
+
+  .controls button:hover {
+    background: var(--amber);
+    color: var(--on-amber);
+  }
+
+  .controls button:focus-visible {
+    outline: 3px solid var(--amber-ink);
+    outline-offset: -3px;
+  }
+
+  .controls button[aria-pressed='true'] {
+    background: var(--amber);
+    color: var(--on-amber);
+  }
+
+  .map-frame:fullscreen {
+    height: 100% !important;
+    border-radius: 0;
   }
 
   .preview {

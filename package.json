@@ -1,6 +1,6 @@
 {
   "name": "fleetscope",
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0-rc.2",
   "private": true,
   "description": "Fleetscope: what the roads really drive. Vehicle registration data from Poland's CEPiK and Eurostat as maps, gauges and tables, in Polish and English.",
   "type": "module",

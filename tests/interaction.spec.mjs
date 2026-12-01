@@ -21,7 +21,7 @@ const errors = [];
 {
   const page = await browser.newPage();
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto(`${BASE}/map/`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/map/?size=25`, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Zmiana w rok' }).click();
   await page.selectOption('select', '12');
   await page.waitForFunction(() => location.search.includes('region=12'));
@@ -94,6 +94,30 @@ const errors = [];
   check(
     'the page does not scroll sideways at 360 px',
     (await page.evaluate(() => document.documentElement.scrollWidth)) <= 360,
+  );
+  await page.close();
+}
+
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await page.goto(`${BASE}/en/europe/`, { waitUntil: 'networkidle' });
+  const zoom = page.getByRole('button', { name: 'Zoom in' });
+  const box = await zoom.boundingBox();
+  check(
+    'the zoom button is at least 44 px',
+    box.width >= 44 && box.height >= 44,
+    `${box.width}x${box.height}`,
+  );
+  await page.getByRole('button', { name: 'Next', exact: true }).first().click();
+  await page.waitForFunction(() => location.search.includes('page=2'));
+  check('pagination writes the page into the address', page.url().includes('page=2'));
+  await page.getByRole('link', { name: 'Regions of two countries next to each other' }).click();
+  await page.waitForTimeout(900);
+  const current = await page.locator('.page-nav .desktop a[aria-current="location"]').textContent();
+  check(
+    'the section navigation follows the scroll',
+    current.trim().startsWith('Regions'),
+    current.trim(),
   );
   await page.close();
 }

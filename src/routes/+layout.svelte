@@ -12,12 +12,28 @@
   import '@fontsource/barlow-semi-condensed/700.css';
   import '../app.css';
   import { onMount, type Snippet } from 'svelte';
+  import { onNavigate } from '$app/navigation';
   import Header from '$lib/components/Header.svelte';
   import Footer from '$lib/components/Footer.svelte';
   import { useI18n } from '$lib/context';
 
   let { children }: { children: Snippet } = $props();
   const i18n = $derived(useI18n());
+
+  onNavigate((navigation) => {
+    if (
+      !document.startViewTransition ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return;
+    }
+    return new Promise((resolve) => {
+      document.startViewTransition(async () => {
+        resolve();
+        await navigation.complete;
+      });
+    });
+  });
 
   onMount(() => {
     if (new URLSearchParams(window.location.search).get('embed') === '1') {

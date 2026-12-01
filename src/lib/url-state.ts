@@ -31,3 +31,14 @@ export function writeParams(
     history.replaceState(history.state, '', url);
   }
 }
+
+export function readInt(
+  params: URLSearchParams,
+  key: string,
+  fallback: number,
+  allowed?: number[],
+): number {
+  const value = Number(params.get(key));
+  if (!Number.isInteger(value) || value < 1) return fallback;
+  return allowed && !allowed.includes(value) ? fallback : value;
+}

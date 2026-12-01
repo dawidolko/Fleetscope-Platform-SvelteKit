@@ -11,9 +11,16 @@
   import { onMount } from 'svelte';
   import type { mapData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
-  import { formatChange, formatMonth, formatNumber, formatPercent, monthName } from '$lib/format';
+  import {
+    formatChange,
+    formatDate,
+    formatMonth,
+    formatNumber,
+    formatPercent,
+    monthName,
+  } from '$lib/format';
   import { classify } from '$lib/classify';
-  import { readParams, writeParams } from '$lib/url-state';
+  import { readInt, readParams, writeParams } from '$lib/url-state';
   import { axisStyle, tooltipStyle, GRID, type ChartColors } from '$lib/chart';
   import Seo from '$lib/components/Seo.svelte';
   import MapView from '$lib/components/MapView.svelte';
@@ -22,6 +29,8 @@
   import Change from '$lib/components/Change.svelte';
   import ShareLink from '$lib/components/ShareLink.svelte';
   import SourceNote from '$lib/components/SourceNote.svelte';
+  import PageLayout from '$lib/components/PageLayout.svelte';
+  import Pagination from '$lib/components/Pagination.svelte';
   import ApiNotice from '$lib/components/ApiNotice.svelte';
 
   let { data }: { data: ReturnType<typeof mapData> } = $props();
@@ -32,6 +41,10 @@
   type Metric = (typeof METRICS)[number];
   let metric = $state<Metric>('per1000');
   let region = $state('14');
+  let page = $state(1);
+  let size = $state(10);
+  let cpage = $state(1);
+  let csize = $state(10);
   let ready = false;
 
   onMount(() => {
@@ -40,13 +53,40 @@
     if (m && (METRICS as readonly string[]).includes(m)) metric = m as Metric;
     const r = params.get('region');
     if (r && data.voivodeships.some((v) => v.code === r)) region = r;
+    page = readInt(params, 'page', 1);
+    size = readInt(params, 'size', 10, [10, 25, 50]);
+    cpage = readInt(params, 'cpage', 1);
+    csize = readInt(params, 'csize', 10, [10, 25, 50]);
     ready = true;
   });
 
   $effect(() => {
-    const values = { metric, region };
-    if (ready) writeParams(values, { metric: 'per1000', region: '14' });
+    const values = {
+      metric,
+      region,
+      page: String(page),
+      size: String(size),
+      cpage: String(cpage),
+      csize: String(csize),
+    };
+    if (ready) {
+      writeParams(values, {
+        metric: 'per1000',
+        region: '14',
+        page: '1',
+        size: '10',
+        cpage: '1',
+        csize: '10',
+      });
+    }
   });
+
+  const sections = $derived([
+    { id: 'map-view', label: t('pagenav.map') },
+    { id: 'counties-title', label: t('map.countiesNav') },
+    { id: 'table-title', label: t('map.tableTitle') },
+    { id: 'next-steps', label: t('home.nextTitle') },
+  ]);
 
   type Row = (typeof data.voivodeships)[number];
   const valueOf = (row: Row, m: Metric) =>
@@ -127,7 +167,14 @@
   ]}
 />
 
-<div class="wrap page">
+<PageLayout
+  {sections}
+  current="map"
+  stamp={t('common.stampCepik', {
+    month: formatMonth(i18n.locale, data.stamps.cepik.period),
+    date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
+  })}
+>
   <h1>{t('map.h1')}</h1>
   <p class="lead">{t('map.lead')}</p>
 
@@ -156,7 +203,7 @@
   </div>
   <p class="metric-note">{metricNote}</p>
 
-  <div class="layout">
+  <div class="layout" id="map-view">
     <div class="map-col">
       <MapView
         outline="/geo/poland-voivodeships.json"
@@ -209,7 +256,7 @@
             </tr>
           </thead>
           <tbody>
-            {#each counties as c (c.county)}
+            {#each counties.slice((cpage - 1) * csize, cpage * csize) as c (c.county)}
               <tr>
                 <th scope="row">{c.county}</th>
                 <td class="n">{formatNumber(i18n.locale, c.total)}</td>
@@ -226,6 +273,12 @@
           </tbody>
         </table>
       </div>
+      <Pagination
+        total={counties.length}
+        bind:page={cpage}
+        bind:size={csize}
+        label={t('pager.label')}
+      />
     {:else}
       <ApiNotice status={data.stamps.api} what={t('map.countiesPending')} />
     {/if}
@@ -245,7 +298,7 @@
           </tr>
         </thead>
         <tbody>
-          {#each data.voivodeships as v (v.code)}
+          {#each data.voivodeships.slice((page - 1) * size, page * size) as v (v.code)}
             <tr aria-current={v.code === region ? 'true' : undefined}>
               <th scope="row">
                 <button
@@ -266,6 +319,7 @@
         </tbody>
       </table>
     </div>
+    <Pagination total={data.voivodeships.length} bind:page bind:size label={t('pager.label')} />
   </section>
 
   <SourceNote
@@ -282,13 +336,9 @@
       },
     ]}
   />
-</div>
+</PageLayout>
 
 <style>
-  .page {
-    padding-top: 2.5rem;
-  }
-
   .controls {
     display: flex;
     flex-wrap: wrap;

@@ -10,11 +10,14 @@
   import { onMount } from 'svelte';
   import type { myCarData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
-  import { formatMonth, formatNumber } from '$lib/format';
-  import { readParams, writeParams } from '$lib/url-state';
+  import { formatDate, formatMonth, formatNumber } from '$lib/format';
+  import { readInt, readParams, writeParams } from '$lib/url-state';
   import Seo from '$lib/components/Seo.svelte';
   import ShareLink from '$lib/components/ShareLink.svelte';
   import SourceNote from '$lib/components/SourceNote.svelte';
+  import PageLayout from '$lib/components/PageLayout.svelte';
+  import Pagination from '$lib/components/Pagination.svelte';
+
   import ApiNotice from '$lib/components/ApiNotice.svelte';
 
   let { data }: { data: ReturnType<typeof myCarData> } = $props();
@@ -25,6 +28,8 @@
   let make = $state('');
   let model = $state('');
   let year = $state('');
+  let page = $state(1);
+  let size = $state(10);
   let ready = false;
 
   const models = $derived(
@@ -69,18 +74,32 @@
         if (y && years.includes(y)) year = y;
       }
     }
+    page = readInt(p, 'page', 1);
+    size = readInt(p, 'size', 10, [10, 25, 50]);
     ready = true;
   });
 
   $effect(() => {
-    const values = { make, model, year };
-    if (ready) writeParams(values);
+    const values = { make, model, year, page: String(page), size: String(size) };
+    if (ready) writeParams(values, { page: '1', size: '10' });
   });
+  const sections = $derived([
+    { id: 'car-how', label: t('car.howTitle') },
+    ...(make && model ? [{ id: 'car-result', label: t('car.resultNav') }] : []),
+    { id: 'next-steps', label: t('home.nextTitle') },
+  ]);
 </script>
 
 <Seo id="mycar" title={t('car.title')} description={t('car.description')} />
 
-<div class="wrap page">
+<PageLayout
+  {sections}
+  current="mycar"
+  stamp={t('common.stampCepik', {
+    month: data.months.length ? formatMonth(i18n.locale, data.months.at(-1)) : t('api.none'),
+    date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
+  })}
+>
   <h1>{t('car.h1')}</h1>
   <p class="lead">{t('car.lead')}</p>
 
@@ -146,7 +165,7 @@
               </tr>
             </thead>
             <tbody>
-              {#each byVoivodeship as v (v.code)}
+              {#each byVoivodeship.slice((page - 1) * size, page * size) as v (v.code)}
                 <tr>
                   <th scope="row">{v.name}</th>
                   <td class="n">{formatNumber(i18n.locale, v.count)}</td>
@@ -155,6 +174,7 @@
             </tbody>
           </table>
         </div>
+        <Pagination total={byVoivodeship.length} bind:page bind:size label={t('pager.label')} />
       </section>
     {/if}
   {/if}
@@ -168,13 +188,9 @@
       },
     ]}
   />
-</div>
+</PageLayout>
 
 <style>
-  .page {
-    padding-top: 2.5rem;
-  }
-
   .pickers {
     display: flex;
     flex-wrap: wrap;

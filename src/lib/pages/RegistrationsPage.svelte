@@ -8,12 +8,13 @@
   import { onMount } from 'svelte';
   import type { registrationsData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
-  import { formatMonth } from '$lib/format';
+  import { formatDate, formatMonth } from '$lib/format';
   import { readParams, writeParams } from '$lib/url-state';
   import Seo from '$lib/components/Seo.svelte';
   import YearCompare from '$lib/components/YearCompare.svelte';
   import ShareLink from '$lib/components/ShareLink.svelte';
   import SourceNote from '$lib/components/SourceNote.svelte';
+  import PageLayout from '$lib/components/PageLayout.svelte';
 
   let { data }: { data: ReturnType<typeof registrationsData> } = $props();
   const i18n = $derived(useI18n());
@@ -41,6 +42,11 @@
   const regionSeries = $derived(
     data.voivodeships.find((v) => v.code === region) ?? data.voivodeships[0],
   );
+  const sections = $derived([
+    { id: 'type-title', label: t('reg.typeTitle') },
+    { id: 'region-title', label: t('reg.regionTitle') },
+    { id: 'next-steps', label: t('home.nextTitle') },
+  ]);
 </script>
 
 <Seo
@@ -62,7 +68,14 @@
   ]}
 />
 
-<div class="wrap page">
+<PageLayout
+  {sections}
+  current="registrations"
+  stamp={t('common.stampCepik', {
+    month: formatMonth(i18n.locale, data.stamps.cepik.period),
+    date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
+  })}
+>
   <h1>{t('reg.h1')}</h1>
   <p class="lead">{t('reg.lead', { month: formatMonth(i18n.locale, data.latestMonth) })}</p>
   <ShareLink />
@@ -109,13 +122,9 @@
       },
     ]}
   />
-</div>
+</PageLayout>
 
 <style>
-  .page {
-    padding-top: 2.5rem;
-  }
-
   section {
     margin-top: 2.5rem;
     display: grid;
