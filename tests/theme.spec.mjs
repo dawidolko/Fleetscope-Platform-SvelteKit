@@ -33,7 +33,7 @@ const browser = await chromium.launch();
 {
   const context = await browser.newContext({ colorScheme: 'light' });
   const page = await context.newPage();
-  await page.goto(`${BASE}/mapa/`, { waitUntil: 'domcontentloaded' });
+  await page.goto(`${BASE}/map/`, { waitUntil: 'domcontentloaded' });
   check('a light system gets the light theme', (await theme(page)) === 'light');
   await context.close();
 }
@@ -41,7 +41,7 @@ const browser = await chromium.launch();
 {
   const context = await browser.newContext({ colorScheme: 'dark' });
   const page = await context.newPage();
-  await page.goto(`${BASE}/mapa/`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/map/`, { waitUntil: 'networkidle' });
   const toggle = page.locator('button.theme');
   check(
     'the switch reports dark as pressed',

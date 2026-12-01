@@ -21,7 +21,7 @@ const errors = [];
 {
   const page = await browser.newPage();
   page.on('pageerror', (error) => errors.push(error.message));
-  await page.goto(`${BASE}/mapa/`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/map/`, { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Zmiana w rok' }).click();
   await page.selectOption('select', '12');
   await page.waitForFunction(() => location.search.includes('region=12'));
@@ -58,7 +58,7 @@ const errors = [];
 
 {
   const page = await browser.newPage();
-  await page.goto(`${BASE}/rejestracje/?type=motorcycle&region=02`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/registrations/?type=motorcycle&region=02`, { waitUntil: 'networkidle' });
   const selects = page.locator('select');
   check(
     'registrations restore type and region',

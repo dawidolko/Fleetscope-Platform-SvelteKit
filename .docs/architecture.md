@@ -27,18 +27,18 @@ ec.europa.eu/eurostat ──────────┘        (monthly, GitHub 
 
 ## Pages
 
-One Svelte component per page in `src/lib/pages/`, shared by the Polish route (`/mapa/`) and the English route (`/en/map/`). The routes table in `src/lib/routes.ts` drives the navigation, the language switch, hreflang links and `sitemap.xml`.
+One Svelte component per page in `src/lib/pages/`, shared by the Polish route (`/map/`) and the English route (`/en/map/`). The routes table in `src/lib/routes.ts` drives the navigation, the language switch, hreflang links and `sitemap.xml`.
 
-| Page                   | PL                           | EN                                   | Data                                                     |
-| ---------------------- | ---------------------------- | ------------------------------------ | -------------------------------------------------------- |
-| Dashboard              | `/`                          | `/en/`                               | CEPiK statistics, Eurostat                               |
-| Poland map             | `/mapa/`                     | `/en/map/`                           | CEPiK statistics, Eurostat regions, CEPiK API (counties) |
-| Registrations          | `/rejestracje/`              | `/en/registrations/`                 | CEPiK statistics                                         |
-| Electric curve         | `/elektryczne/`              | `/en/electric/`                      | Eurostat, CEPiK API (monthly per region)                 |
-| Europe                 | `/europa/`                   | `/en/europe/`                        | Eurostat                                                 |
-| Cars like mine         | `/moje-auto/`                | `/en/my-car/`                        | CEPiK API                                                |
-| Sources                | `/zrodla/`                   | `/en/sources/`                       | snapshot metadata                                        |
-| Support, Accessibility | `/wsparcie/`, `/dostepnosc/` | `/en/support/`, `/en/accessibility/` | none                                                     |
+| Page                   | PL                             | EN                                   | Data                                                     |
+| ---------------------- | ------------------------------ | ------------------------------------ | -------------------------------------------------------- |
+| Dashboard              | `/`                            | `/en/`                               | CEPiK statistics, Eurostat                               |
+| Poland map             | `/map/`                        | `/en/map/`                           | CEPiK statistics, Eurostat regions, CEPiK API (counties) |
+| Registrations          | `/registrations/`              | `/en/registrations/`                 | CEPiK statistics                                         |
+| Electric curve         | `/electric/`                   | `/en/electric/`                      | Eurostat, CEPiK API (monthly per region)                 |
+| Europe                 | `/europe/`                     | `/en/europe/`                        | Eurostat                                                 |
+| Cars like mine         | `/my-car/`                     | `/en/my-car/`                        | CEPiK API                                                |
+| Sources                | `/sources/`                    | `/en/sources/`                       | snapshot metadata                                        |
+| Support, Accessibility | `/support/`, `/accessibility/` | `/en/support/`, `/en/accessibility/` | none                                                     |
 
 ## Decisions
 

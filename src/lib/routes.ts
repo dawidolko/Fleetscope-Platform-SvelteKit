@@ -7,14 +7,14 @@ import type { Locale } from './i18n';
 
 export const PAGES = {
   home: { pl: '/', en: '/en/' },
-  map: { pl: '/mapa/', en: '/en/map/' },
-  registrations: { pl: '/rejestracje/', en: '/en/registrations/' },
-  electric: { pl: '/elektryczne/', en: '/en/electric/' },
-  europe: { pl: '/europa/', en: '/en/europe/' },
-  mycar: { pl: '/moje-auto/', en: '/en/my-car/' },
-  sources: { pl: '/zrodla/', en: '/en/sources/' },
-  support: { pl: '/wsparcie/', en: '/en/support/' },
-  accessibility: { pl: '/dostepnosc/', en: '/en/accessibility/' },
+  map: { pl: '/map/', en: '/en/map/' },
+  registrations: { pl: '/registrations/', en: '/en/registrations/' },
+  electric: { pl: '/electric/', en: '/en/electric/' },
+  europe: { pl: '/europe/', en: '/en/europe/' },
+  mycar: { pl: '/my-car/', en: '/en/my-car/' },
+  sources: { pl: '/sources/', en: '/en/sources/' },
+  support: { pl: '/support/', en: '/en/support/' },
+  accessibility: { pl: '/accessibility/', en: '/en/accessibility/' },
 } as const;
 
 export type PageId = keyof typeof PAGES;

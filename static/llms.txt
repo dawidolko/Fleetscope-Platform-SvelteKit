@@ -4,15 +4,15 @@
 
 ## Views
 
-- [Poland map](https://fleetscope.dawidolko.pl/mapa/): first registrations per voivodeship, per 1,000 inhabitants, change over a year, cars per 1,000 inhabitants
-- [Registrations](https://fleetscope.dawidolko.pl/rejestracje/): month by month by vehicle type and by voivodeship since 2014
-- [The electric curve](https://fleetscope.dawidolko.pl/elektryczne/): battery electric and plug-in hybrid cars, new and in the fleet, for every EU and EFTA country
-- [Europe side by side](https://fleetscope.dawidolko.pl/europa/): car density, fuel mix and fleet age by country and NUTS 2 region
-- [Cars like mine](https://fleetscope.dawidolko.pl/moje-auto/): registrations of one make, model and year by voivodeship (from the CEPiK API)
+- [Poland map](https://fleetscope.dawidolko.pl/map/): first registrations per voivodeship, per 1,000 inhabitants, change over a year, cars per 1,000 inhabitants
+- [Registrations](https://fleetscope.dawidolko.pl/registrations/): month by month by vehicle type and by voivodeship since 2014
+- [The electric curve](https://fleetscope.dawidolko.pl/electric/): battery electric and plug-in hybrid cars, new and in the fleet, for every EU and EFTA country
+- [Europe side by side](https://fleetscope.dawidolko.pl/europe/): car density, fuel mix and fleet age by country and NUTS 2 region
+- [Cars like mine](https://fleetscope.dawidolko.pl/my-car/): registrations of one make, model and year by voivodeship (from the CEPiK API)
 
 ## Data
 
-- [Sources and method](https://fleetscope.dawidolko.pl/zrodla/): CEPiK statistics on dane.gov.pl (CC BY 4.0), the CEPiK API and Eurostat, with licences and fetch dates
+- [Sources and method](https://fleetscope.dawidolko.pl/sources/): CEPiK statistics on dane.gov.pl (CC BY 4.0), the CEPiK API and Eurostat, with licences and fetch dates
 
 ## Languages
 

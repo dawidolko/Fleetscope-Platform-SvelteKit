@@ -9,6 +9,7 @@
 - Maps paint a light SVG preview at once and load the zoomable map on first touch, hover or focus: Lighthouse performance on the map page rises from 74 to the 95+ range on mobile.
 - Map tooltips are kept inside the map frame.
 - Home: photographic hero (CC0 motorway traffic) with scrim, live dial and stat tiles with a sparkline; How it works, data source status, FAQ and a closing call to action; image credits on the Sources page and in credits.json.
+- English addresses for both languages (/map, /registrations, /electric, /europe, /my-car, /sources, /support, /accessibility); the old Polish addresses redirect through generated static pages listed in src/lib/redirects.json; a crawl test checks links, hreflang and redirects.
 - New layout suite: no sideways scroll or off-screen element at 320, 360, 390, 768, 1024 and 1440 px in both themes.
 
 ## 0.9.0 (2026-12-01)

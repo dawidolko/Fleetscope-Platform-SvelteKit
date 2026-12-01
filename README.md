@@ -160,7 +160,7 @@ The site targets WCAG 2.2 Level AA in both themes.
 - `prefers-reduced-motion` stops the needle sweep; `forced-colors` keeps the pressed state visible.
 - The shared accessibility panel in the corner changes text size, contrast, colours, link underlining, the font and animation, and remembers the choice on the device. It changes how the page looks to the reader and does not by itself make the site compliant.
 
-`tests/a11y.spec.mjs` runs axe against every page in both languages and both themes. Automated testing catches only part of the problems; the [accessibility statement](https://fleetscope.dawidolko.pl/dostepnosc/) lists the known limits.
+`tests/a11y.spec.mjs` runs axe against every page in both languages and both themes. Automated testing catches only part of the problems; the [accessibility statement](https://fleetscope.dawidolko.pl/accessibility/) lists the known limits.
 
 ---
 
@@ -216,7 +216,7 @@ Pushing to `main` runs [`deploy.yml`](.github/workflows/deploy.yml): verify (sec
 
 ## 💖 Support
 
-Fleetscope is free, has no ads and no tracking. If it answered a question for you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko). The same link is in the footer of every page and on the [support page](https://fleetscope.dawidolko.pl/wsparcie/).
+Fleetscope is free, has no ads and no tracking. If it answered a question for you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko). The same link is in the footer of every page and on the [support page](https://fleetscope.dawidolko.pl/support/).
 
 ## 📄 License
 

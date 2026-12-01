@@ -1,6 +1,6 @@
 {
   "name": "fleetscope",
-  "version": "0.9.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "description": "Fleetscope: what the roads really drive. Vehicle registration data from Poland's CEPiK and Eurostat as maps, gauges and tables, in Polish and English.",
   "type": "module",
@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "build": "vite build && node .tools/scripts/write-redirects.mjs",
     "preview": "vite preview --port 4173 --strictPort",
     "serve": "node .tools/scripts/serve.mjs 4791",
     "check:secrets": "node .tools/scripts/check-secrets.mjs",
@@ -32,6 +32,7 @@
     "test:theme": "node tests/theme.spec.mjs",
     "test:interaction": "node tests/interaction.spec.mjs",
     "test:a11y": "node tests/a11y.spec.mjs",
+    "test:crawl": "node tests/crawl.spec.mjs",
     "test:layout": "node tests/layout.spec.mjs",
     "verify": "npm run check:secrets && npm run typecheck && npm run lint && npm run format:check && npm run test && npm run build",
     "fetch:cepik-stats": "node scripts/fetch/cepik-stats.mjs",

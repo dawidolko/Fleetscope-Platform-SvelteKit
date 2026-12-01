@@ -42,9 +42,9 @@ for (const theme of ['light', 'dark']) {
     await page.close();
   }
   const page = await context.newPage();
-  await page.goto(`${BASE}/europa/?level=regions`, { waitUntil: 'networkidle' });
+  await page.goto(`${BASE}/europe/?level=regions`, { waitUntil: 'networkidle' });
   await page.waitForTimeout(800);
-  await audit(page, `[${theme}] /europa/?level=regions`);
+  await audit(page, `[${theme}] /europe/?level=regions`);
   await page.close();
   await context.close();
 }

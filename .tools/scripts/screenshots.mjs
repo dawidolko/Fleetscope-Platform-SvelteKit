@@ -48,7 +48,7 @@ const SHOTS = [
   { name: 'mobile-home-dark', path: '/', width: 390, height: 844, scheme: 'dark' },
   {
     name: 'mobile-map-light',
-    path: '/mapa/',
+    path: '/map/',
     width: 390,
     height: 844,
     scheme: 'light',

@@ -1,0 +1,10 @@
+{
+  "/mapa/": "/map/",
+  "/rejestracje/": "/registrations/",
+  "/elektryczne/": "/electric/",
+  "/europa/": "/europe/",
+  "/moje-auto/": "/my-car/",
+  "/zrodla/": "/sources/",
+  "/wsparcie/": "/support/",
+  "/dostepnosc/": "/accessibility/"
+}
