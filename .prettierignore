@@ -1,0 +1,10 @@
+node_modules
+build
+.svelte-kit
+package-lock.json
+static/a11y
+static/geo
+data/*.json
+tests/fixtures
+docs/screenshots
+.github/FUNDING.yml
