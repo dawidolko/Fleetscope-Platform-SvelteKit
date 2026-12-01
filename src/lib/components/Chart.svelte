@@ -1,0 +1,119 @@
+<!--
+  An Apache ECharts chart, loaded only in the browser and only the parts it
+  uses (line and bar charts on a canvas). The option is built from the theme's
+  colours and rebuilt when the theme changes. Charts are drawn without
+  animation; each page puts the same figures in a table next to the chart,
+  so the canvas is labelled as an image with a short summary.
+-->
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import type { EChartsCoreOption } from 'echarts/core';
+  import { readVar } from '$lib/classify';
+  import type { ChartColors } from '$lib/chart';
+
+  let {
+    build,
+    label,
+    height = 320,
+  }: {
+    build: (colors: ChartColors) => EChartsCoreOption;
+    label: string;
+    height?: number;
+  } = $props();
+
+  let container: HTMLDivElement | undefined = $state();
+  let chart: { setOption: (o: EChartsCoreOption, n?: boolean) => void } | undefined;
+
+  function colors(): ChartColors {
+    const amber = readVar('--amber');
+    const ink = readVar('--ink');
+    const charge = readVar('--charge');
+    const muted = readVar('--ink-muted');
+    return {
+      ink,
+      muted,
+      line: readVar('--line'),
+      amber,
+      red: readVar('--red'),
+      charge,
+      surface: readVar('--surface'),
+      series: [amber, ink, charge, muted, readVar('--ramp-3'), readVar('--red')],
+    };
+  }
+
+  function render() {
+    if (!chart) return;
+    const c = colors();
+    const option = build(c) as Record<string, unknown>;
+    chart.setOption(
+      {
+        animation: false,
+        textStyle: { fontFamily: 'Barlow, sans-serif', color: c.ink },
+        aria: { enabled: true, label: { description: label } },
+        ...option,
+      },
+      true,
+    );
+  }
+
+  $effect(() => {
+    void build;
+    render();
+  });
+
+  onMount(() => {
+    let disposed = false;
+    let cleanup = () => {};
+    (async () => {
+      const [core, charts, components, renderers] = await Promise.all([
+        import('echarts/core'),
+        import('echarts/charts'),
+        import('echarts/components'),
+        import('echarts/renderers'),
+      ]);
+      if (disposed || !container) return;
+      core.use([
+        charts.LineChart,
+        charts.BarChart,
+        components.GridComponent,
+        components.TooltipComponent,
+        components.LegendComponent,
+        components.AriaComponent,
+        renderers.CanvasRenderer,
+      ]);
+      const instance = core.init(container, undefined, { renderer: 'canvas' });
+      chart = instance;
+      render();
+      const resize = new ResizeObserver(() => instance.resize());
+      resize.observe(container);
+      const observer = new MutationObserver(() => render());
+      observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-theme', 'class'],
+      });
+      cleanup = () => {
+        resize.disconnect();
+        observer.disconnect();
+        instance.dispose();
+      };
+    })();
+    return () => {
+      disposed = true;
+      cleanup();
+    };
+  });
+</script>
+
+<div
+  class="chart"
+  style={`height: ${height}px`}
+  bind:this={container}
+  role="img"
+  aria-label={label}
+></div>
+
+<style>
+  .chart {
+    width: 100%;
+  }
+</style>

@@ -1,0 +1,377 @@
+<!--
+  The Poland map: voivodeships coloured by one of four measures (first
+  registrations in the latest month, per 1,000 inhabitants over twelve
+  months, the change against the twelve months before, and cars per 1,000
+  inhabitants), a panel for the selected voivodeship, its counties when the
+  CEPiK API snapshot has them, and the full table. The measure and the
+  voivodeship live in the address.
+-->
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import type { mapData } from '$lib/server/data';
+  import { useI18n } from '$lib/context';
+  import { formatChange, formatMonth, formatNumber, formatPercent, monthName } from '$lib/format';
+  import { classify } from '$lib/classify';
+  import { readParams, writeParams } from '$lib/url-state';
+  import { axisStyle, tooltipStyle, GRID, type ChartColors } from '$lib/chart';
+  import Seo from '$lib/components/Seo.svelte';
+  import MapView from '$lib/components/MapView.svelte';
+  import Legend from '$lib/components/Legend.svelte';
+  import Chart from '$lib/components/Chart.svelte';
+  import Change from '$lib/components/Change.svelte';
+  import ShareLink from '$lib/components/ShareLink.svelte';
+  import SourceNote from '$lib/components/SourceNote.svelte';
+  import ApiNotice from '$lib/components/ApiNotice.svelte';
+
+  let { data }: { data: ReturnType<typeof mapData> } = $props();
+  const i18n = $derived(useI18n());
+  const t = $derived(i18n.t);
+
+  const METRICS = ['latest', 'per1000', 'change', 'cars'] as const;
+  type Metric = (typeof METRICS)[number];
+  let metric = $state<Metric>('per1000');
+  let region = $state('14');
+  let ready = false;
+
+  onMount(() => {
+    const params = readParams();
+    const m = params.get('metric');
+    if (m && (METRICS as readonly string[]).includes(m)) metric = m as Metric;
+    const r = params.get('region');
+    if (r && data.voivodeships.some((v) => v.code === r)) region = r;
+    ready = true;
+  });
+
+  $effect(() => {
+    const values = { metric, region };
+    if (ready) writeParams(values, { metric: 'per1000', region: '14' });
+  });
+
+  type Row = (typeof data.voivodeships)[number];
+  const valueOf = (row: Row, m: Metric) =>
+    m === 'latest'
+      ? row.latest
+      : m === 'per1000'
+        ? row.per1000
+        : m === 'change'
+          ? row.change
+          : row.carsPer1000;
+  const formatMetric = (m: Metric, value: number | null) =>
+    value === null
+      ? '–'
+      : m === 'change'
+        ? formatChange(i18n.locale, value)
+        : m === 'per1000'
+          ? formatNumber(i18n.locale, value, 1)
+          : formatNumber(i18n.locale, value);
+
+  const values = $derived(
+    Object.fromEntries(data.voivodeships.map((v) => [v.code, valueOf(v, metric)])),
+  );
+  const classes = $derived(classify(Object.values(values)));
+  const current = $derived(
+    data.voivodeships.find((v) => v.code === region) ?? data.voivodeships[0],
+  );
+  const counties = $derived(data.counties.filter((c) => c.voivodeship === region));
+  const names = $derived(Object.fromEntries(data.voivodeships.map((v) => [v.code, v.name])));
+  const metricNote = $derived(
+    metric === 'cars'
+      ? t('map.metricNote.cars', { year: current.carsYear ?? '–' })
+      : t(`map.metricNote.${metric}`, { month: formatMonth(i18n.locale, data.latestMonth) }),
+  );
+
+  const buildTrend = (c: ChartColors) => ({
+    grid: GRID,
+    tooltip: tooltipStyle(c),
+    xAxis: {
+      type: 'category',
+      data: current.trend.map((p) => {
+        const [y, m] = p.month.split('-').map(Number);
+        return `${monthName(i18n.locale, m, 'short')} ${String(y).slice(2)}`;
+      }),
+      ...axisStyle(c),
+      splitLine: { show: false },
+    },
+    yAxis: { type: 'value', ...axisStyle(c) },
+    series: [
+      {
+        type: 'line',
+        name: t('map.trendSeries'),
+        data: current.trend.map((p) => p.value),
+        lineStyle: { color: c.amber, width: 2.5 },
+        itemStyle: { color: c.amber },
+        symbol: 'none',
+        areaStyle: { color: c.amber, opacity: 0.12 },
+      },
+    ],
+  });
+</script>
+
+<Seo
+  id="map"
+  title={t('map.title')}
+  description={t('map.description')}
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Dataset',
+      name: t('map.datasetName'),
+      description: t('map.description'),
+      creator: { '@type': 'Organization', name: 'Ministerstwo Cyfryzacji (CEPiK)' },
+      license: 'https://creativecommons.org/licenses/by/4.0/',
+      spatialCoverage: 'Poland',
+      temporalCoverage: `2014-01/${data.latestMonth}`,
+      isBasedOn: 'https://dane.gov.pl/pl/dataset/487',
+    },
+  ]}
+/>
+
+<div class="wrap page">
+  <h1>{t('map.h1')}</h1>
+  <p class="lead">{t('map.lead')}</p>
+
+  <div class="controls">
+    <div class="segmented" role="group" aria-label={t('map.metricLabel')}>
+      {#each METRICS as m (m)}
+        <button
+          type="button"
+          class="button"
+          aria-pressed={metric === m}
+          onclick={() => (metric = m)}
+        >
+          {t(`map.metric.${m}`)}
+        </button>
+      {/each}
+    </div>
+    <label class="control">
+      {t('map.regionLabel')}
+      <select bind:value={region}>
+        {#each data.voivodeships as v (v.code)}
+          <option value={v.code}>{v.name}</option>
+        {/each}
+      </select>
+    </label>
+    <ShareLink />
+  </div>
+  <p class="metric-note">{metricNote}</p>
+
+  <div class="layout">
+    <div class="map-col">
+      <MapView
+        outline="/geo/poland-voivodeships.json"
+        {values}
+        {names}
+        {classes}
+        selected={region}
+        onselect={(id) => (region = id)}
+        format={(v) => formatMetric(metric, v)}
+        label={t('map.mapLabel')}
+        height={500}
+      />
+      <Legend {classes} format={(v) => formatMetric(metric, v)} />
+    </div>
+
+    <section class="panel bezel" aria-labelledby="panel-title" aria-live="polite">
+      <h2 id="panel-title">{current.name}</h2>
+      <dl class="figures">
+        {#each METRICS as m (m)}
+          <div class:active={metric === m}>
+            <dt>{t(`map.metric.${m}`)}</dt>
+            <dd class="num">
+              {#if m === 'change'}
+                <Change value={current.change} />
+              {:else}
+                {formatMetric(m, valueOf(current, m))}
+              {/if}
+            </dd>
+          </div>
+        {/each}
+      </dl>
+      <h3>{t('map.trendTitle')}</h3>
+      <Chart build={buildTrend} label={t('map.trendChart', { name: current.name })} height={200} />
+    </section>
+  </div>
+
+  <section class="counties" aria-labelledby="counties-title">
+    <h2 id="counties-title">{t('map.countiesTitle', { name: current.name })}</h2>
+    {#if counties.length}
+      <p>{t('map.countiesText', { month: formatMonth(i18n.locale, data.countiesMonth) })}</p>
+      <div class="table-scroll">
+        <table class="data">
+          <thead>
+            <tr>
+              <th scope="col">{t('map.county')}</th>
+              <th scope="col" class="n">{t('map.countyCars')}</th>
+              <th scope="col">{t('map.countyMakes')}</th>
+              <th scope="col" class="n">{t('map.countyElectric')}</th>
+              <th scope="col" class="n">{t('map.countyYear')}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {#each counties as c (c.county)}
+              <tr>
+                <th scope="row">{c.county}</th>
+                <td class="n">{formatNumber(i18n.locale, c.total)}</td>
+                <td>
+                  {c.makes
+                    .slice(0, 3)
+                    .map(([make]) => make)
+                    .join(', ')}
+                </td>
+                <td class="n">{formatPercent(i18n.locale, (c.fuel.electric ?? 0) / c.total)}</td>
+                <td class="n">{formatNumber(i18n.locale, c.meanYear, 1)}</td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+    {:else}
+      <ApiNotice status={data.stamps.api} what={t('map.countiesPending')} />
+    {/if}
+  </section>
+
+  <section class="all" aria-labelledby="table-title">
+    <h2 id="table-title">{t('map.tableTitle')}</h2>
+    <p>{t('map.tableText')}</p>
+    <div class="table-scroll">
+      <table class="data">
+        <thead>
+          <tr>
+            <th scope="col">{t('map.voivodeship')}</th>
+            {#each METRICS as m (m)}
+              <th scope="col" class="n">{t(`map.metric.${m}`)}</th>
+            {/each}
+          </tr>
+        </thead>
+        <tbody>
+          {#each data.voivodeships as v (v.code)}
+            <tr aria-current={v.code === region ? 'true' : undefined}>
+              <th scope="row">
+                <button
+                  type="button"
+                  class="row-select"
+                  aria-pressed={v.code === region}
+                  onclick={() => (region = v.code)}
+                >
+                  {v.name}
+                </button>
+              </th>
+              <td class="n">{formatMetric('latest', v.latest)}</td>
+              <td class="n">{formatMetric('per1000', v.per1000)}</td>
+              <td class="n">{formatMetric('change', v.change)}</td>
+              <td class="n">{formatMetric('cars', v.carsPer1000)}</td>
+            </tr>
+          {/each}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <SourceNote
+    sources={[
+      {
+        name: 'CEPiK (dane.gov.pl)',
+        period: formatMonth(i18n.locale, data.stamps.cepik.period),
+        fetchedAt: data.stamps.cepik.fetchedAt,
+      },
+      {
+        name: 'Eurostat',
+        period: current.carsYear ?? '–',
+        fetchedAt: data.stamps.eurostat.fetchedAt,
+      },
+    ]}
+  />
+</div>
+
+<style>
+  .page {
+    padding-top: 2.5rem;
+  }
+
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 1rem 1.5rem;
+    margin: 1.5rem 0 0.5rem;
+  }
+
+  .metric-note {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  .map-col {
+    display: grid;
+    gap: 0.75rem;
+  }
+
+  .panel {
+    padding: 1.25rem 1.4rem;
+  }
+
+  .figures {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem 1rem;
+    margin: 0 0 1rem;
+  }
+
+  .figures div {
+    padding-left: 0.6rem;
+    border-left: 3px solid var(--line);
+  }
+
+  .figures div.active {
+    border-left-color: var(--amber);
+  }
+
+  dt {
+    font-size: var(--step--1);
+    color: var(--ink-muted);
+  }
+
+  dd {
+    margin: 0;
+    font-size: var(--step-2);
+    font-weight: 600;
+    color: var(--amber-ink);
+  }
+
+  .counties,
+  .all {
+    margin-top: 3rem;
+  }
+
+  .row-select {
+    background: none;
+    border: 0;
+    padding: 0.3rem 0;
+    min-height: 32px;
+    color: var(--amber-ink);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+  }
+
+  .row-select[aria-pressed='true'] {
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  @media (max-width: 900px) {
+    .layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

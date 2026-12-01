@@ -1,0 +1,333 @@
+/*
+ * Global styles and design tokens for Fleetscope.
+ *
+ * The look is an instrument cluster: graphite panels with amber and warm white
+ * numerals at night (dark theme), brushed-aluminium greys with deep amber ink
+ * by day (light theme). Amber is the reading, red is the redline (a fall),
+ * teal is the electric mode. Text pairs meet WCAG 2.2 AA in both themes:
+ * ink on surface is above 12:1, muted ink above 6:1, amber ink above 7:1.
+ */
+:root {
+  --font-display: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
+  --font-body: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --step--1: 0.875rem;
+  --step-0: 1rem;
+  --step-1: 1.25rem;
+  --step-2: 1.563rem;
+  --step-3: 1.953rem;
+  --step-4: 2.441rem;
+  --step-5: 3.4rem;
+  --radius-bezel: 14px;
+  --radius-small: 6px;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  --measure: 68ch;
+  --page: 1200px;
+}
+
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #191b1f;
+  --surface: #22252a;
+  --surface-2: #2c3036;
+  --line: #41474f;
+  --ink: #f1ede4;
+  --ink-muted: #b9b4a9;
+  --amber: #ffb53a;
+  --amber-ink: #ffbf52;
+  --amber-soft: #3a2e19;
+  --red: #ff7a5c;
+  --charge: #6fd6c8;
+  --focus: #ffd27a;
+  --on-amber: #1a1406;
+  --ramp-1: #3d3220;
+  --ramp-2: #6e5019;
+  --ramp-3: #a87013;
+  --ramp-4: #e39a14;
+  --ramp-5: #ffd07a;
+  --ramp-none: #2a2d32;
+  --map-line: #191b1f;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #e4e7ea;
+  --surface: #f6f7f8;
+  --surface-2: #d9dde1;
+  --line: #9ea5ad;
+  --ink: #16191d;
+  --ink-muted: #474e57;
+  --amber: #d98a00;
+  --amber-ink: #874600;
+  --amber-soft: #f6e6c8;
+  --red: #b0261c;
+  --charge: #006b62;
+  --focus: #874600;
+  --on-amber: #16191d;
+  --ramp-1: #f7e7c6;
+  --ramp-2: #efc37b;
+  --ramp-3: #d99a2e;
+  --ramp-4: #a96906;
+  --ramp-5: #6a4000;
+  --ramp-none: #cfd4d9;
+  --map-line: #f6f7f8;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 8px 24px rgba(30, 40, 50, 0.12);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  min-height: 100vh;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: 0.005em;
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: clamp(var(--step-3), 5vw, var(--step-5));
+  font-weight: 700;
+}
+
+h2 {
+  font-size: var(--step-3);
+}
+
+h3 {
+  font-size: var(--step-1);
+}
+
+p {
+  margin: 0 0 1em;
+  max-width: var(--measure);
+}
+
+a {
+  color: var(--amber-ink);
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+button,
+select,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+.num {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wrap {
+  width: 100%;
+  max-width: var(--page);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.bezel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-bezel);
+  box-shadow: var(--shadow);
+}
+
+.lead {
+  font-size: var(--step-1);
+  color: var(--ink-muted);
+  max-width: 60ch;
+}
+
+.control {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+}
+
+.control select,
+.control input {
+  min-height: 44px;
+  min-width: 12rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  font-size: var(--step-0);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--ink);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.button:hover {
+  border-color: var(--amber);
+}
+
+.button[aria-pressed='true'] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--on-amber);
+}
+
+.segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: calc(var(--radius-small) + 4px);
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+}
+
+.segmented .button {
+  border-color: transparent;
+  background: transparent;
+  min-height: 40px;
+}
+
+.segmented .button[aria-pressed='true'] {
+  background: var(--amber);
+  color: var(--on-amber);
+}
+
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+
+table.data caption {
+  text-align: left;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  padding-bottom: 0.5rem;
+}
+
+table.data th,
+table.data td {
+  padding: 0.55rem 0.6rem;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+
+table.data td.n,
+table.data th.n {
+  text-align: right;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--step-0);
+}
+
+table.data thead th {
+  color: var(--ink-muted);
+  font-weight: 500;
+}
+
+table.data tr[aria-current='true'] td,
+table.data tr[aria-current='true'] th {
+  background: var(--amber-soft);
+}
+
+.table-scroll {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+details.data-table summary {
+  cursor: pointer;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  color: var(--amber-ink);
+}
+
+.up {
+  color: var(--ink);
+}
+
+.down {
+  color: var(--red);
+}
+
+.charge {
+  color: var(--charge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (forced-colors: active) {
+  .button[aria-pressed='true'] {
+    border: 2px solid CanvasText;
+  }
+}

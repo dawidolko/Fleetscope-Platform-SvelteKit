@@ -1,0 +1,55 @@
+<!--
+  Theme switch. The choice is stored on the device; without one the page
+  follows the system preference, which the inline script in app.html applies
+  before the first paint.
+-->
+<script lang="ts">
+  import { onMount } from 'svelte';
+  import { useI18n } from '$lib/context';
+
+  const i18n = $derived(useI18n());
+  let dark = $state(true);
+
+  onMount(() => {
+    dark = document.documentElement.getAttribute('data-theme') !== 'light';
+  });
+
+  function toggle() {
+    dark = !dark;
+    const theme = dark ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('fleetscope-theme', theme);
+    } catch {
+      return;
+    }
+  }
+</script>
+
+<button type="button" class="theme" aria-pressed={dark} onclick={toggle}>
+  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+    <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z" fill="currentColor" opacity={dark ? 1 : 0.35} />
+  </svg>
+  <span>{i18n.t('theme.dark')}</span>
+</button>
+
+<style>
+  .theme {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+    color: var(--ink);
+    cursor: pointer;
+    font-size: var(--step--1);
+  }
+
+  .theme[aria-pressed='true'] {
+    color: var(--amber-ink);
+    border-color: var(--amber);
+  }
+</style>

@@ -32,6 +32,10 @@ export default ts.config(
     },
   },
   {
+    files: ['src/lib/components/Seo.svelte'],
+    rules: { 'svelte/no-at-html-tags': 'off' },
+  },
+  {
     rules: {
       '@typescript-eslint/no-unused-vars': [
         'error',
