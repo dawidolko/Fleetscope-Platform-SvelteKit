@@ -1,0 +1,104 @@
+/*
+ * Interaction tests: filters write themselves into the address and a linked
+ * address restores the view, the keyboard can choose a voivodeship from the
+ * table, the maps and charts draw, the skip link reaches the content, and the
+ * mobile menu opens.
+ *
+ *   npm run build && npm run serve
+ *   npm run test:interaction
+ */
+import { chromium } from 'playwright';
+import { BASE } from './pages.mjs';
+
+const results = [];
+const check = (name, pass, detail = '') => {
+  results.push(pass);
+  console.log(`${pass ? 'PASS' : 'FAIL'}  ${name}${detail ? ` (${detail})` : ''}`);
+};
+const browser = await chromium.launch();
+const errors = [];
+
+{
+  const page = await browser.newPage();
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(`${BASE}/mapa/`, { waitUntil: 'networkidle' });
+  await page.getByRole('button', { name: 'Zmiana w rok' }).click();
+  await page.selectOption('select', '12');
+  await page.waitForFunction(() => location.search.includes('region=12'));
+  check(
+    'the map writes the measure and the region into the address',
+    page.url().includes('metric=change') && page.url().includes('region=12'),
+    page.url(),
+  );
+  check(
+    'the panel shows the chosen voivodeship',
+    (await page.textContent('#panel-title')) === 'Małopolskie',
+  );
+  await page.getByRole('button', { name: 'Pomorskie', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  check(
+    'the keyboard chooses a voivodeship from the table',
+    (await page.textContent('#panel-title')) === 'Pomorskie',
+  );
+  await page.waitForSelector('.maplibregl-canvas');
+  check('the map draws', (await page.locator('.maplibregl-canvas').count()) === 1);
+  await page.close();
+}
+
+{
+  const page = await browser.newPage();
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto(`${BASE}/en/electric/?country=DE`, { waitUntil: 'networkidle' });
+  check('a linked address restores the country', (await page.inputValue('select')) === 'DE');
+  await page.waitForSelector('.chart canvas');
+  check('the charts draw', (await page.locator('.chart canvas').count()) >= 2);
+  await page.close();
+}
+
+{
+  const page = await browser.newPage();
+  await page.goto(`${BASE}/rejestracje/?type=motorcycle&region=02`, { waitUntil: 'networkidle' });
+  const selects = page.locator('select');
+  check(
+    'registrations restore type and region',
+    (await selects.nth(0).inputValue()) === 'motorcycle' &&
+      (await selects.nth(1).inputValue()) === '02',
+  );
+  await page.close();
+}
+
+{
+  const page = await browser.newPage();
+  await page.goto(`${BASE}/`, { waitUntil: 'networkidle' });
+  await page.keyboard.press('Tab');
+  check(
+    'the first Tab reaches the skip link',
+    (await page.evaluate(() => document.activeElement?.className)).includes('skip'),
+  );
+  await page.keyboard.press('Enter');
+  check(
+    'the skip link moves focus to the content',
+    (await page.evaluate(() => document.activeElement?.id)) === 'main',
+  );
+  await page.close();
+}
+
+{
+  const page = await browser.newPage({ viewport: { width: 360, height: 740 } });
+  await page.goto(`${BASE}/en/`, { waitUntil: 'networkidle' });
+  const nav = page.locator('#site-nav');
+  check('the mobile menu starts closed', !(await nav.isVisible()));
+  await page.getByRole('button', { name: 'Menu' }).click();
+  check('the mobile menu opens', await nav.isVisible());
+  check(
+    'the page does not scroll sideways at 360 px',
+    (await page.evaluate(() => document.documentElement.scrollWidth)) <= 360,
+  );
+  await page.close();
+}
+
+check('no script errors on the visited pages', errors.length === 0, errors.join(' | '));
+await browser.close();
+const failed = results.filter((pass) => !pass).length;
+console.log(`\n${results.length - failed}/${results.length} passed`);
+process.exit(failed ? 1 : 0);

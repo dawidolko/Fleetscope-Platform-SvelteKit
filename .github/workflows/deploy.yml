@@ -1,0 +1,133 @@
+# =============================================================================
+# Builds the prerendered site and publishes it to GitHub Pages.
+#
+# Quality gates run first and the deploy depends on them: a push that fails
+# the secrets scan, typecheck, lint, formatting, the unit and data tests, the
+# build or the browser suites (theme, interaction, axe) never reaches the
+# live site. The published artifact carries static/CNAME, so the custom
+# domain fleetscope.dawidolko.pl stays attached.
+# =============================================================================
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-deploy
+  cancel-in-progress: false
+
+env:
+  NODE_VERSION: '24'
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Scan for committed credentials
+        run: npm run check:secrets
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Unit and data tests
+        run: npm test
+
+  test:
+    name: Build and browser tests
+    runs-on: ubuntu-latest
+    needs: verify
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Resolve the Playwright version
+        id: pw
+        run: echo "version=$(node -p "require('playwright/package.json').version")" >> "$GITHUB_OUTPUT"
+
+      - name: Cache the browser
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ steps.pw.outputs.version }}
+
+      - name: Install Chromium
+        if: steps.pw-cache.outputs.cache-hit != 'true'
+        run: npx playwright install chromium
+
+      - name: Build
+        run: npm run build
+
+      - name: Check the build output
+        run: |
+          test -f build/CNAME || { echo "::error::build/CNAME is missing"; exit 1; }
+          test -f build/index.html || { echo "::error::build/index.html is missing"; exit 1; }
+          test -f build/en/index.html || { echo "::error::build/en/index.html is missing"; exit 1; }
+          test -f build/sitemap.xml || { echo "::error::build/sitemap.xml is missing"; exit 1; }
+          echo "Built $(find build -name '*.html' | wc -l | tr -d ' ') HTML pages."
+
+      - name: Serve the build
+        run: |
+          node .tools/scripts/serve.mjs 4791 &
+          npx --yes wait-on@8.0.1 http://localhost:4791/ --timeout 30000
+
+      - name: Theme tests
+        run: npm run test:theme
+
+      - name: Interaction tests
+        run: npm run test:interaction
+
+      - name: Accessibility audit
+        run: npm run test:a11y
+
+      - name: Upload the site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build
+
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    needs: test
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

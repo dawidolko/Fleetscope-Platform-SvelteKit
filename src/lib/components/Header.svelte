@@ -48,15 +48,8 @@
         {/each}
       </ul>
       <div class="tools">
-        <a
-          class="lang"
-          href={otherPath}
-          hreflang={other}
-          lang={other}
-          data-sveltekit-reload
-          aria-label={i18n.t('nav.switchLanguage')}
-        >
-          {other.toUpperCase()}
+        <a class="lang" href={otherPath} hreflang={other} lang={other} data-sveltekit-reload>
+          {other.toUpperCase()}<span class="visually-hidden">: {i18n.t('nav.switchLanguage')}</span>
         </a>
         <ThemeToggle />
       </div>
