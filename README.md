@@ -1,94 +1,230 @@
+<p align="center">
+  <a href="https://fleetscope.dawidolko.pl/"><img src="docs/readme/banner.webp" alt="Fleetscope: what the roads really drive. A speedometer dial showing the share of new cars in Poland that plug in, next to the headline" width="100%"></a>
+</p>
+
 # Fleetscope
 
-> 🚗 **What the roads really drive**
+> 🚗 **What the roads really drive** - official vehicle registration data from Poland's CEPiK register and from Eurostat, read like an instrument cluster
 
-Fleetscope turns official vehicle registration data into answers people actually ask: which makes dominate my county, how fast are electric cars growing here, how old are the cars around me, and how many cars like mine are registered nearby. It starts with Poland's central vehicle register (CEPiK) and adds the European picture from Eurostat, so a Polish county can be read next to a German state or a French region.
+**Fleetscope** turns registration statistics into answers people actually ask: how many cars Poland registers every month and where, how fast cars that plug in are growing, how the Polish fleet compares with the rest of Europe, and how many cars like mine were registered. It is published in Polish and English.
 
-![Status](https://img.shields.io/badge/status-planning-orange) ![Version](https://img.shields.io/badge/version-0.1.0-blue) ![SvelteKit 2](https://img.shields.io/badge/SvelteKit_2-2f3b52) ![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-2f3b52) ![License](https://img.shields.io/badge/License-MIT-green)
+There is no backend and no tracking. Scheduled jobs fetch the sources once a month and commit JSON snapshots; every page is prerendered from them and served by GitHub Pages. Every screen names its source, the period it covers and the date of the last fetch.
 
-**Status:** planning. This release (v0.1.0) holds the plan, the structure and the data sources; the application is built in the next releases. Planned address: [fleetscope.dawidolko.pl](https://fleetscope.dawidolko.pl).
+[![Deploy](https://github.com/dawidolko/Fleetscope-Platform-SvelteKit/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Fleetscope-Platform-SvelteKit/actions/workflows/deploy.yml)
+[![Fetch data](https://github.com/dawidolko/Fleetscope-Platform-SvelteKit/actions/workflows/fetch-data.yml/badge.svg)](https://github.com/dawidolko/Fleetscope-Platform-SvelteKit/actions/workflows/fetch-data.yml)
+![Version](https://img.shields.io/badge/version-0.9.0-blue)
+![SvelteKit](https://img.shields.io/badge/SvelteKit-2-FF3E00?logo=svelte&logoColor=white)
+![Svelte](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![MapLibre GL](https://img.shields.io/badge/MapLibre_GL-6-396CB2)
+![ECharts](https://img.shields.io/badge/Apache_ECharts-6-AA344D)
+![WCAG](https://img.shields.io/badge/WCAG%202.2-AA-16A34A?logo=accessibleicon&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+**[Live site](https://fleetscope.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started) · [Data sources](#-data-sources)
 
 ---
 
-## 🎯 Planned Features
+## 🎯 Key Features
 
-- **County map** with the leading makes, fuel types and fleet age for every Polish county and voivodeship
-- **"Cars like mine"**: pick make, model and year and see how many are registered in your area and how that changed
-- **The electric curve**: new registrations of BEV and PHEV cars month by month, per region, with the share of the whole fleet
-- **Europe side by side**: passenger cars per 1,000 people, fuel mix and fleet age across EU countries
-- **Shareable views**: every filter lives in the URL, so a view can be linked and embedded
+- 🧭 **Dashboard** - A speedometer dial for the share of new cars in Poland that plug in, against the EU average, an odometer of the whole Polish car fleet, the latest month of first registrations against a year earlier, car density against the EU, and two years of registrations month by month
+- 🗺️ **Poland map** - Every voivodeship coloured by first registrations in the latest month, per 1,000 inhabitants over twelve months, the change against the twelve months before, or cars per 1,000 inhabitants; a panel with the last 24 months and a full table
+- 📈 **Registrations** - Every month since January 2014, for 17 vehicle types and 16 voivodeships, with the last four years side by side
+- ⚡ **The electric curve** - Battery electric, plug-in hybrid and non-plug hybrid cars for any EU or EFTA country: new registrations, their share of new cars and of the whole fleet, and a country ranking
+- 🇪🇺 **Europe side by side** - Car density, the battery electric and diesel shares of the fleet, cars over 20 years old and the battery electric share of new cars for 31 countries, and car density for every NUTS 2 region, with any two countries' regions next to each other
+- 🔎 **Cars like mine** - Make, model and production year counted by voivodeship from the CEPiK API (fills in once the API answers, see [Data sources](#-data-sources))
+- 🔗 **Shareable views** - Every filter lives in the address, a button copies the link, and `?embed=1` hides the header and footer for an iframe
+- 🌐 **Bilingual** - Polish at `/`, English at `/en/`, with `hreflang`, `lang` and canonical addresses; every visible string is in `lang/pl.json` and `lang/en.json`
+- ♿ **Accessible** - WCAG 2.2 AA in both themes, checked by axe on every page; every map and chart has a table with the same figures
 
-## 🌍 Poland First, Then Everywhere
+---
 
-Poland is read at county level from CEPiK. Every EU country is read at national and regional level from Eurostat, and the same screens work for both, so the site is useful outside Poland from day one.
+## 🖼️ Screenshots
 
-## 📡 Data Sources
+| Dashboard - dark theme                                                                                                                                     | Dashboard - light theme                                                     |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| ![The Fleetscope dashboard in the dark theme, with the speedometer dial for plug-in cars and the odometer of the Polish fleet](docs/readme/home-dark.webp) | ![The Fleetscope dashboard in the light theme](docs/readme/home-light.webp) |
 
-| Source | What it gives | Access | Terms |
-| ------ | ------------- | ------ | ----- |
-| CEPiK API (Ministry of Digital Affairs) | Vehicle registrations by region, make, model, fuel and year | Public, no key | Open government data, attribution required |
-| Eurostat API | Passenger car stock and new registrations by fuel and country | Public, no key | Free reuse with attribution (Commission Decision 2011/833/EU) |
+| Poland map                                                                                                                          | The electric curve                                                                                                 |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| ![The voivodeship map coloured by first registrations per 1,000 inhabitants, with the Mazowieckie panel](docs/readme/map-dark.webp) | ![The electric curve for Poland with the dial, the readouts and the yearly chart](docs/readme/electric-light.webp) |
 
-Data refresh: **monthly**. Every screen names its source and the time of the last update. The terms of each source are checked again before launch.
+| Europe by region                                                                          | Phone                                                                                                                                                               |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| ![Car density for every NUTS 2 region of Europe on one map](docs/readme/europe-dark.webp) | ![The dashboard on a phone in the dark theme](docs/readme/mobile-home-dark.webp) ![The Poland map on a phone in the light theme](docs/readme/mobile-map-light.webp) |
 
-## 🏗️ Architecture
-
-A monthly job pulls the registration statistics, aggregates them per region and writes compact JSON snapshots into `data/`. The site is prerendered from those snapshots, so the pages load without calling any API.
-
-## 🛠️ Technology Stack
-
-| Area | Choice |
-| ---- | ------ |
-| Framework | SvelteKit 2 with the static adapter, Svelte 5, TypeScript |
-| Map | MapLibre GL with county and NUTS 2 boundaries |
-| Charts | Apache ECharts |
-| Data jobs | Node 24 scripts, scheduled GitHub Actions |
-| Hosting | GitHub Pages |
+---
 
 ## 🎨 Design
 
-A dark instrument-cluster look: gauges, a speedometer-style dial for the EV share, amber and white numerals on graphite.
+Fleetscope reads as an instrument cluster, because what it shows are readings: a count, a rate, a share against a reference.
+
+- **Graphite and amber.** At night the panels are graphite with amber and warm white numerals; by day they are brushed-aluminium grey with deep amber ink. Amber is the reading, red is the redline (a fall), teal is the electric mode.
+- **One moving part.** The dial's needle sweeps up from zero once when the dashboard loads, and stays still for readers who prefer reduced motion. Nothing else animates.
+- **Instruments, not cards.** The dashboard strip is one bezel divided like a cluster: an odometer with a drum window per digit, then two readouts. Numerals are Barlow Semi Condensed with tabular figures, body text is Barlow.
+- **Maps without a base map.** The outlines are drawn by MapLibre from local GeoJSON, on the panel colour, with a five-step amber ramp and a key.
+
+---
+
+## 🛠️ Technology Stack
+
+### Frontend
+
+- **SvelteKit 2** with the static adapter, **Svelte 5** (runes), **TypeScript**
+- **MapLibre GL 6** for the choropleth maps, with no tile server
+- **Apache ECharts 6**, tree-shaken to line and bar charts
+- **Barlow** and **Barlow Semi Condensed**, self-hosted through Fontsource
+
+### Data
+
+- **Node 24** fetch jobs without dependencies, one per source
+- **GitHub Actions** monthly schedule that commits the snapshots and redeploys
+
+### Tooling & Quality
+
+- **svelte-check**, **ESLint 9** (flat config with eslint-plugin-svelte and typescript-eslint), **Prettier 3**
+- **node:test** for the parsers and aggregations, **Playwright** with **axe-core** for the browser suites
+- A credentials scan over every tracked file
+
+### Infrastructure
+
+- **GitHub Pages**, deployed with `actions/deploy-pages` behind the quality gates
+- Custom domain **fleetscope.dawidolko.pl** (`static/CNAME`)
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js 24 (`nvm use` reads `.nvmrc`)
+- npm 11
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/dawidolko/Fleetscope-Platform-SvelteKit.git
+cd Fleetscope-Platform-SvelteKit
+```
+
+### 2. Install Dependencies
+
+```bash
+npm ci
+```
+
+### 3. Run
+
+```bash
+npm run dev        # development server
+npm run build      # prerender the site into build/
+npm run serve      # serve build/ at http://localhost:4791
+```
+
+### Configuration
+
+No keys are needed: every source is public. The support links are in `src/lib/config.ts`; `PATRONITE_URL` is empty by default, and while it is empty no Patronite link is rendered.
+
+---
+
+## 📡 Data Sources
+
+| Source                                                                                              | What it gives                                                                      | Access                                | Terms                                                         |
+| --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------- |
+| CEPiK statistics on [dane.gov.pl](https://dane.gov.pl/pl/dataset/487) (Ministry of Digital Affairs) | First registrations per month since 2014, by voivodeship and by vehicle type       | Public, no key                        | CC BY 4.0, attribution required                               |
+| [CEPiK API](https://api.cepik.gov.pl/doc) (Ministry of Digital Affairs)                             | Anonymised single-vehicle records: make, model, year, fuel, county                 | Public, no key, 100 requests a minute | Open government data, attribution required                    |
+| [Eurostat](https://ec.europa.eu/eurostat)                                                           | Car density, fleet and new cars by fuel, fleet by age, NUTS 2 fleet and population | Public, no key                        | Free reuse with attribution (Commission Decision 2011/833/EU) |
+| Eurostat GISCO, NUTS 2024                                                                           | Map outlines                                                                       | Public download                       | © EuroGeographics for the administrative boundaries           |
+
+**State on 2026-12-01:** the CEPiK statistics and Eurostat are connected; the first snapshot runs to October 2026. The CEPiK API answered every request with `504` (`API-ERR-100001`), so the county table, the monthly electric curve per voivodeship and the cars like mine view show a "not responding" notice with the date of the last attempt. The monthly job tries again and fills them in on its first successful run. Details in [.docs/data-sources.md](.docs/data-sources.md).
+
+### How to refresh
+
+```bash
+npm run fetch:all          # all three jobs
+npm run fetch:cepik-stats  # or one at a time
+npm run test:data          # shape check of the snapshots
+```
+
+The [Fetch data](.github/workflows/fetch-data.yml) workflow runs on the 3rd of every month, commits changed snapshots and starts a deploy.
+
+---
+
+## ♿ Accessibility
+
+The site targets WCAG 2.2 Level AA in both themes.
+
+- Every map and every chart has a table with the same figures; every area on a map can be chosen from a list or a table with the keyboard.
+- A skip link, visible focus, 44 px targets for the controls, and `aria-pressed` on every toggle.
+- Colour never carries meaning alone: a fall is red and has a minus sign and a down arrow; the API notice has a lamp and a sentence.
+- `prefers-reduced-motion` stops the needle sweep; `forced-colors` keeps the pressed state visible.
+- The shared accessibility panel in the corner changes text size, contrast, colours, link underlining, the font and animation, and remembers the choice on the device. It changes how the page looks to the reader and does not by itself make the site compliant.
+
+`tests/a11y.spec.mjs` runs axe against every page in both languages and both themes. Automated testing catches only part of the problems; the [accessibility statement](https://fleetscope.dawidolko.pl/dostepnosc/) lists the known limits.
+
+---
+
+## 🧪 Testing
+
+```bash
+npm run verify        # secrets, typecheck, lint, formatting, unit and data tests, build
+npm run test:browser  # theme, interaction and axe suites (needs npm run serve)
+```
+
+| Suite                               | Covers                                                                                |
+| ----------------------------------- | ------------------------------------------------------------------------------------- |
+| `tests/unit/csv.test.mjs`           | Every historic shape of the CEPiK CSV files, from real fixtures                       |
+| `tests/unit/regions.test.mjs`       | Voivodeship names and vehicle type labels in every spelling                           |
+| `tests/unit/jsonstat.test.mjs`      | The Eurostat JSON-stat reader                                                         |
+| `tests/unit/cepik-records.test.mjs` | The CEPiK API aggregation, the swapped year field, the month range                    |
+| `tests/unit/i18n.test.mjs`          | Same keys and placeholders in both languages; every key used exists                   |
+| `tests/data-shape.spec.mjs`         | The committed snapshots, including that both CEPiK datasets agree                     |
+| `tests/theme.spec.mjs`              | Theme at first paint, explicit choice across the language switch                      |
+| `tests/interaction.spec.mjs`        | Filters in the address, keyboard choice, maps and charts draw, skip link, mobile menu |
+| `tests/a11y.spec.mjs`               | axe on every page, both themes                                                        |
+
+---
 
 ## 📁 Project Structure
 
 ```
 Fleetscope-Platform-SvelteKit/
-├── .docs/                 Architecture, data sources and roadmap notes
-├── .github/FUNDING.yml    GitHub Sponsors button
-├── data/                  Snapshots written by the fetch jobs (JSON), committed
+├── .docs/                 Architecture, data sources and roadmap
+├── .github/workflows/     deploy.yml (gates, then Pages) and fetch-data.yml (monthly)
+├── .tools/scripts/        Secrets scan, map outlines, icons, screenshots, static server
+├── data/                  Snapshots written by the fetch jobs, committed
 ├── docs/readme/           Banner and screenshots for this README
 ├── lang/                  pl.json and en.json, every visible string
-├── public/                Static files served as they are
-├── scripts/fetch/         One job per data source, run on a schedule
-├── src/                   The application
-├── .env.example           Names of the keys the jobs need (values never in git)
-├── AGENTS.md              Rules for coding agents working in this repository
-├── CHANGELOG.md
-├── CNAME                  fleetscope.dawidolko.pl
-└── LICENSE
+├── scripts/fetch/         One job per source, with shared code in lib/
+├── src/
+│   ├── lib/components/    Dial, odometer, map, chart, legend, header, footer, SEO
+│   ├── lib/pages/         One component per page, shared by both languages
+│   ├── lib/server/        Build-time data selectors
+│   └── routes/            Polish routes at the root, English under en/
+├── static/                CNAME, icons, sharing image, outlines, accessibility panel
+└── tests/                 Unit, data and browser suites
 ```
 
-## 🗺️ Roadmap
+---
 
-- [x] **v0.1.0**: plan, data sources, structure
-- [ ] **v0.2.0**: data jobs and the first snapshots in `data/`
-- [ ] **v0.3.0**: the main screens in Polish and English
-- [ ] **v0.4.0**: accessibility pass, tests, SEO
-- [ ] **v1.0.0**: public launch at [fleetscope.dawidolko.pl](https://fleetscope.dawidolko.pl)
+## 🚢 Deployment
 
-## 🔗 Related Projects
+Pushing to `main` runs [`deploy.yml`](.github/workflows/deploy.yml): verify (secrets, typecheck, lint, formatting, unit and data tests) → build and browser tests (theme, interaction, axe) → deploy to GitHub Pages. A build that fails any gate never reaches the live site. The Pages source is "GitHub Actions" and the custom domain is fleetscope.dawidolko.pl.
 
-- **[Revline](https://revline.dawidolko.pl)**: motoring news and recalls
-- **[Voltfare](https://voltfare.dawidolko.pl)**: EV charging prices
+---
 
 ## 💖 Support
 
-Fleetscope will be free, without ads and without tracking. If you want to help keep it running, you can support the work through [GitHub Sponsors](https://github.com/sponsors/dawidolko).
+Fleetscope is free, has no ads and no tracking. If it answered a question for you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko). The same link is in the footer of every page and on the [support page](https://fleetscope.dawidolko.pl/wsparcie/).
 
 ## 📄 License
 
-MIT, see [LICENSE](LICENSE). The data belongs to its sources and is used under their terms listed above.
+The code is open source under the [MIT License](LICENSE). The data belongs to its sources and is used under their terms listed above.
+
+---
 
 ## 👨‍💻 Author
 
-**Dawid Olko**: [dawidolko.pl](https://dawidolko.pl) · [GitHub](https://github.com/dawidolko)
+**Dawid Olko** · Fullstack / AI Developer
+
+[Website](https://dawidolko.pl) · [GitHub](https://github.com/dawidolko)

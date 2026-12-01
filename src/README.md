@@ -1,3 +1,3 @@
 # src
 
-The application. Built from v0.3.0 on; see the technology stack in the main README.
+The SvelteKit application. Routes in `routes/` are thin: each one loads its slice from `lib/server/data.ts` and renders a page component from `lib/pages/`, shared by both languages. See [.docs/architecture.md](../.docs/architecture.md).

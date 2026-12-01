@@ -1,3 +1,3 @@
 # docs/readme
 
-The banner (`banner.webp`) and the screenshots used in the main README, added at v1.0.0.
+The banner and the screenshots used in the main README, taken from the built site with `npm run screenshots`.
