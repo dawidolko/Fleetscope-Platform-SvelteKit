@@ -9,7 +9,7 @@
  */
 export function decodeText(bytes) {
   try {
-    return new TextDecoder('utf-8', { fatal: true }).decode(bytes).replace(/^﻿/, '');
+    return new TextDecoder('utf-8', { fatal: true }).decode(bytes).replace(/^\uFEFF/, '');
   } catch {
     return new TextDecoder('windows-1250').decode(bytes);
   }
@@ -25,7 +25,7 @@ function detectSeparator(headerLine) {
 }
 
 function parseNumber(cell) {
-  const cleaned = String(cell ?? '').replace(/[\s "]/g, '');
+  const cleaned = String(cell ?? '').replace(/[\s\u00a0"]/g, '');
   if (cleaned === '') return null;
   const value = Number(cleaned);
   return Number.isFinite(value) ? value : Number.NaN;
