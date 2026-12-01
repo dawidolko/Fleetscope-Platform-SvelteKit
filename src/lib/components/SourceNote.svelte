@@ -48,6 +48,12 @@
     gap: 0.25rem 1rem;
   }
 
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+  }
+
   .name {
     color: var(--ink);
     font-weight: 500;

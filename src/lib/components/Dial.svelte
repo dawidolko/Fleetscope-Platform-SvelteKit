@@ -66,7 +66,7 @@
 </script>
 
 <figure class="dial">
-  <svg viewBox="0 0 320 300" aria-hidden="true" focusable="false">
+  <svg viewBox="0 0 320 316" aria-hidden="true" focusable="false">
     <circle {cx} {cy} r="150" class="face" />
     <path d={arc(start, start + sweep, radius)} class="track" />
     <path d={arc(start, needleAngle, radius)} class="reading" />
