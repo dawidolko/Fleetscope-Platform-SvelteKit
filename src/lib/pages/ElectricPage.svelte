@@ -6,6 +6,7 @@
   curve per Polish region waits for the CEPiK API snapshot.
 -->
 <script lang="ts">
+  import { scrollRegion } from '$lib/scroll-region';
   import { onMount } from 'svelte';
   import type { electricData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
@@ -256,7 +257,7 @@
     </div>
     <details class="data-table">
       <summary>{t('common.showTable')}</summary>
-      <div class="table-scroll">
+      <div class="table-scroll" use:scrollRegion={t('common.tableRegion')}>
         <table class="data">
           <caption>{t('ev.newTitle', { country: name(country) })}</caption>
           <thead>
@@ -298,7 +299,7 @@
     </div>
     <details class="data-table">
       <summary>{t('common.showTable')}</summary>
-      <div class="table-scroll">
+      <div class="table-scroll" use:scrollRegion={t('common.tableRegion')}>
         <table class="data">
           <caption>{t('ev.fleetTitle', { country: name(country) })}</caption>
           <thead>
@@ -327,7 +328,7 @@
   <section aria-labelledby="ev-rank">
     <h2 id="ev-rank">{t('ev.rankTitle')}</h2>
     <p>{t('ev.rankText')}</p>
-    <div class="table-scroll">
+    <div class="table-scroll" use:scrollRegion={t('common.tableRegion')}>
       <table class="data rank">
         <thead>
           <tr>

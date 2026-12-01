@@ -6,6 +6,7 @@
   registrations month by month.
 -->
 <script lang="ts">
+  import { scrollRegion } from '$lib/scroll-region';
   import type { homeData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
   import { formatNumber, formatPercent, formatMonth, monthName } from '$lib/format';
@@ -151,7 +152,7 @@
   </div>
   <details class="data-table">
     <summary>{t('common.showTable')}</summary>
-    <div class="table-scroll">
+    <div class="table-scroll" use:scrollRegion={t('common.tableRegion')}>
       <table class="data">
         <caption>{t('home.trendTitle')}</caption>
         <thead>

@@ -7,6 +7,7 @@
   and countries live in the address.
 -->
 <script lang="ts">
+  import { scrollRegion } from '$lib/scroll-region';
   import { onMount } from 'svelte';
   import type { europeData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
@@ -170,7 +171,7 @@
   {#if level === 'countries'}
     <section aria-labelledby="eu-table">
       <h2 id="eu-table">{t('eu.tableTitle', { metric: t(`eu.metric.${activeMetric}`) })}</h2>
-      <div class="table-scroll">
+      <div class="table-scroll" use:scrollRegion={t('common.tableRegion')}>
         <table class="data">
           <thead>
             <tr>
@@ -235,7 +236,7 @@
     </div>
     <div class="pair">
       {#each [{ code: country, rows: regionsA }, { code: compare, rows: regionsB }] as side (side.code + side.rows.length)}
-        <div class="table-scroll">
+        <div class="table-scroll" use:scrollRegion={t('common.tableRegion')}>
           <table class="data">
             <caption>{name(side.code)}</caption>
             <thead>

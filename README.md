@@ -181,7 +181,7 @@ npm run test:browser  # theme, interaction and axe suites (needs npm run serve)
 | `tests/data-shape.spec.mjs`         | The committed snapshots, including that both CEPiK datasets agree                     |
 | `tests/theme.spec.mjs`              | Theme at first paint, explicit choice across the language switch                      |
 | `tests/interaction.spec.mjs`        | Filters in the address, keyboard choice, maps and charts draw, skip link, mobile menu |
-| `tests/a11y.spec.mjs`               | axe on every page, both themes                                                        |
+| `tests/a11y.spec.mjs`               | axe on every page, both themes and phone width                                        |
 
 ---
 

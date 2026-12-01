@@ -7,6 +7,7 @@
   voivodeship live in the address.
 -->
 <script lang="ts">
+  import { scrollRegion } from '$lib/scroll-region';
   import { onMount } from 'svelte';
   import type { mapData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
@@ -196,7 +197,7 @@
     <h2 id="counties-title">{t('map.countiesTitle', { name: current.name })}</h2>
     {#if counties.length}
       <p>{t('map.countiesText', { month: formatMonth(i18n.locale, data.countiesMonth) })}</p>
-      <div class="table-scroll">
+      <div class="table-scroll" use:scrollRegion={t('common.tableRegion')}>
         <table class="data">
           <thead>
             <tr>
@@ -233,7 +234,7 @@
   <section class="all" aria-labelledby="table-title">
     <h2 id="table-title">{t('map.tableTitle')}</h2>
     <p>{t('map.tableText')}</p>
-    <div class="table-scroll">
+    <div class="table-scroll" use:scrollRegion={t('common.tableRegion')}>
       <table class="data">
         <thead>
           <tr>

@@ -3,8 +3,10 @@
  *
  * Every page is checked in both themes against the WCAG 2.0, 2.1 and 2.2 A
  * and AA rules, after the maps and charts have drawn, and once more on the
- * map pages with the region view switched on. Automated checks find only part
- * of the problems: passing this suite is a floor, not a certificate.
+ * map pages with the region view switched on. A second pass repeats every page
+ * at phone width with the data tables opened, because tables only scroll
+ * sideways there. Automated checks find only part of the problems: passing
+ * this suite is a floor, not a certificate.
  *
  *   npm run build && npm run serve
  *   npm run test:a11y
@@ -47,10 +49,23 @@ for (const theme of ['light', 'dark']) {
   await context.close();
 }
 
+const phone = await browser.newContext({ viewport: { width: 360, height: 800 } });
+for (const path of PAGES) {
+  const page = await phone.newPage();
+  await page.goto(BASE + path, { waitUntil: 'networkidle' });
+  await page.evaluate(() => {
+    for (const details of document.querySelectorAll('details')) details.open = true;
+  });
+  await page.waitForTimeout(800);
+  await audit(page, `[phone] ${path}`);
+  await page.close();
+}
+await phone.close();
+
 await browser.close();
 console.log(
   violationCount === 0
-    ? `\nNo WCAG A/AA violations across ${PAGES.length + 1} views in both themes.`
+    ? `\nNo WCAG A/AA violations across ${PAGES.length + 1} views in both themes and ${PAGES.length} at phone width.`
     : `\n${violationCount} violation group(s) found.`,
 );
 process.exit(violationCount > 0 ? 1 : 0);

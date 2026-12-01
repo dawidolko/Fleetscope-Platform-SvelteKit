@@ -10,7 +10,7 @@
 - Cars like mine and county figures, ready for the CEPiK API; both say so while the API does not respond.
 - Polish and English, light and dark theme, links that keep every filter, an embed mode.
 - Monthly data jobs for the CEPiK statistics (dane.gov.pl), the CEPiK API and Eurostat, with a shape check.
-- Accessibility: tables for every map and chart, keyboard selection, the shared settings panel, axe tests in both themes.
+- Accessibility: tables for every map and chart, keyboard selection and keyboard scrolling of wide tables, the shared settings panel, axe tests in both themes and at phone width.
 - SEO: titles, descriptions, canonical and hreflang links, Open Graph image, JSON-LD, sitemap, robots.txt and llms.txt.
 - Deployment to GitHub Pages behind quality gates; support links for GitHub Sponsors.
 

@@ -5,6 +5,7 @@
   months and says so.
 -->
 <script lang="ts">
+  import { scrollRegion } from '$lib/scroll-region';
   import type { YearSeries } from '$lib/types';
   import { useI18n } from '$lib/context';
   import { formatNumber, monthName } from '$lib/format';
@@ -62,7 +63,7 @@
 </div>
 <details class="data-table">
   <summary>{i18n.t('common.showTable')}</summary>
-  <div class="table-scroll">
+  <div class="table-scroll" use:scrollRegion={i18n.t('common.tableRegion')}>
     <table class="data">
       <caption>{label}</caption>
       <thead>

@@ -6,6 +6,7 @@
   empty. The choice lives in the address.
 -->
 <script lang="ts">
+  import { scrollRegion } from '$lib/scroll-region';
   import { onMount } from 'svelte';
   import type { myCarData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
@@ -136,7 +137,7 @@
             car: `${make} ${model}${year ? ` (${year})` : ''}`,
           })}
         </h2>
-        <div class="table-scroll">
+        <div class="table-scroll" use:scrollRegion={t('common.tableRegion')}>
           <table class="data">
             <thead>
               <tr>
