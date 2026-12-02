@@ -21,6 +21,7 @@
   import SourceNote from '$lib/components/SourceNote.svelte';
   import PageLayout from '$lib/components/PageLayout.svelte';
   import Pagination from '$lib/components/Pagination.svelte';
+  import Carousel from '$lib/components/Carousel.svelte';
 
   let { data }: { data: ReturnType<typeof europeData> } = $props();
   const i18n = $derived(useI18n());
@@ -114,8 +115,44 @@
   const selectedRow = $derived(countryRows.find((c) => c.code === country));
   const rank = $derived(ranked.findIndex((c) => c.code === country) + 1);
   const pagedRanked = $derived(ranked.slice((page - 1) * size, page * size));
+  const pl = $derived(countryRows.find((c) => c.code === 'PL'));
+  const plRank = (m: Metric) =>
+    [...countryRows]
+      .filter((c) => c[m] !== null)
+      .sort((a, b) => (b[m] ?? -1) - (a[m] ?? -1))
+      .findIndex((c) => c.code === 'PL') + 1;
+  const figures = $derived([
+    {
+      label: t('eu.figPer1000', { year: pl?.per1000Year ?? '–' }),
+      value: fmt('per1000', pl?.per1000 ?? null),
+      detail: t('eu.figEu', { value: fmt('per1000', euRow?.per1000 ?? null) }),
+    },
+    {
+      label: t('eu.figRank', { total: countryRows.filter((c) => c.per1000 !== null).length }),
+      value: plRank('per1000') ? `${plRank('per1000')}${i18n.locale === 'pl' ? '.' : ''}` : '–',
+    },
+    {
+      label: t('eu.figOld', { year: pl?.ageYear ?? '–' }),
+      value: fmt('over20Share', pl?.over20Share ?? null),
+    },
+    {
+      label: t('eu.figNewBev', { year: pl?.newYear ?? '–' }),
+      value: fmt('newBevShare', pl?.newBevShare ?? null),
+    },
+  ]);
+  const leaders = $derived(ranked.filter((c) => c[activeMetric] !== null).slice(0, 12));
+
+  function pickCountry(code: string) {
+    level = 'countries';
+    country = code;
+    document.getElementById('eu-map')?.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  }
+
   const sections = $derived([
     { id: 'eu-map', label: t('pagenav.map') },
+    { id: 'eu-leaders', label: t('eu.leadersNav') },
     ...(level === 'countries' ? [{ id: 'eu-table', label: t('pagenav.table') }] : []),
     { id: 'eu-regions', label: t('eu.regionsTitle') },
     { id: 'next-steps', label: t('home.nextTitle') },
@@ -173,10 +210,12 @@
     period: data.stamps.eurostat.period,
     date: formatDate(i18n.locale, data.stamps.eurostat.fetchedAt),
   })}
+  photo="page-europe"
+  position="50% 70%"
+  title={t('eu.h1')}
+  lead={t('eu.lead')}
+  {figures}
 >
-  <h1>{t('eu.h1')}</h1>
-  <p class="lead">{t('eu.lead')}</p>
-
   <div class="controls">
     <div class="segmented" role="group" aria-label={t('eu.levelLabel')}>
       {#each LEVELS as l (l)}
@@ -247,6 +286,33 @@
         <p>{t('eu.panelHint')}</p>
       {/if}
     </aside>
+  </section>
+
+  <section class="leaders" aria-labelledby="eu-leaders">
+    <Carousel
+      label={t('eu.leadersTitle', { metric: t(`eu.metric.${activeMetric}`) })}
+      width="min(76%, 14rem)"
+    >
+      {#snippet head()}
+        <h2 id="eu-leaders">{t('eu.leadersTitle', { metric: t(`eu.metric.${activeMetric}`) })}</h2>
+        <p class="muted">{t('eu.leadersIntro')}</p>
+      {/snippet}
+      {#each leaders as row, index (row.code)}
+        <li class="leader" class:active={level === 'countries' && row.code === country}>
+          <span class="leader-top">
+            <span class="leader-name">{name(row.code)}</span>
+            <span class="leader-no num" aria-hidden="true">{index + 1}</span>
+          </span>
+          <span class="leader-value num">{fmt(activeMetric, row[activeMetric])}</span>
+          <span class="leader-meta">
+            {t(`eu.metric.${activeMetric}`)}, {yearOf(row, activeMetric) ?? '–'}
+          </span>
+          <button type="button" class="button" onclick={() => pickCountry(row.code)}>
+            {t('eu.leadersShow')}<span class="visually-hidden">: {name(row.code)}</span>
+          </button>
+        </li>
+      {/each}
+    </Carousel>
   </section>
 
   {#if level === 'countries'}
@@ -358,6 +424,73 @@
 </PageLayout>
 
 <style>
+  .leaders {
+    margin-top: 3rem;
+  }
+
+  .leaders h2 {
+    margin: 0;
+  }
+
+  .muted {
+    color: var(--ink-muted);
+  }
+
+  .leader {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    height: 100%;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .leader.active {
+    border-top-color: var(--amber);
+  }
+
+  .leader-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .leader-no {
+    flex: none;
+    color: var(--ink-muted);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  .leader-name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .leader-value {
+    font-size: var(--step-3);
+    font-weight: 700;
+    color: var(--amber-ink);
+    line-height: 1.1;
+  }
+
+  .leader-meta {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  .leader .button {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
   .controls,
   .pickers {
     display: flex;
