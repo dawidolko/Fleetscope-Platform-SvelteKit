@@ -1,5 +1,5 @@
 <!--
-  One instrument readout: a label, a large amber figure and an optional line
+  One register field: a label, a large figure and an optional line
   beneath it for the comparison or the period.
 -->
 <script lang="ts">
@@ -21,6 +21,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.2rem;
+    min-width: 0;
   }
 
   .label {
@@ -29,10 +30,11 @@
   }
 
   .value {
-    font-size: clamp(1.8rem, 5vw, 2.6rem);
+    font-size: clamp(1.6rem, 4vw, 2.2rem);
     font-weight: 700;
-    color: var(--amber-ink);
+    color: var(--ink);
     line-height: 1.05;
+    font-variant-numeric: tabular-nums;
   }
 
   .detail {

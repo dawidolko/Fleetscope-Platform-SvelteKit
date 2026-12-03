@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0 (2026-12-03)
+
+- A new identity: the registration office meets a data atlas. Register cards with the field codes of the registration certificate (B, D.1, D.3, P.3), the whole fleet written into the comb boxes of a form, data dates as rubber stamps, a graticule under every page, and a calm civic palette of registry paper, slate ink, petrol teal and stamp red. Source Serif 4 for titles and Public Sans for text and figures replace Barlow. A new mark (a folded atlas sheet), icons and sharing image.
+- One control height (44 px) and one radius for selects, buttons, the language and theme switches, the menu, slider arrows and back to top; disclosure arrows have their own padding; focus and hover in the accent colour.
+- My car: a clear stamp while the CEPiK API has not delivered a month yet, instead of an awkward empty period.
+- Copy no longer describes the site as a dashboard of gauges.
+
 ## 1.0.0-rc.3 (2026-12-02)
 
 - Every inner page opens with a photographic header (CC0 and public-domain photographs, one per page) that carries the title, the data stamp with a live lamp and up to four live figures from the page's own data.

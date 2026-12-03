@@ -60,7 +60,7 @@
     height: 100%;
     overflow: hidden;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius-bezel);
     background: var(--surface);
     box-shadow: var(--shadow);
     transition:
@@ -71,13 +71,13 @@
   .card:hover,
   .card:focus-within {
     transform: translateY(-3px);
-    border-color: var(--amber);
+    border-color: var(--accent);
   }
 
   .thumb {
     aspect-ratio: 16 / 9;
     overflow: hidden;
-    border-bottom: 3px solid var(--amber);
+    border-bottom: 3px solid var(--accent);
   }
 
   .text {
@@ -103,7 +103,7 @@
 
   .card:hover a,
   a:focus-visible {
-    color: var(--amber-ink);
+    color: var(--accent-ink);
     text-decoration: underline;
   }
 

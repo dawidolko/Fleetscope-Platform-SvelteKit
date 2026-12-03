@@ -101,7 +101,7 @@
   .uses li {
     padding: 1.25rem;
     border: 1px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius-bezel);
     background: var(--surface);
   }
 
@@ -110,9 +110,9 @@
     place-items: center;
     width: 2rem;
     height: 2rem;
-    border-radius: 50%;
-    background: var(--amber);
-    color: var(--on-amber);
+    border: 2px solid var(--accent);
+    border-radius: 2px;
+    color: var(--accent-ink);
     font-weight: 700;
   }
 
@@ -133,7 +133,7 @@
     padding: 1.5rem;
     border: 1px solid var(--line);
     border-top: 3px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius-bezel);
     background: var(--surface);
     box-shadow: var(--shadow);
   }
@@ -148,12 +148,12 @@
   }
 
   .way.primary {
-    border-top-color: var(--amber);
+    border-top-color: var(--accent);
   }
 
   .way.primary .button {
-    background: var(--amber);
-    border-color: var(--amber);
-    color: var(--on-amber);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
   }
 </style>

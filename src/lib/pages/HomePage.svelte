@@ -62,7 +62,7 @@
         type: 'bar',
         name: t('home.trendSeries'),
         data: data.trend.map((point) => point.value),
-        itemStyle: { color: c.amber, borderRadius: [2, 2, 0, 0] },
+        itemStyle: { color: c.accent, borderRadius: [2, 2, 0, 0] },
         barWidth: '62%',
       },
     ],
@@ -88,8 +88,8 @@
   </div>
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="intro">
-      <p class="kicker">
-        <span class="lamp" aria-hidden="true"></span>{t('home.kicker', {
+      <p class="kicker stamp-mark">
+        {t('home.kicker', {
           month: formatMonth(i18n.locale, data.latestMonth),
         })}
       </p>
@@ -120,7 +120,7 @@
           total: formatNumber(i18n.locale, data.ev.total),
         })}
       </p>
-      <p class="dial-note stamp">
+      <p class="dial-note stamp stamp-mark">
         {t('home.stamp', {
           month: formatMonth(i18n.locale, data.latestMonth),
           date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
@@ -323,9 +323,9 @@
     z-index: -1;
     background: linear-gradient(
       90deg,
-      rgb(14 15 17 / 0.94) 0%,
-      rgb(14 15 17 / 0.82) 55%,
-      rgb(14 15 17 / 0.62) 100%
+      rgb(11 22 30 / 0.94) 0%,
+      rgb(11 22 30 / 0.82) 55%,
+      rgb(11 22 30 / 0.62) 100%
     );
   }
 
@@ -334,35 +334,9 @@
   }
 
   .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin: 0 0 1.1rem;
-    padding: 0.3rem 0.85rem 0.3rem 0.7rem;
-    border: 1px solid rgb(255 255 255 / 0.35);
-    border-radius: 999px;
-    background: rgb(14 15 17 / 0.6);
-    color: #eceef0;
-    font-size: var(--step--1);
-  }
-
-  .lamp {
-    flex: none;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: #ffb53a;
-    animation: lamp 2.4s ease-out 3;
-  }
-
-  @keyframes lamp {
-    0% {
-      box-shadow: 0 0 0 0 rgb(255 181 58 / 0.6);
-    }
-    70%,
-    100% {
-      box-shadow: 0 0 0 0.5rem rgb(255 181 58 / 0);
-    }
+    margin: 0 0 1.2rem;
+    color: #ffb4a8;
+    background: rgb(11 22 30 / 0.55);
   }
 
   .hero-band .lead {
@@ -370,21 +344,27 @@
   }
 
   .hero-band .button {
-    background: rgb(14 15 17 / 0.75);
+    background: rgb(11 22 30 / 0.75);
     color: #fff;
-    border-color: rgb(255 255 255 / 0.55);
+    border-color: rgb(255 255 255 / 0.6);
+  }
+
+  .hero-band .button:hover {
+    color: #fff;
+    border-color: #8fe0da;
   }
 
   .hero-band .button:first-child {
-    background: var(--amber);
-    color: var(--on-amber);
-    border-color: var(--amber);
+    background: #8fe0da;
+    color: #06201f;
+    border-color: #8fe0da;
   }
 
   .hero-band .gauge {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: var(--radius-bezel);
+    border-top: 4px solid var(--accent);
+    border-radius: 2px 2px var(--radius-bezel) var(--radius-bezel);
     padding: 1.25rem 1rem;
     color: var(--ink);
   }
@@ -435,11 +415,11 @@
     justify-content: center;
     width: 2rem;
     height: 2rem;
-    border-radius: 50%;
-    background: var(--amber);
-    color: var(--on-amber);
-    font-family: var(--font-display);
+    border: 2px solid var(--accent);
+    border-radius: 2px;
+    color: var(--accent-ink);
     font-weight: 700;
+    font-variant-numeric: tabular-nums;
   }
 
   .status {
@@ -492,9 +472,9 @@
   }
 
   .primary {
-    background: var(--amber);
-    color: var(--on-amber);
-    border-color: var(--amber);
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: var(--accent);
   }
 
   .hero {
@@ -560,7 +540,7 @@
   }
 
   .bar.pl {
-    background: var(--amber);
+    background: var(--accent);
   }
 
   .bar.eu {

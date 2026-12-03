@@ -197,8 +197,8 @@
     width: 44px;
     height: 44px;
     padding: 0;
-    border: 1px solid var(--line);
-    border-radius: 50%;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-small);
     background: var(--surface);
     color: var(--ink);
     cursor: pointer;
@@ -209,9 +209,9 @@
   }
 
   .ctl:hover:not(:disabled) {
-    background: var(--amber);
-    border-color: var(--amber);
-    color: var(--on-amber);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
   }
 
   .ctl:disabled {

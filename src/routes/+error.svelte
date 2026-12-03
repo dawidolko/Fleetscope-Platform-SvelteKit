@@ -30,7 +30,7 @@
   .code {
     font-size: 5rem;
     font-weight: 700;
-    color: var(--amber-ink);
+    color: var(--accent-ink);
     margin: 0;
     line-height: 1;
   }

@@ -80,8 +80,8 @@
   .card {
     padding: 1.5rem;
     border: 1px solid var(--line);
-    border-top: 3px solid var(--amber);
-    border-radius: 12px;
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius-bezel);
     background: var(--surface);
   }
 

@@ -146,10 +146,14 @@
 <PageLayout
   {sections}
   current="mycar"
-  stamp={t('common.stampCepik', {
-    month: data.months.length ? formatMonth(i18n.locale, data.months.at(-1)) : t('api.none'),
-    date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
-  })}
+  stamp={data.months.length
+    ? t('common.stampCepik', {
+        month: formatMonth(i18n.locale, data.months.at(-1)),
+        date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
+      })
+    : t('common.stampCepikPending', {
+        date: formatDate(i18n.locale, data.stamps.api.lastAttempt ?? data.stamps.cepik.fetchedAt),
+      })}
   photo="page-my-car"
   position="50% 60%"
   title={t('car.h1')}
@@ -191,7 +195,7 @@
     </section>
     <form id="car-pickers" class="pickers" onsubmit={(event) => event.preventDefault()}>
       <label class="control">
-        {t('car.make')}
+        <span><span class="code" aria-hidden="true">D.1</span> {t('car.make')}</span>
         <select bind:value={make} onchange={() => ((model = ''), (year = ''))}>
           <option value="">{t('car.choose')}</option>
           {#each makes as option (option)}
@@ -200,7 +204,7 @@
         </select>
       </label>
       <label class="control">
-        {t('car.model')}
+        <span><span class="code" aria-hidden="true">D.3</span> {t('car.model')}</span>
         <select bind:value={model} disabled={!make} onchange={() => (year = '')}>
           <option value="">{t('car.choose')}</option>
           {#each models as option (option)}
@@ -274,8 +278,8 @@
     height: 100%;
     padding: 1rem 1.1rem 1.1rem;
     border: 1px solid var(--line);
-    border-top: 3px solid var(--amber);
-    border-radius: 12px;
+    border-top: 3px solid var(--accent);
+    border-radius: var(--radius-bezel);
     background: var(--surface);
     box-shadow: var(--shadow);
   }
@@ -289,7 +293,7 @@
   .make-value {
     font-size: var(--step-2);
     font-weight: 700;
-    color: var(--amber-ink);
+    color: var(--accent-ink);
   }
 
   .make-meta {

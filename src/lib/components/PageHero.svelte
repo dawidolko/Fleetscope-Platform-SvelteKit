@@ -1,9 +1,9 @@
 <!--
   The photographic header of every inner page: a full-width photograph under
-  a dark wash, the data stamp as a pill with a live lamp, the page title and
+  a dark wash, the data date as a rubber stamp, the page title and
   lead, optional actions, and up to four live figures read from the page's
   own data. The photograph loads first (it is the largest paint), and the
-  figures sit on solid panels so their contrast never depends on the photo.
+  figures sit on paper register cards so their contrast never depends on the photo.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
@@ -22,7 +22,7 @@
     title: string;
     lead: string;
     kicker?: string;
-    figures?: { label: string; value: string; detail?: string }[];
+    figures?: { label: string; value: string; detail?: string; code?: string }[];
     position?: string;
     actions?: Snippet;
   } = $props();
@@ -46,7 +46,7 @@
   <div class="wrap inner" class:with-figures={figures.length > 0}>
     <div class="text">
       {#if kicker}
-        <p class="kicker"><span class="lamp" aria-hidden="true"></span>{kicker}</p>
+        <p class="kicker stamp-mark">{kicker}</p>
       {/if}
       <h1>{title}</h1>
       <p class="lead">{lead}</p>
@@ -58,7 +58,10 @@
       <dl class="figures">
         {#each figures as figure (figure.label)}
           <div class="figure">
-            <dt>{figure.label}</dt>
+            <dt>
+              {#if figure.code}<span class="code" aria-hidden="true">{figure.code}</span>
+              {/if}{figure.label}
+            </dt>
             <dd class="num">{figure.value}</dd>
             {#if figure.detail}
               <dd class="detail">{figure.detail}</dd>
@@ -74,7 +77,7 @@
   .page-hero {
     position: relative;
     isolation: isolate;
-    color: #f4f5f6;
+    color: #f3f6f8;
     overflow: hidden;
   }
 
@@ -96,11 +99,11 @@
     background:
       linear-gradient(
         90deg,
-        rgb(14 15 17 / 0.93) 0%,
-        rgb(14 15 17 / 0.8) 50%,
-        rgb(14 15 17 / 0.55) 100%
+        rgb(11 22 30 / 0.94) 0%,
+        rgb(11 22 30 / 0.82) 50%,
+        rgb(11 22 30 / 0.58) 100%
       ),
-      linear-gradient(0deg, rgb(14 15 17 / 0.55), transparent 40%);
+      linear-gradient(0deg, rgb(11 22 30 / 0.55), transparent 40%);
   }
 
   .inner {
@@ -115,27 +118,10 @@
   }
 
   .kicker {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    margin: 0 0 1.1rem;
-    padding: 0.3rem 0.85rem 0.3rem 0.7rem;
-    border: 1px solid rgb(255 255 255 / 0.35);
-    border-radius: 999px;
-    background: rgb(14 15 17 / 0.6);
-    color: #eceef0;
-    font-size: var(--step--1);
+    margin: 0 0 1.2rem;
     max-width: 100%;
-  }
-
-  .lamp {
-    flex: none;
-    width: 0.55rem;
-    height: 0.55rem;
-    border-radius: 50%;
-    background: #ffb53a;
-    box-shadow: 0 0 0 0 rgb(255 181 58 / 0.6);
-    animation: lamp 2.4s ease-out 3;
+    color: #ffb4a8;
+    background: rgb(11 22 30 / 0.55);
   }
 
   h1 {
@@ -158,15 +144,20 @@
   }
 
   .actions :global(.button) {
-    background: rgb(14 15 17 / 0.75);
+    background: rgb(11 22 30 / 0.75);
     color: #fff;
-    border-color: rgb(255 255 255 / 0.55);
+    border-color: rgb(255 255 255 / 0.6);
+  }
+
+  .actions :global(.button:hover) {
+    color: #fff;
+    border-color: #8fe0da;
   }
 
   .actions :global(.button:first-child) {
-    background: #ffb53a;
-    color: #1a1406;
-    border-color: #ffb53a;
+    background: #8fe0da;
+    color: #06201f;
+    border-color: #8fe0da;
   }
 
   .figures {
@@ -179,20 +170,28 @@
   .figure {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.35rem;
     min-width: 0;
-    padding: 0.9rem 1rem;
-    border: 1px solid rgb(255 255 255 / 0.16);
-    border-top: 3px solid #ffb53a;
-    border-radius: 10px;
-    background: #17191d;
+    padding: 0.75rem 0.9rem 0.8rem;
+    border-top: 4px solid #0f6b70;
+    border-radius: 2px 2px 6px 6px;
+    background: #f4f6f8;
+    color: #15212c;
+    box-shadow: 0 10px 24px -14px rgb(0 0 0 / 0.6);
   }
 
   dt {
-    order: 2;
-    color: #c9cdd2;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid #c3cbd3;
+    color: #3f4b58;
     font-size: var(--step--1);
+    font-weight: 600;
     line-height: 1.35;
+  }
+
+  dt :global(.code) {
+    color: #0b5a5f;
+    margin-right: 0.2rem;
   }
 
   dd {
@@ -200,28 +199,18 @@
   }
 
   dd.num {
-    order: 1;
-    color: #fff;
-    font-size: clamp(1.45rem, 2.6vw, 2rem);
+    color: #15212c;
+    font-size: clamp(1.4rem, 2.4vw, 1.85rem);
     font-weight: 700;
     line-height: 1.1;
+    font-variant-numeric: tabular-nums;
     overflow-wrap: anywhere;
   }
 
   .detail {
-    order: 3;
-    color: #ffcf7d;
+    color: #0b5a5f;
     font-size: var(--step--1);
-  }
-
-  @keyframes lamp {
-    0% {
-      box-shadow: 0 0 0 0 rgb(255 181 58 / 0.6);
-    }
-    70%,
-    100% {
-      box-shadow: 0 0 0 0.5rem rgb(255 181 58 / 0);
-    }
+    font-weight: 600;
   }
 
   @media (max-width: 900px) {
@@ -233,12 +222,6 @@
   @media (max-width: 420px) {
     .figure {
       padding: 0.75rem;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .lamp {
-      animation: none;
     }
   }
 </style>

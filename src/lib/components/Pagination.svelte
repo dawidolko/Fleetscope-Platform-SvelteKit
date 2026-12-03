@@ -112,7 +112,7 @@
     min-height: 44px;
     padding: 0 2.1rem 0 0.75rem;
     border: 1px solid var(--line);
-    border-radius: 8px;
+    border-radius: var(--radius-small);
     background: var(--surface) var(--chevron) no-repeat right 0.6rem center / 1rem;
     color: var(--ink);
     appearance: none;
@@ -120,7 +120,7 @@
   }
 
   select:hover {
-    border-color: var(--amber);
+    border-color: var(--accent);
   }
 
   nav {
@@ -151,13 +151,13 @@
   }
 
   button:hover:not(:disabled) {
-    border-color: var(--amber);
+    border-color: var(--accent);
   }
 
   button[aria-current='page'] {
-    background: var(--amber);
-    border-color: var(--amber);
-    color: var(--on-amber);
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
     font-weight: 600;
   }
 

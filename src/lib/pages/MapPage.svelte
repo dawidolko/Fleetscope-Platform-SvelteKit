@@ -135,6 +135,7 @@
   const total12 = $derived(data.voivodeships.reduce((sum, v) => sum + (v.last12 ?? 0), 0));
   const figures = $derived([
     {
+      code: 'B',
       label: t('map.figTotal', { month: formatMonth(i18n.locale, data.latestMonth) }),
       value: formatNumber(i18n.locale, total12),
     },
@@ -177,10 +178,10 @@
         type: 'line',
         name: t('map.trendSeries'),
         data: current.trend.map((p) => p.value),
-        lineStyle: { color: c.amber, width: 2.5 },
-        itemStyle: { color: c.amber },
+        lineStyle: { color: c.accent, width: 2.5 },
+        itemStyle: { color: c.accent },
         symbol: 'none',
-        areaStyle: { color: c.amber, opacity: 0.12 },
+        areaStyle: { color: c.accent, opacity: 0.12 },
       },
     ],
   });
@@ -432,13 +433,13 @@
     padding: 1rem 1.1rem 1.1rem;
     border: 1px solid var(--line);
     border-top: 3px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius-bezel);
     background: var(--surface);
     box-shadow: var(--shadow);
   }
 
   .rank-card.active {
-    border-top-color: var(--amber);
+    border-top-color: var(--accent);
   }
 
   .rank-top {
@@ -465,7 +466,7 @@
   .rank-value {
     font-size: var(--step-3);
     font-weight: 700;
-    color: var(--amber-ink);
+    color: var(--accent-ink);
     line-height: 1.1;
   }
 
@@ -521,7 +522,7 @@
   }
 
   .figures div.active {
-    border-left-color: var(--amber);
+    border-left-color: var(--accent);
   }
 
   dt {
@@ -533,7 +534,7 @@
     margin: 0;
     font-size: var(--step-2);
     font-weight: 600;
-    color: var(--amber-ink);
+    color: var(--accent-ink);
   }
 
   .counties,
@@ -546,7 +547,7 @@
     border: 0;
     padding: 0.3rem 0;
     min-height: 32px;
-    color: var(--amber-ink);
+    color: var(--accent-ink);
     text-decoration: underline;
     text-underline-offset: 0.18em;
     cursor: pointer;

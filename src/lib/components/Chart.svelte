@@ -28,7 +28,7 @@
   let chart: { setOption: (o: EChartsCoreOption, n?: boolean) => void } | undefined;
 
   function colors(): ChartColors {
-    const amber = readVar('--amber');
+    const accent = readVar('--accent');
     const ink = readVar('--ink');
     const charge = readVar('--charge');
     const muted = readVar('--ink-muted');
@@ -36,11 +36,11 @@
       ink,
       muted,
       line: readVar('--line'),
-      amber,
+      accent,
       red: readVar('--red'),
       charge,
       surface: readVar('--surface'),
-      series: [amber, ink, charge, muted, readVar('--ramp-3'), readVar('--red')],
+      series: [accent, ink, charge, muted, readVar('--ramp-3'), readVar('--red')],
     };
   }
 
@@ -75,7 +75,7 @@
     chart.setOption(
       {
         animation: false,
-        textStyle: { fontFamily: 'Barlow, sans-serif', color: c.ink },
+        textStyle: { fontFamily: 'Public Sans, sans-serif', color: c.ink },
         aria: { enabled: true, label: { description: label } },
         ...option,
       },

@@ -96,6 +96,7 @@
   const euPlLatest = $derived(eu?.years.find((row) => row.year === plLatest?.year));
   const figures = $derived([
     {
+      code: 'P.3',
       label: t('ev.figShare', { year: plLatest?.year ?? '–' }),
       value: formatPercent(i18n.locale, plugShare(plLatest)),
       detail: t('home.dialReference', {
@@ -103,10 +104,12 @@
       }),
     },
     {
+      code: 'P.3',
       label: t('ev.figBev', { year: plLatest?.year ?? '–' }),
       value: formatNumber(i18n.locale, plLatest?.bev),
     },
     {
+      code: 'P.3',
       label: t('ev.figPhev', { year: plLatest?.year ?? '–' }),
       value: formatNumber(i18n.locale, plLatest?.phev),
     },
@@ -152,7 +155,7 @@
         stack: 'plug',
         name: t('ev.phev'),
         data: withTotals.map((r) => r.phev),
-        itemStyle: { color: c.amber },
+        itemStyle: { color: c.accent },
       },
       {
         type: 'line',
@@ -202,8 +205,8 @@
         data: fleetRows.map((r) =>
           r.fleetPhev !== null && r.fleet ? r.fleetPhev / r.fleet : null,
         ),
-        lineStyle: { color: c.amber, width: 2.5, type: 'dashed' },
-        itemStyle: { color: c.amber },
+        lineStyle: { color: c.accent, width: 2.5, type: 'dashed' },
+        itemStyle: { color: c.accent },
       },
     ],
   });
@@ -463,7 +466,7 @@
     padding: 1rem 1.1rem;
     border: 1px solid var(--line);
     border-top: 3px solid var(--charge);
-    border-radius: 12px;
+    border-radius: var(--radius-bezel);
     background: var(--surface);
     box-shadow: var(--shadow);
   }
@@ -527,7 +530,7 @@
 
   .readouts {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
     padding: 1.5rem;
   }
@@ -554,7 +557,7 @@
 
   @media (max-width: 860px) {
     .top {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       justify-items: center;
     }
 

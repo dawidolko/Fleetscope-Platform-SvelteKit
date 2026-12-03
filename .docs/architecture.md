@@ -13,7 +13,7 @@ ec.europa.eu/eurostat ──────────┘        (monthly, GitHub 
 - **Framework:** SvelteKit 2 with `@sveltejs/adapter-static`, Svelte 5 (runes), TypeScript
 - **Map:** MapLibre GL 6 drawing local GeoJSON outlines (no base map, no tile server); the worker is bundled with Vite's `?url` import
 - **Charts:** Apache ECharts 6, tree-shaken (line and bar charts, canvas renderer), loaded only in the browser
-- **Fonts:** Barlow and Barlow Semi Condensed, self-hosted through Fontsource
+- **Fonts:** Source Serif 4 (titles) and Public Sans (text and figures), subset and self-hosted in `static/fonts/`
 - **Data jobs:** Node 24 scripts without dependencies, scheduled GitHub Actions
 - **Hosting:** GitHub Pages, deployed by `actions/deploy-pages`, custom domain fleetscope.dawidolko.pl
 

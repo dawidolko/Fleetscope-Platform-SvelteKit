@@ -39,7 +39,7 @@
     yAxis: { type: 'value', ...axisStyle(c) },
     series: shown.map((year, index) => {
       const latest = index === shown.length - 1;
-      const color = latest ? c.amber : [c.muted, c.charge, c.ink][index % 3];
+      const color = latest ? c.accent : [c.muted, c.charge, c.ink][index % 3];
       return {
         type: 'line',
         name: year,

@@ -245,13 +245,13 @@
     padding: 1rem 1.1rem 1.1rem;
     border: 1px solid var(--line);
     border-top: 3px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius-bezel);
     background: var(--surface);
     box-shadow: var(--shadow);
   }
 
   .type-card.active {
-    border-top-color: var(--amber);
+    border-top-color: var(--accent);
   }
 
   .type-name {
@@ -264,7 +264,7 @@
   .type-value {
     font-size: var(--step-3);
     font-weight: 700;
-    color: var(--amber-ink);
+    color: var(--accent-ink);
     line-height: 1.1;
   }
 

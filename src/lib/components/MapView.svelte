@@ -431,18 +431,18 @@
   }
 
   .controls button:hover {
-    background: var(--amber);
-    color: var(--on-amber);
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
   .controls button:focus-visible {
-    outline: 3px solid var(--amber-ink);
+    outline: 3px solid var(--accent-ink);
     outline-offset: -3px;
   }
 
   .controls button[aria-pressed='true'] {
-    background: var(--amber);
-    color: var(--on-amber);
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
   .map-frame:fullscreen {
@@ -486,7 +486,7 @@
   }
 
   .tip .num {
-    color: var(--amber-ink);
+    color: var(--accent-ink);
     font-size: var(--step-1);
   }
 

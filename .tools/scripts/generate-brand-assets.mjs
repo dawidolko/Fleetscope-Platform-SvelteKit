@@ -1,12 +1,12 @@
 /*
  * Generates the icons and the sharing image in static/ from the Fleetscope
- * mark (a quarter dial with its needle).
+ * mark (a folded atlas sheet with a marker).
  *
  *   npm run brand:assets
  *
  * The icons are drawn from an SVG with sharp; favicon.ico wraps a 32 px PNG.
- * The 1200 x 630 sharing image is a small HTML page rendered by Playwright, so
- * it uses the site's own Barlow fonts from node_modules.
+ * The 1200 x 630 sharing image is a small HTML page rendered by Playwright
+ * with the site's own fonts from static/fonts.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -14,17 +14,21 @@ import sharp from 'sharp';
 import { chromium } from 'playwright';
 
 const STATIC = resolve('static');
-const GRAPHITE = '#191b1f';
-const AMBER = '#ffb53a';
-const INK = '#f1ede4';
+const SLATE = '#0f171e';
+const TEAL = '#4fb8b4';
+const PALE = '#a8d5d2';
+const STAMP = '#ff8f7f';
+const INK = '#e7eef3';
 
 const mark = (size, padded) => {
   const pad = padded ? 6 : 0;
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-pad} ${-pad} ${32 + pad * 2} ${32 + pad * 2}" width="${size}" height="${size}">
-  <rect x="${-pad}" y="${-pad}" width="${32 + pad * 2}" height="${32 + pad * 2}" rx="${padded ? 8 : 7}" fill="${GRAPHITE}"/>
-  <path d="M6.1 22.5A11 11 0 1 1 25.9 22.5" fill="none" stroke="${AMBER}" stroke-width="2.8" stroke-linecap="round"/>
-  <line x1="16" y1="16" x2="23.5" y2="9" stroke="${INK}" stroke-width="2.8" stroke-linecap="round"/>
-  <circle cx="16" cy="16" r="2.8" fill="${AMBER}"/>
+  <rect x="${-pad}" y="${-pad}" width="${32 + pad * 2}" height="${32 + pad * 2}" rx="${padded ? 8 : 7}" fill="${SLATE}"/>
+  <path d="M4 8.5 11.5 6v18L4 26.5Z" fill="${TEAL}"/>
+  <path d="M11.5 6 20.5 8.5v18L11.5 24Z" fill="${PALE}"/>
+  <path d="M20.5 8.5 28 6v18l-7.5 2.5Z" fill="${TEAL}"/>
+  <path d="M4 8.5 11.5 6l9 2.5L28 6v18l-7.5 2.5-9-2.5L4 26.5Z" fill="none" stroke="${INK}" stroke-width="1.6" stroke-linejoin="round"/>
+  <circle cx="16" cy="14.5" r="3" fill="${STAMP}" stroke="${SLATE}" stroke-width="1.4"/>
 </svg>`;
 };
 
@@ -59,47 +63,36 @@ entry.writeUInt32LE(ico32.length, 8);
 entry.writeUInt32LE(22, 12);
 writeFileSync(resolve(STATIC, 'favicon.ico'), Buffer.concat([header, entry, ico32]));
 
-const font = (pkg, file) =>
-  readFileSync(resolve('node_modules/@fontsource', pkg, 'files', file)).toString('base64');
-const display = font('barlow-semi-condensed', 'barlow-semi-condensed-latin-ext-700-normal.woff2');
-const displayLatin = font('barlow-semi-condensed', 'barlow-semi-condensed-latin-700-normal.woff2');
-const body = font('barlow', 'barlow-latin-ext-500-normal.woff2');
-const bodyLatin = font('barlow', 'barlow-latin-500-normal.woff2');
-
-const ticks = Array.from({ length: 21 }, (_, i) => {
-  const angle = ((-120 + i * 12) * Math.PI) / 180;
-  const inner = i % 5 === 0 ? 168 : 180;
-  const x1 = 210 + inner * Math.sin(angle);
-  const y1 = 210 - inner * Math.cos(angle);
-  const x2 = 210 + 192 * Math.sin(angle);
-  const y2 = 210 - 192 * Math.cos(angle);
-  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${i % 5 === 0 ? INK : '#8a857b'}" stroke-width="${i % 5 === 0 ? 4 : 2}"/>`;
-}).join('');
+const font = (file) => readFileSync(resolve(STATIC, 'fonts', file)).toString('base64');
 
 const html = `<!doctype html><html><head><style>
-@font-face { font-family: D; src: url(data:font/woff2;base64,${displayLatin}) format('woff2'); }
-@font-face { font-family: D; src: url(data:font/woff2;base64,${display}) format('woff2'); unicode-range: U+0100-02FF; }
-@font-face { font-family: B; src: url(data:font/woff2;base64,${bodyLatin}) format('woff2'); }
-@font-face { font-family: B; src: url(data:font/woff2;base64,${body}) format('woff2'); unicode-range: U+0100-02FF; }
-html, body { margin: 0; width: 1200px; height: 630px; background: ${GRAPHITE}; color: ${INK}; overflow: hidden; }
-.frame { position: absolute; inset: 28px; border: 2px solid #41474f; border-radius: 28px; }
-.text { position: absolute; left: 84px; top: 150px; width: 600px; }
-.name { font-family: D; font-size: 112px; line-height: 1; color: ${INK}; letter-spacing: 1px; }
-.tag { font-family: B; font-size: 40px; color: ${AMBER}; margin-top: 22px; line-height: 1.2; }
-.sub { font-family: B; font-size: 26px; color: #b9b4a9; margin-top: 30px; line-height: 1.35; }
-svg { position: absolute; right: 70px; top: 105px; }
-</style></head><body><div class="frame"></div>
-<div class="text"><div class="name">Fleetscope</div>
-<div class="tag">Co naprawdę jeździ po drogach</div>
-<div class="sub">What the roads really drive · CEPiK + Eurostat</div></div>
-<svg width="420" height="420" viewBox="0 0 420 420">
-<circle cx="210" cy="210" r="205" fill="#22252a" stroke="#41474f" stroke-width="3"/>
-<path d="M 43.7 306 A 192 192 0 1 1 376.3 306" fill="none" stroke="#2c3036" stroke-width="14" stroke-linecap="round"/>
-<path d="M 43.7 306 A 192 192 0 0 1 166 23" fill="none" stroke="${AMBER}" stroke-width="14" stroke-linecap="round"/>
-${ticks}
-<g transform="rotate(-15 210 210)"><path d="M 204 236 L 210 40 L 216 236 Z" fill="${AMBER}"/></g>
-<circle cx="210" cy="210" r="16" fill="${GRAPHITE}" stroke="${AMBER}" stroke-width="5"/>
-</svg></body></html>`;
+@font-face { font-family: D; src: url(data:font/woff2;base64,${font('source-serif-latin.woff2')}) format('woff2'); }
+@font-face { font-family: D; src: url(data:font/woff2;base64,${font('source-serif-latin-ext.woff2')}) format('woff2'); unicode-range: U+0100-017F; }
+@font-face { font-family: B; src: url(data:font/woff2;base64,${font('public-sans-latin.woff2')}) format('woff2'); }
+@font-face { font-family: B; src: url(data:font/woff2;base64,${font('public-sans-latin-ext.woff2')}) format('woff2'); unicode-range: U+0100-017F; }
+html, body { margin: 0; width: 1200px; height: 630px; color: ${INK}; overflow: hidden;
+  background-color: ${SLATE};
+  background-image: linear-gradient(rgb(143 224 218 / 0.08) 1px, transparent 1px), linear-gradient(90deg, rgb(143 224 218 / 0.08) 1px, transparent 1px);
+  background-size: 60px 60px; }
+.text { position: absolute; left: 84px; top: 128px; width: 620px; }
+.stamp { display: inline-block; font-family: B; font-weight: 700; font-size: 24px; color: ${STAMP}; border: 3px solid ${STAMP}; outline: 2px solid ${STAMP}; outline-offset: 4px; padding: 6px 16px; transform: rotate(-2deg); }
+.name { font-family: D; font-weight: 700; font-size: 104px; line-height: 1; margin-top: 36px; letter-spacing: -2px; }
+.tag { font-family: B; font-weight: 600; font-size: 38px; color: ${TEAL}; margin-top: 22px; line-height: 1.2; }
+.sub { font-family: B; font-size: 26px; color: #a7b4bf; margin-top: 26px; line-height: 1.35; }
+.card { position: absolute; right: 84px; top: 120px; width: 330px; padding: 26px 28px; background: #f4f6f8; color: #15212c; border-top: 10px solid #0f6b70; border-radius: 4px 4px 12px 12px; font-family: B; }
+.row { display: flex; gap: 12px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid #c3cbd3; font-size: 22px; font-weight: 600; color: #3f4b58; }
+.row:last-child { border-bottom: 0; }
+.code { border: 2px solid #0b5a5f; color: #0b5a5f; font-size: 17px; font-weight: 700; padding: 0 6px; border-radius: 3px; }
+</style></head><body>
+<div class="text"><div class="stamp">CEPiK + Eurostat</div><div class="name">Fleetscope</div>
+<div class="tag">Co naprawdę jeździ po polskich drogach</div>
+<div class="sub">What the roads really drive: registrations as maps and tables</div></div>
+<div class="card">
+<div class="row"><span class="code">B</span>Pierwsza rejestracja</div>
+<div class="row"><span class="code">D.1</span>Marka</div>
+<div class="row"><span class="code">J</span>Kategoria pojazdu</div>
+<div class="row"><span class="code">P.3</span>Rodzaj paliwa</div>
+</div></body></html>`;
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });

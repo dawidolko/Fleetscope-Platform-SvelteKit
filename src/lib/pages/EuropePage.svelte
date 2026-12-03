@@ -132,10 +132,12 @@
       value: plRank('per1000') ? `${plRank('per1000')}${i18n.locale === 'pl' ? '.' : ''}` : '–',
     },
     {
+      code: 'B',
       label: t('eu.figOld', { year: pl?.ageYear ?? '–' }),
       value: fmt('over20Share', pl?.over20Share ?? null),
     },
     {
+      code: 'P.3',
       label: t('eu.figNewBev', { year: pl?.newYear ?? '–' }),
       value: fmt('newBevShare', pl?.newBevShare ?? null),
     },
@@ -444,13 +446,13 @@
     padding: 1rem 1.1rem 1.1rem;
     border: 1px solid var(--line);
     border-top: 3px solid var(--line);
-    border-radius: 12px;
+    border-radius: var(--radius-bezel);
     background: var(--surface);
     box-shadow: var(--shadow);
   }
 
   .leader.active {
-    border-top-color: var(--amber);
+    border-top-color: var(--accent);
   }
 
   .leader-top {
@@ -477,7 +479,7 @@
   .leader-value {
     font-size: var(--step-3);
     font-weight: 700;
-    color: var(--amber-ink);
+    color: var(--accent-ink);
     line-height: 1.1;
   }
 
@@ -522,7 +524,7 @@
 
   tr.eu th,
   tr.eu td {
-    border-bottom: 2px solid var(--amber);
+    border-bottom: 2px solid var(--accent);
   }
 
   .stage {
@@ -564,7 +566,8 @@
 
   dd {
     margin: 0;
-    font-family: var(--font-display);
+    font-family: var(--font-body);
+    font-variant-numeric: tabular-nums;
     font-size: var(--step-1);
     font-weight: 600;
   }

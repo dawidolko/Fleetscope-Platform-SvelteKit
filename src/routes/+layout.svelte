@@ -4,12 +4,6 @@
   header and footer are hidden, so a view can be placed in an iframe.
 -->
 <script lang="ts">
-  import '@fontsource/barlow/400.css';
-  import '@fontsource/barlow/500.css';
-  import '@fontsource/barlow/600.css';
-  import '@fontsource/barlow-semi-condensed/500.css';
-  import '@fontsource/barlow-semi-condensed/600.css';
-  import '@fontsource/barlow-semi-condensed/700.css';
   import '../app.css';
   import { onMount, type Snippet } from 'svelte';
   import { onNavigate } from '$app/navigation';
@@ -56,8 +50,8 @@
     top: -4rem;
     z-index: 100;
     padding: 0.75rem 1rem;
-    background: var(--amber);
-    color: var(--on-amber);
+    background: var(--accent);
+    color: var(--on-accent);
     font-weight: 600;
     border-radius: var(--radius-small);
   }

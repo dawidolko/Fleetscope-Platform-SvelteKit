@@ -4,7 +4,7 @@
 
 # Fleetscope
 
-> 🚗 **What the roads really drive** - official vehicle registration data from Poland's CEPiK register and from Eurostat, read like an instrument cluster
+> 🚗 **What the roads really drive** - official vehicle registration data from Poland's CEPiK register and from Eurostat, laid out as maps, register cards and tables
 
 **Fleetscope** turns registration statistics into answers people actually ask: how many cars Poland registers every month and where, how fast cars that plug in are growing, how the Polish fleet compares with the rest of Europe, and how many cars like mine were registered. It is published in Polish and English.
 
@@ -57,12 +57,13 @@ There is no backend and no tracking. Scheduled jobs fetch the sources once a mon
 
 ## 🎨 Design
 
-Fleetscope reads as an instrument cluster, because what it shows are readings: a count, a rate, a share against a reference.
+Fleetscope is the registration office's paperwork laid over an atlas, because what it shows comes from a register and is read on maps.
 
-- **Graphite and amber.** At night the panels are graphite with amber and warm white numerals; by day they are brushed-aluminium grey with deep amber ink. Amber is the reading, red is the redline (a fall), teal is the electric mode.
-- **One moving part.** The dial's needle sweeps up from zero once when the dashboard loads, and stays still for readers who prefer reduced motion. Nothing else animates.
-- **Instruments, not cards.** The dashboard strip is one bezel divided like a cluster: an odometer with a drum window per digit, then two readouts. Numerals are Barlow Semi Condensed with tabular figures, body text is Barlow.
-- **Maps without a base map.** The outlines are drawn by MapLibre from local GeoJSON, on the panel colour, with a five-step amber ramp and a key.
+- **Register cards.** Figures sit on paper cards with a teal band, and labels carry the field codes of the Polish registration certificate where they apply: B for the first registration, D.1 for the make, D.3 for the model, P.3 for the fuel. The whole fleet is written into the comb boxes of a form, one digit per box.
+- **Rubber stamps.** The month and fetch date of the data are stamped at the top of every page, in stamp red.
+- **An atlas sheet.** The page rests on a faint graticule; maps are drawn by MapLibre from local GeoJSON with a five-step petrol-teal ramp and a key, with no base map.
+- **A civic palette and type.** Registry paper and slate ink, petrol teal for the reading, stamp red only for a fall, green for electric. Titles are Source Serif 4, as on an atlas sheet; everything else is Public Sans with tabular figures. Both are self-hosted subsets.
+- **Little motion.** The dial's needle sweeps once on load and sections fade in as they scroll into view; all of it stops for readers who prefer reduced motion.
 
 ---
 
@@ -73,7 +74,7 @@ Fleetscope reads as an instrument cluster, because what it shows are readings: a
 - **SvelteKit 2** with the static adapter, **Svelte 5** (runes), **TypeScript**
 - **MapLibre GL 6** for the choropleth maps, with no tile server
 - **Apache ECharts 6**, tree-shaken to line and bar charts
-- **Barlow** and **Barlow Semi Condensed**, self-hosted through Fontsource
+- **Source Serif 4** and **Public Sans**, subset to Latin and Latin Extended and self-hosted under the SIL Open Font License
 
 ### Data
 
