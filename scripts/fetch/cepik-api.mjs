@@ -5,12 +5,12 @@
  * the first time, voivodeship by voivodeship, and keeps only the counts made
  * by lib/cepik-records.mjs. The API allows 100 requests a minute but answers
  * 429 well below that on long runs, so this job stays at 30 and waits out a
- * 429 with up to five patient retries. A 404 for a later page is asked for
- * twice more after a pause and then taken as the end of that voivodeship's
- * list, since the API can answer a page past the last one that way. When
- * the API does not answer, the job keeps the previous figures, records the
- * failed attempt in data/cepik-api.json and exits cleanly, so the site can
- * say the source is not responding.
+ * 429 with up to five patient retries. It also answers a passing 404 under
+ * load, so a 404 is asked for four more times after growing pauses; on a
+ * later page a lasting 404 is taken as the end of that voivodeship's list.
+ * When the API does not answer, the job keeps the previous figures, records
+ * the failed attempt in data/cepik-api.json and exits cleanly, so the site
+ * can say the source is not responding.
  *
  *   node scripts/fetch/cepik-api.mjs [YYYY-MM]
  */
@@ -56,9 +56,12 @@ async function fetchPage(url, page) {
     try {
       return await getJson(url, { timeoutMs: 90000, retries: 5 });
     } catch (error) {
-      const missing = error instanceof HttpError && error.status === 404 && page > 1;
+      const missing = error instanceof HttpError && error.status === 404;
       if (!missing) throw error;
-      if (attempt >= 2) return null;
+      if (attempt >= 4) {
+        if (page > 1) return null;
+        throw error;
+      }
       await sleep(30000 * (attempt + 1));
     }
   }
