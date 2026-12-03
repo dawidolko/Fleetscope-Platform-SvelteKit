@@ -6,7 +6,7 @@
 <script lang="ts">
   import type { sourcesData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
-  import { formatDate, formatMonth } from '$lib/format';
+  import { formatDate, formatMonth, formatNumber } from '$lib/format';
   import Seo from '$lib/components/Seo.svelte';
   import credits from '../../../static/credits.json';
   import PageLayout from '$lib/components/PageLayout.svelte';
@@ -17,6 +17,18 @@
   const t = $derived(i18n.t);
   const eurostatLink = (code: string) =>
     `https://ec.europa.eu/eurostat/databrowser/view/${code}/default/table`;
+  const figures = $derived([
+    { label: t('src.figSources'), value: formatNumber(i18n.locale, 3) },
+    {
+      label: t('src.figCepik'),
+      value: formatMonth(i18n.locale, data.cepik.latestMonth),
+    },
+    {
+      label: t('src.figEurostat'),
+      value: data.stamps.eurostat.period,
+    },
+    { label: t('src.figPhotos'), value: formatNumber(i18n.locale, credits.length) },
+  ]);
   const sections = $derived([
     { id: 'src-cepik', label: t('src.cepikTitle') },
     { id: 'src-api', label: t('src.apiTitle') },
@@ -29,10 +41,18 @@
 
 <Seo id="sources" title={t('src.title')} description={t('src.description')} />
 
-<PageLayout {sections} current="sources">
-  <h1>{t('src.h1')}</h1>
-  <p class="lead">{t('src.lead')}</p>
-
+<PageLayout
+  {sections}
+  current="sources"
+  stamp={t('common.stampCepik', {
+    month: formatMonth(i18n.locale, data.stamps.cepik.period),
+    date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
+  })}
+  photo="page-sources"
+  title={t('src.h1')}
+  lead={t('src.lead')}
+  {figures}
+>
   <section class="source bezel" aria-labelledby="src-cepik">
     <h2 id="src-cepik">{t('src.cepikTitle')}</h2>
     <p>{t('src.cepikText')}</p>
@@ -120,7 +140,10 @@
   <section class="source bezel" aria-labelledby="src-geo">
     <h2 id="src-geo">{t('src.geoTitle')}</h2>
     <p>{t('src.geoText')}</p>
-    <p>© EuroGeographics for the administrative boundaries.</p>
+    <p>
+      {t('src.geoNotice')}
+      <span lang="en">© EuroGeographics for the administrative boundaries.</span>
+    </p>
   </section>
 
   <section class="source bezel" aria-labelledby="src-credits">
@@ -129,10 +152,14 @@
     <ul>
       {#each credits as credit (credit.file)}
         <li>
-          <a href={credit.source} rel="noopener noreferrer">{credit.title}</a>
+          <a href={credit.source} rel="noopener noreferrer">
+            {i18n.locale === 'pl' ? credit.titlePl : credit.title}
+          </a>
           {t('src.creditsBy')}
           {credit.author},
-          <a href={credit.licenseUrl} rel="noopener noreferrer">{credit.license}</a>
+          <a href={credit.licenseUrl} rel="noopener noreferrer">
+            {i18n.locale === 'pl' ? credit.licensePl : credit.license}
+          </a>
         </li>
       {/each}
     </ul>

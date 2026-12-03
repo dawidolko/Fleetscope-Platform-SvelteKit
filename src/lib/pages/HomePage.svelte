@@ -21,6 +21,7 @@
   import Photo from '$lib/components/Photo.svelte';
   import Sparkline from '$lib/components/Sparkline.svelte';
   import SourceNote from '$lib/components/SourceNote.svelte';
+  import NextSteps from '$lib/components/NextSteps.svelte';
 
   let { data }: { data: ReturnType<typeof homeData> } = $props();
   const i18n = $derived(useI18n());
@@ -87,6 +88,11 @@
   </div>
   <section class="hero wrap" aria-labelledby="hero-title">
     <div class="intro">
+      <p class="kicker">
+        <span class="lamp" aria-hidden="true"></span>{t('home.kicker', {
+          month: formatMonth(i18n.locale, data.latestMonth),
+        })}
+      </p>
       <h1 id="hero-title">{t('home.h1')}</h1>
       <p class="lead">{t('home.lead')}</p>
       <p class="links">
@@ -203,17 +209,9 @@
   </details>
 </section>
 
-<section class="wrap next" aria-labelledby="next-title">
-  <h2 id="next-title">{t('home.nextTitle')}</h2>
-  <ul>
-    {#each ['map', 'registrations', 'electric', 'europe', 'mycar'] as const as id (id)}
-      <li>
-        <a href={pathFor(id, i18n.locale)}>{t(`nav.${id}`)}</a>
-        <span>{t(`home.next.${id}`)}</span>
-      </li>
-    {/each}
-  </ul>
-</section>
+<div class="wrap">
+  <NextSteps current="home" headingId="next-title" />
+</div>
 
 <section class="band how" aria-labelledby="how-title">
   <div class="wrap">
@@ -333,6 +331,38 @@
 
   .hero-band h1 {
     color: #fff;
+  }
+
+  .kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 1.1rem;
+    padding: 0.3rem 0.85rem 0.3rem 0.7rem;
+    border: 1px solid rgb(255 255 255 / 0.35);
+    border-radius: 999px;
+    background: rgb(14 15 17 / 0.6);
+    color: #eceef0;
+    font-size: var(--step--1);
+  }
+
+  .lamp {
+    flex: none;
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: #ffb53a;
+    animation: lamp 2.4s ease-out 3;
+  }
+
+  @keyframes lamp {
+    0% {
+      box-shadow: 0 0 0 0 rgb(255 181 58 / 0.6);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 0.5rem rgb(255 181 58 / 0);
+    }
   }
 
   .hero-band .lead {
@@ -543,37 +573,6 @@
 
   .chart-panel {
     padding: 1rem;
-  }
-
-  .next {
-    margin-top: 3rem;
-  }
-
-  .next ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-    gap: 0.5rem 2rem;
-  }
-
-  .next li {
-    display: flex;
-    flex-direction: column;
-    padding: 0.75rem 0 0.75rem 1rem;
-    border-left: 3px solid var(--amber);
-  }
-
-  .next a {
-    font-family: var(--font-display);
-    font-size: var(--step-1);
-    font-weight: 600;
-  }
-
-  .next span {
-    color: var(--ink-muted);
-    font-size: var(--step--1);
   }
 
   @media (max-width: 860px) {

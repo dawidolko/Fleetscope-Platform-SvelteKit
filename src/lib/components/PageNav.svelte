@@ -120,10 +120,8 @@
     margin: 0 0 0.5rem;
     font-family: var(--font-display);
     font-weight: 600;
-    color: var(--ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: var(--step--1);
+    color: var(--ink);
+    font-size: var(--step-0);
   }
 
   ul {
@@ -163,6 +161,8 @@
   li a[aria-current='location'] {
     color: var(--amber-ink);
     font-weight: 600;
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
   }
 
   .mobile {

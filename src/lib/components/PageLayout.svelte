@@ -1,8 +1,9 @@
 <!--
-  The frame of every inner page: the section navigation beside (wide screens)
-  or above (phones) the content, a line with the source and date of the data,
-  the page content, and the strip of related pages before the footer. Sections
-  fade in as they scroll into view.
+  The frame of every inner page: the photographic header with the title, the
+  source and date of the data and the page's live figures, then the section
+  navigation beside (wide screens) or above (phones) the content, the page
+  content, and the slider of related pages before the footer. Sections fade
+  in as they scroll into view.
 -->
 <script lang="ts">
   import type { Snippet } from 'svelte';
@@ -10,16 +11,29 @@
   import { reveal } from '$lib/reveal';
   import PageNav from './PageNav.svelte';
   import NextSteps from './NextSteps.svelte';
+  import PageHero from './PageHero.svelte';
 
   let {
     sections,
     current,
     stamp = '',
+    photo,
+    title,
+    lead,
+    figures = [],
+    position,
+    actions,
     children,
   }: {
     sections: { id: string; label: string }[];
     current: PageId;
     stamp?: string;
+    photo: string;
+    title: string;
+    lead: string;
+    figures?: { label: string; value: string; detail?: string }[];
+    position?: string;
+    actions?: Snippet;
     children: Snippet;
   } = $props();
 
@@ -33,12 +47,11 @@
   }
 </script>
 
+<PageHero {photo} {title} {lead} kicker={stamp} {figures} {position} {actions} />
+
 <div class="wrap layout">
   <PageNav {sections} />
   <div class="body" use:revealSections>
-    {#if stamp}
-      <p class="stamp">{stamp}</p>
-    {/if}
     {@render children()}
     <NextSteps {current} />
   </div>
@@ -55,17 +68,6 @@
 
   .body {
     min-width: 0;
-  }
-
-  .stamp {
-    display: inline-block;
-    margin: 0 0 1rem;
-    padding: 0.25rem 0.75rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface);
-    color: var(--ink-muted);
-    font-size: var(--step--1);
   }
 
   @media (max-width: 1000px) {

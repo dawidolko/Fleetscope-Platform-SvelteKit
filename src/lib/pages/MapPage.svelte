@@ -32,6 +32,7 @@
   import PageLayout from '$lib/components/PageLayout.svelte';
   import Pagination from '$lib/components/Pagination.svelte';
   import ApiNotice from '$lib/components/ApiNotice.svelte';
+  import Carousel from '$lib/components/Carousel.svelte';
 
   let { data }: { data: ReturnType<typeof mapData> } = $props();
   const i18n = $derived(useI18n());
@@ -83,6 +84,7 @@
 
   const sections = $derived([
     { id: 'map-view', label: t('pagenav.map') },
+    { id: 'ranking-title', label: t('map.rankingTitle') },
     { id: 'counties-title', label: t('map.countiesNav') },
     { id: 'table-title', label: t('map.tableTitle') },
     { id: 'next-steps', label: t('home.nextTitle') },
@@ -120,6 +122,42 @@
       ? t('map.metricNote.cars', { year: current.carsYear ?? '–' })
       : t(`map.metricNote.${metric}`, { month: formatMonth(i18n.locale, data.latestMonth) }),
   );
+
+  const ranking = $derived(
+    data.voivodeships
+      .filter((v) => valueOf(v, metric) !== null)
+      .sort((a, b) => (valueOf(b, metric) ?? 0) - (valueOf(a, metric) ?? 0)),
+  );
+  const best = (m: Metric) =>
+    data.voivodeships.reduce((top, v) =>
+      (valueOf(v, m) ?? -Infinity) > (valueOf(top, m) ?? -Infinity) ? v : top,
+    );
+  const total12 = $derived(data.voivodeships.reduce((sum, v) => sum + (v.last12 ?? 0), 0));
+  const figures = $derived([
+    {
+      label: t('map.figTotal', { month: formatMonth(i18n.locale, data.latestMonth) }),
+      value: formatNumber(i18n.locale, total12),
+    },
+    {
+      label: t('map.figDensest', { name: best('per1000').name }),
+      value: formatMetric('per1000', best('per1000').per1000),
+    },
+    {
+      label: t('map.figRise', { name: best('change').name }),
+      value: formatMetric('change', best('change').change),
+    },
+    {
+      label: t('map.figCars', { name: best('cars').name }),
+      value: formatMetric('cars', best('cars').carsPer1000),
+    },
+  ]);
+
+  function pickRegion(code: string) {
+    region = code;
+    document.getElementById('map-view')?.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  }
 
   const buildTrend = (c: ChartColors) => ({
     grid: GRID,
@@ -174,10 +212,12 @@
     month: formatMonth(i18n.locale, data.stamps.cepik.period),
     date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
   })}
+  photo="page-map"
+  position="50% 65%"
+  title={t('map.h1')}
+  lead={t('map.lead')}
+  {figures}
 >
-  <h1>{t('map.h1')}</h1>
-  <p class="lead">{t('map.lead')}</p>
-
   <div class="controls">
     <div class="segmented" role="group" aria-label={t('map.metricLabel')}>
       {#each METRICS as m (m)}
@@ -239,6 +279,39 @@
       <Chart build={buildTrend} label={t('map.trendChart', { name: current.name })} height={200} />
     </section>
   </div>
+
+  <section class="ranking" aria-labelledby="ranking-title">
+    <Carousel label={t('map.rankingTitle')} width="min(78%, 14.5rem)">
+      {#snippet head()}
+        <h2 id="ranking-title">{t('map.rankingTitle')}</h2>
+        <p class="muted">{t('map.rankingIntro', { metric: t(`map.metric.${metric}`) })}</p>
+      {/snippet}
+      {#each ranking as v, index (v.code)}
+        <li class="rank-card" class:active={v.code === region}>
+          <span class="rank-top">
+            <span class="rank-name">{v.name}</span>
+            <span class="rank-no num" aria-hidden="true">{index + 1}</span>
+          </span>
+          <span class="rank-value num">
+            {#if metric === 'change'}
+              <Change value={v.change} />
+            {:else}
+              {formatMetric(metric, valueOf(v, metric))}
+            {/if}
+          </span>
+          <span class="rank-meta">{t(`map.metric.${metric}`)}</span>
+          <button
+            type="button"
+            class="button"
+            aria-pressed={v.code === region}
+            onclick={() => pickRegion(v.code)}
+          >
+            {t('map.rankingShow')}<span class="visually-hidden">: {v.name}</span>
+          </button>
+        </li>
+      {/each}
+    </Carousel>
+  </section>
 
   <section class="counties" aria-labelledby="counties-title">
     <h2 id="counties-title">{t('map.countiesTitle', { name: current.name })}</h2>
@@ -339,6 +412,73 @@
 </PageLayout>
 
 <style>
+  .ranking {
+    margin-top: 3rem;
+  }
+
+  .ranking h2 {
+    margin: 0;
+  }
+
+  .muted {
+    color: var(--ink-muted);
+  }
+
+  .rank-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    height: 100%;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .rank-card.active {
+    border-top-color: var(--amber);
+  }
+
+  .rank-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0.75rem;
+  }
+
+  .rank-no {
+    flex: none;
+    color: var(--ink-muted);
+    font-size: var(--step-1);
+    font-weight: 700;
+  }
+
+  .rank-name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .rank-value {
+    font-size: var(--step-3);
+    font-weight: 700;
+    color: var(--amber-ink);
+    line-height: 1.1;
+  }
+
+  .rank-meta {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  .rank-card .button {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
   .controls {
     display: flex;
     flex-wrap: wrap;

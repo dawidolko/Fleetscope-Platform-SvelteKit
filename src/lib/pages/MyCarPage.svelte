@@ -19,6 +19,7 @@
   import Pagination from '$lib/components/Pagination.svelte';
 
   import ApiNotice from '$lib/components/ApiNotice.svelte';
+  import Carousel from '$lib/components/Carousel.svelte';
 
   let { data }: { data: ReturnType<typeof myCarData> } = $props();
   const i18n = $derived(useI18n());
@@ -62,6 +63,56 @@
       .sort((a, b) => b.count - a.count),
   );
 
+  const makeTotals = $derived(
+    makes
+      .map((m) => ({
+        make: m,
+        total: data.models.filter((x) => x.make === m).reduce((sum, x) => sum + x.total, 0),
+        models: new Set(data.models.filter((x) => x.make === m).map((x) => x.model)).size,
+      }))
+      .sort((a, b) => b.total - a.total)
+      .slice(0, 12),
+  );
+  const figures = $derived(
+    data.models.length
+      ? [
+          { label: t('car.figMakes'), value: formatNumber(i18n.locale, makes.length) },
+          {
+            label: t('car.figModels'),
+            value: formatNumber(
+              i18n.locale,
+              new Set(data.models.map((m) => `${m.make}|${m.model}`)).size,
+            ),
+          },
+          {
+            label: t('car.figCars'),
+            value: formatNumber(
+              i18n.locale,
+              data.models.reduce((sum, m) => sum + m.total, 0),
+            ),
+          },
+          { label: t('car.figMonths'), value: formatNumber(i18n.locale, data.months.length) },
+        ]
+      : [
+          { label: t('car.figApi'), value: t('car.figWaiting') },
+          {
+            label: t('car.figLastTry'),
+            value: data.stamps.api.lastAttempt
+              ? formatDate(i18n.locale, data.stamps.api.lastAttempt)
+              : '–',
+          },
+        ],
+  );
+
+  function pickMake(value: string) {
+    make = value;
+    model = '';
+    year = '';
+    document.getElementById('car-pickers')?.scrollIntoView({
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    });
+  }
+
   onMount(() => {
     const p = readParams();
     const mk = p.get('make');
@@ -99,10 +150,12 @@
     month: data.months.length ? formatMonth(i18n.locale, data.months.at(-1)) : t('api.none'),
     date: formatDate(i18n.locale, data.stamps.cepik.fetchedAt),
   })}
+  photo="page-my-car"
+  position="50% 60%"
+  title={t('car.h1')}
+  lead={t('car.lead')}
+  {figures}
 >
-  <h1>{t('car.h1')}</h1>
-  <p class="lead">{t('car.lead')}</p>
-
   {#if data.models.length === 0}
     <ApiNotice status={data.stamps.api} what={t('car.pending')} />
     <section aria-labelledby="car-how">
@@ -117,7 +170,26 @@
         to: formatMonth(i18n.locale, data.months.at(-1)),
       })}
     </p>
-    <form class="pickers" onsubmit={(event) => event.preventDefault()}>
+    <section class="makes" aria-labelledby="car-makes">
+      <Carousel label={t('car.makesTitle')} width="min(70%, 12.5rem)">
+        {#snippet head()}
+          <h2 id="car-makes">{t('car.makesTitle')}</h2>
+        {/snippet}
+        {#each makeTotals as row (row.make)}
+          <li class="make-card">
+            <span class="make-name">{row.make}</span>
+            <span class="make-value num">{formatNumber(i18n.locale, row.total)}</span>
+            <span class="make-meta">
+              {t('car.makesModels', { count: formatNumber(i18n.locale, row.models) })}
+            </span>
+            <button type="button" class="button" onclick={() => pickMake(row.make)}>
+              {t('car.makesPick')}<span class="visually-hidden">: {row.make}</span>
+            </button>
+          </li>
+        {/each}
+      </Carousel>
+    </section>
+    <form id="car-pickers" class="pickers" onsubmit={(event) => event.preventDefault()}>
       <label class="control">
         {t('car.make')}
         <select bind:value={make} onchange={() => ((model = ''), (year = ''))}>
@@ -191,6 +263,45 @@
 </PageLayout>
 
 <style>
+  .makes {
+    margin-bottom: 1.5rem;
+  }
+
+  .make-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    height: 100%;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--amber);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .make-name {
+    font-family: var(--font-display);
+    font-size: var(--step-1);
+    font-weight: 600;
+  }
+
+  .make-value {
+    font-size: var(--step-2);
+    font-weight: 700;
+    color: var(--amber-ink);
+  }
+
+  .make-meta {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  .make-card .button {
+    margin-top: auto;
+    align-self: flex-start;
+  }
+
   .pickers {
     display: flex;
     flex-wrap: wrap;
