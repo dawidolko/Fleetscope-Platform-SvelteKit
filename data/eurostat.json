@@ -12,13 +12,13 @@
   ],
   "updated": {
    "carsPerThousand": "2026-10-06T23:00:00+0200",
-   "stockByFuel": "2026-10-20T23:00:00+0200",
-   "newByFuel": "2026-10-06T23:00:00+0200",
+   "stockByFuel": "2026-12-02T23:00:00+0100",
+   "newByFuel": "2026-12-02T23:00:00+0100",
    "stockByAge": "2026-10-06T23:00:00+0200",
    "regions": "2026-11-24T23:00:00+0100",
    "population": "2026-11-19T23:00:00+0100"
   },
-  "fetchedAt": "2026-12-01T16:48:51.609Z"
+  "fetchedAt": "2026-12-03T13:23:04.398Z"
  },
  "countries": [
   "EU27_2020",
@@ -545,8 +545,7 @@
    },
    "2014": {
     "TOTAL": 224317337,
-    "ELC": 76277,
-    "HYD_FCELL": 61
+    "ELC": 76277
    },
    "2015": {
     "TOTAL": 225651590,
@@ -579,36 +578,36 @@
     "HYD_FCELL": 1498
    },
    "2021": {
-    "TOTAL": 250251134,
-    "ELC": 1941460,
+    "TOTAL": 250252607,
+    "ELC": 1941546,
     "HYD_FCELL": 2129
    },
    "2022": {
-    "TOTAL": 252729075,
-    "ELC": 3015656,
+    "TOTAL": 252730886,
+    "ELC": 3015745,
     "HYD_FCELL": 3184
    },
    "2023": {
-    "TOTAL": 256229781,
+    "TOTAL": 256232100,
     "ELC_PET_PI": 3138777,
     "ELC_DIE_PI": 212743,
-    "ELC": 4434882,
+    "ELC": 4434960,
     "HYD_FCELL": 3549
    },
    "2024": {
-    "TOTAL": 260195837,
-    "ELC_PET_PI": 3745689,
-    "ELC_DIE_PI": 262021,
-    "ELC": 5774179,
-    "HYD_FCELL": 3704,
-    "LPG": 7666822
+    "TOTAL": 260250215.81,
+    "ELC_PET_PI": 3745011,
+    "ELC_DIE_PI": 262050,
+    "ELC": 5770950,
+    "HYD_FCELL": 4326,
+    "LPG": 7659928
    },
    "2025": {
-    "TOTAL": 263847868,
-    "ELC_PET_PI": 4656839,
-    "ELC_DIE_PI": 322363,
-    "ELC": 7592725,
-    "HYD_FCELL": 4271
+    "TOTAL": 263719912,
+    "ELC_DIE_PI": 313527,
+    "ELC": 7527039,
+    "HYD_FCELL": 4878,
+    "LPG": 8343821
    }
   },
   "BE": {
@@ -957,14 +956,19 @@
    },
    "2025": {
     "TOTAL": 3254325,
+    "PET": 1181074,
     "PET_X_HYB": 1093248,
+    "ELC_PET_HYB": 82109,
     "ELC_PET_PI": 5717,
     "DIE": 1604366,
     "DIE_X_HYB": 1587802,
-    "ELC_DIE_HYB": 15468,
+    "ELC_DIE_HYB": 15071,
     "ELC_DIE_PI": 1096,
-    "ELC": 21545,
-    "HYD_FCELL": 1
+    "ELC": 25587,
+    "HYD_FCELL": 7,
+    "GAS": 32117,
+    "LPG": 397010,
+    "OTH": 8566
    }
   },
   "CZ": {
@@ -982,7 +986,6 @@
     "PET": 3189890,
     "DIE": 1631014,
     "ELC": 417,
-    "HYD_FCELL": 0,
     "LPG": 51,
     "OTH": 12014
    },
@@ -1109,7 +1112,8 @@
     "ELC": 57611,
     "HYD_FCELL": 29,
     "GAS": 22916,
-    "LPG": 123041
+    "LPG": 123041,
+    "OTH": 0
    }
   },
   "DK": {
@@ -2228,7 +2232,7 @@
     "OTH": 2676
    },
    "2021": {
-    "TOTAL": 38818914,
+    "TOTAL": 38820387,
     "PET": 16595622,
     "PET_X_HYB": 15482449,
     "ELC_PET_HYB": 824940,
@@ -2237,14 +2241,14 @@
     "DIE_X_HYB": 21417978,
     "ELC_DIE_HYB": 124310,
     "ELC_DIE_PI": 11271,
-    "ELC": 403329,
+    "ELC": 403415,
     "HYD_FCELL": 381,
     "GAS": 1070,
     "LPG": 168,
     "OTH": 2625
    },
    "2022": {
-    "TOTAL": 38973339,
+    "TOTAL": 38975150,
     "PET": 17149898,
     "PET_X_HYB": 15631315,
     "ELC_PET_HYB": 1111795,
@@ -2253,14 +2257,14 @@
     "DIE_X_HYB": 20666465,
     "ELC_DIE_HYB": 147936,
     "ELC_DIE_PI": 17219,
-    "ELC": 595858,
+    "ELC": 595947,
     "HYD_FCELL": 555,
     "GAS": 1199,
     "LPG": 158,
     "OTH": 2727
    },
    "2023": {
-    "TOTAL": 39358421,
+    "TOTAL": 39360740,
     "PET": 17854357,
     "PET_X_HYB": 15821379,
     "ELC_PET_HYB": 1477772,
@@ -2269,14 +2273,14 @@
     "DIE_X_HYB": 19941790,
     "ELC_DIE_HYB": 166501,
     "ELC_DIE_PI": 21160,
-    "ELC": 868138,
+    "ELC": 868216,
     "HYD_FCELL": 860,
     "GAS": 1337,
     "LPG": 134,
     "OTH": 2534
    },
    "2024": {
-    "TOTAL": 39738933,
+    "TOTAL": 39793311.81,
     "PET": 18623070,
     "PET_X_HYB": 15919234,
     "ELC_PET_HYB": 2020476,
@@ -2285,20 +2289,26 @@
     "DIE_X_HYB": 19201010,
     "ELC_DIE_HYB": 176378,
     "ELC_DIE_PI": 26945,
-    "ELC": 1132210,
+    "ELC": 1132089,
     "HYD_FCELL": 1304,
     "GAS": 1347,
     "LPG": 122,
     "OTH": 2372
    },
    "2025": {
-    "TOTAL": 39957994,
-    "ELC_PET_PI": 794005,
-    "ELC_DIE_PI": 31308,
-    "ELC": 1543440,
-    "HYD_FCELL": 1277,
-    "GAS": 5447,
-    "LPG": 320536
+    "TOTAL": 38772399,
+    "PET": 18404794,
+    "PET_X_HYB": 14803869,
+    "ELC_PET_HYB": 2834007,
+    "ELC_PET_PI": 766918,
+    "DIE": 18541090,
+    "DIE_X_HYB": 18322693,
+    "ELC_DIE_HYB": 190329,
+    "ELC_DIE_PI": 28068,
+    "ELC": 1445374,
+    "HYD_FCELL": 1773,
+    "GAS": 4635,
+    "LPG": 374015
    }
   },
   "HR": {
@@ -3223,20 +3233,20 @@
     "OTH": 109306
    },
    "2025": {
-    "TOTAL": 1816856,
-    "PET": 520901,
-    "PET_X_HYB": 407042,
-    "ELC_PET_HYB": 94277,
-    "ELC_PET_PI": 19582,
-    "DIE": 1161793,
-    "DIE_X_HYB": 1149671,
-    "ELC_DIE_HYB": 10683,
-    "ELC_DIE_PI": 1439,
-    "ELC": 23148,
+    "TOTAL": 1827204,
+    "PET": 522362,
+    "PET_X_HYB": 408428,
+    "ELC_PET_HYB": 94325,
+    "ELC_PET_PI": 19609,
+    "DIE": 1170279,
+    "DIE_X_HYB": 1158133,
+    "ELC_DIE_HYB": 10704,
+    "ELC_DIE_PI": 1442,
+    "ELC": 23163,
     "HYD_FCELL": 1,
-    "GAS": 184,
-    "LPG": 150,
-    "OTH": 110679
+    "GAS": 187,
+    "LPG": 153,
+    "OTH": 111059
    }
   },
   "LU": {
@@ -3433,13 +3443,13 @@
     "OTH": 0
    },
    "2025": {
-    "TOTAL": 461762,
-    "PET": 254018,
-    "PET_X_HYB": 197236,
+    "TOTAL": 461794,
+    "PET": 254048,
+    "PET_X_HYB": 197266,
     "ELC_PET_HYB": 39473,
     "ELC_PET_PI": 17309,
-    "DIE": 167299,
-    "DIE_X_HYB": 152743,
+    "DIE": 167300,
+    "DIE_X_HYB": 152744,
     "ELC_DIE_HYB": 13558,
     "ELC_DIE_PI": 998,
     "ELC": 39986,
@@ -4002,27 +4012,35 @@
    },
    "2024": {
     "TOTAL": 9247810,
-    "PET": 7895129,
-    "PET_X_HYB": 6861660,
-    "ELC_PET_HYB": 668700,
-    "ELC_PET_PI": 364769,
-    "DIE": 683003,
-    "DIE_X_HYB": 664475,
-    "ELC_DIE_HYB": 7906,
-    "ELC_DIE_PI": 10622,
-    "ELC": 569144,
-    "HYD_FCELL": 2,
-    "GAS": 6881,
-    "LPG": 89909,
+    "PET": 8069940,
+    "PET_X_HYB": 7039056,
+    "ELC_PET_HYB": 666793,
+    "ELC_PET_PI": 364091,
+    "DIE": 517791,
+    "DIE_X_HYB": 499336,
+    "ELC_DIE_HYB": 7804,
+    "ELC_DIE_PI": 10651,
+    "ELC": 566036,
+    "HYD_FCELL": 624,
+    "GAS": 6667,
+    "LPG": 83015,
     "OTH": 0
    },
    "2025": {
     "TOTAL": 9415540,
-    "ELC_PET_PI": 503472,
-    "ELC_DIE_PI": 14673,
-    "ELC": 680605,
-    "HYD_FCELL": 647,
-    "LPG": 94536
+    "PET": 8210484,
+    "PET_X_HYB": 6898621,
+    "ELC_PET_HYB": 797305,
+    "ELC_PET_PI": 514558,
+    "DIE": 425138,
+    "DIE_X_HYB": 408266,
+    "ELC_DIE_HYB": 7657,
+    "ELC_DIE_PI": 9215,
+    "ELC": 690922,
+    "HYD_FCELL": 639,
+    "GAS": 5885,
+    "LPG": 78775,
+    "OTH": 0
    }
   },
   "AT": {
@@ -4331,13 +4349,20 @@
     "OTH": 963132
    },
    "2025": {
-    "TOTAL": 23233513,
+    "TOTAL": 24356010,
+    "PET": 11001670,
+    "PET_X_HYB": 10841550,
+    "ELC_PET_HYB": 64887,
     "ELC_PET_PI": 95233,
+    "DIE": 8677381,
+    "DIE_X_HYB": 8660029,
+    "ELC_DIE_HYB": 12340,
     "ELC_DIE_PI": 5012,
-    "ELC": 102710,
-    "HYD_FCELL": 340,
-    "GAS": 4807,
-    "LPG": 3455671
+    "ELC": 122151,
+    "HYD_FCELL": 453,
+    "GAS": 3093,
+    "LPG": 3209655,
+    "OTH": 1340696
    }
   },
   "PT": {
@@ -4532,20 +4557,20 @@
     "OTH": 9
    },
    "2025": {
-    "TOTAL": 6410754,
-    "PET": 2692299,
-    "PET_X_HYB": 2342548,
-    "ELC_PET_HYB": 190329,
-    "ELC_PET_PI": 159422,
-    "DIE": 3364441,
-    "DIE_X_HYB": 3305514,
-    "ELC_DIE_HYB": 36577,
-    "ELC_DIE_PI": 22350,
-    "ELC": 241819,
+    "TOTAL": 6335516,
+    "PET": 2641476,
+    "PET_X_HYB": 2292923,
+    "ELC_PET_HYB": 189613,
+    "ELC_PET_PI": 158940,
+    "DIE": 3342900,
+    "DIE_X_HYB": 3284347,
+    "ELC_DIE_HYB": 36344,
+    "ELC_DIE_PI": 22209,
+    "ELC": 240384,
     "HYD_FCELL": 1,
-    "GAS": 287,
-    "LPG": 110507,
-    "OTH": 1263
+    "GAS": 274,
+    "LPG": 109094,
+    "OTH": 1254
    }
   },
   "RO": {
@@ -4872,8 +4897,7 @@
     "TOTAL": 1286588,
     "PET": 647744,
     "PET_X_HYB": 573881,
-    "ELC_PET_HYB": 68650,
-    "ELC_PET_PI": 5213,
+    "ELC_PET_HYB": 73863,
     "DIE": 605585,
     "DIE_X_HYB": 605585,
     "ELC_DIE_HYB": 0,
@@ -6072,9 +6096,7 @@
     "HYD_FCELL": 7
    },
    "2014": {
-    "TOTAL": 10109718,
-    "ELC": 31179,
-    "HYD_FCELL": 21
+    "TOTAL": 10109718
    },
    "2015": {
     "TOTAL": 11107413,
@@ -6118,11 +6140,10 @@
    "2022": {
     "TOTAL": 9360702,
     "PET": 6014361,
-    "PET_X_HYB": 3431120,
-    "ELC_PET_HYB": 1754966,
-    "ELC_PET_PI": 828275,
+    "PET_X_HYB": 3444186,
+    "ELC_PET_HYB": 1745066,
     "DIE": 1947531,
-    "DIE_X_HYB": 1550511,
+    "DIE_X_HYB": 1551306,
     "ELC": 1129786,
     "HYD_FCELL": 1206
    },
@@ -6143,27 +6164,24 @@
     "TOTAL": 10759893,
     "PET": 7161071,
     "PET_X_HYB": 3651616,
-    "ELC_PET_HYB": 2797096,
-    "ELC_PET_PI": 712359,
+    "ELC_PET_HYB": 2849853,
+    "ELC_PET_PI": 659602,
     "DIE": 1818403,
     "DIE_X_HYB": 1372947,
     "ELC_DIE_HYB": 392379,
-    "ELC_DIE_PI": 53077,
     "ELC": 1455122,
     "HYD_FCELL": 753
    },
    "2025": {
-    "TOTAL": 10937447,
-    "PET": 7188141,
-    "PET_X_HYB": 2981518,
-    "ELC_PET_HYB": 3242970,
-    "ELC_PET_PI": 965501,
-    "DIE": 1504479,
-    "DIE_X_HYB": 1070839,
-    "ELC_DIE_HYB": 372543,
-    "ELC_DIE_PI": 61367,
-    "ELC": 1888016,
-    "HYD_FCELL": 531
+    "TOTAL": 10998546,
+    "PET": 7221360,
+    "PET_X_HYB": 2996015,
+    "ELC_PET_HYB": 3340880,
+    "DIE": 1522343,
+    "DIE_X_HYB": 1090650,
+    "ELC_DIE_HYB": 371717,
+    "ELC": 1897340,
+    "HYD_FCELL": 532
    }
   },
   "BE": {
@@ -6499,9 +6517,7 @@
     "HYD_FCELL": 0
    },
    "2014": {
-    "TOTAL": 192923,
-    "ELC": 58,
-    "HYD_FCELL": 0
+    "TOTAL": 192923
    },
    "2015": {
     "TOTAL": 229731,
@@ -6558,13 +6574,11 @@
    "2022": {
     "TOTAL": 177644,
     "PET": 122954,
-    "PET_X_HYB": 106597,
-    "ELC_PET_HYB": 13191,
-    "ELC_PET_PI": 3166,
+    "PET_X_HYB": 119663,
+    "ELC_PET_HYB": 3291,
     "DIE": 46078,
-    "DIE_X_HYB": 44991,
-    "ELC_DIE_HYB": 806,
-    "ELC_DIE_PI": 281,
+    "DIE_X_HYB": 45786,
+    "ELC_DIE_HYB": 292,
     "ELC": 3786,
     "HYD_FCELL": 3,
     "GAS": 804,
@@ -7433,18 +7447,19 @@
    },
    "2025": {
     "TOTAL": 144036,
-    "PET": 123353,
-    "PET_X_HYB": 40861,
-    "ELC_PET_HYB": 71151,
+    "PET": 124017,
+    "PET_X_HYB": 40801,
+    "ELC_PET_HYB": 71875,
     "ELC_PET_PI": 11341,
-    "DIE": 7239,
-    "DIE_X_HYB": 4950,
-    "ELC_DIE_HYB": 1974,
+    "DIE": 6370,
+    "DIE_X_HYB": 4967,
+    "ELC_DIE_HYB": 1088,
     "ELC_DIE_PI": 315,
-    "ELC": 8892,
+    "ELC": 8878,
     "HYD_FCELL": 0,
-    "GAS": 94,
-    "LPG": 4621
+    "GAS": 1,
+    "LPG": 4770,
+    "OTH": 0
    }
   },
   "ES": {
@@ -7839,18 +7854,19 @@
     "OTH": 2
    },
    "2025": {
-    "TOTAL": 1690293,
-    "PET": 1180071,
-    "PET_X_HYB": 364517,
-    "ELC_PET_HYB": 707609,
-    "ELC_PET_PI": 107945,
-    "DIE": 123172,
-    "DIE_X_HYB": 105372,
-    "ELC_DIE_HYB": 15976,
+    "TOTAL": 1750338,
+    "PET": 1211273,
+    "PET_X_HYB": 378939,
+    "ELC_PET_HYB": 724060,
+    "ELC_PET_PI": 108274,
+    "DIE": 141714,
+    "DIE_X_HYB": 123698,
+    "ELC_DIE_HYB": 16192,
     "ELC_DIE_PI": 1824,
-    "ELC": 330890,
-    "HYD_FCELL": 311,
-    "GAS": 55849
+    "ELC": 340215,
+    "HYD_FCELL": 312,
+    "GAS": 17,
+    "LPG": 56807
    }
   },
   "HR": {
@@ -8687,20 +8703,20 @@
     "OTH": 575
    },
    "2025": {
-    "TOTAL": 36063,
-    "PET": 27712,
-    "PET_X_HYB": 7161,
-    "ELC_PET_HYB": 16208,
-    "ELC_PET_PI": 4343,
-    "DIE": 4480,
-    "DIE_X_HYB": 3325,
+    "TOTAL": 36661,
+    "PET": 27814,
+    "PET_X_HYB": 7240,
+    "ELC_PET_HYB": 16219,
+    "ELC_PET_PI": 4355,
+    "DIE": 4938,
+    "DIE_X_HYB": 3783,
     "ELC_DIE_HYB": 1145,
     "ELC_DIE_PI": 10,
-    "ELC": 3227,
+    "ELC": 3229,
     "HYD_FCELL": 0,
     "GAS": 0,
     "LPG": 1,
-    "OTH": 643
+    "OTH": 679
    }
   },
   "LU": {
@@ -9073,18 +9089,20 @@
     "OTH": 110
    },
    "2025": {
-    "TOTAL": 129440,
-    "PET": 96560,
-    "PET_X_HYB": 30920,
-    "ELC_PET_HYB": 59454,
-    "ELC_PET_PI": 6186,
-    "DIE": 21239,
-    "DIE_X_HYB": 14374,
-    "ELC_DIE_HYB": 5915,
-    "ELC_DIE_PI": 950,
-    "ELC": 11002,
+    "TOTAL": 129539,
+    "PET": 96952,
+    "PET_X_HYB": 30975,
+    "ELC_PET_HYB": 65955,
+    "ELC_PET_PI": 22,
+    "DIE": 20936,
+    "DIE_X_HYB": 14399,
+    "ELC_DIE_HYB": 6537,
+    "ELC_DIE_PI": 0,
+    "ELC": 11012,
     "HYD_FCELL": 0,
-    "OTH": 639
+    "GAS": 0,
+    "LPG": 447,
+    "OTH": 192
    }
   },
   "MT": {
@@ -9418,12 +9436,11 @@
     "TOTAL": 381463,
     "PET": 243342,
     "PET_X_HYB": 83235,
-    "ELC_PET_HYB": 107350,
-    "ELC_PET_PI": 52757,
+    "ELC_PET_HYB": 160107,
+    "ELC_PET_PI": 0,
     "DIE": 3765,
     "DIE_X_HYB": 3765,
     "ELC_DIE_HYB": 0,
-    "ELC_DIE_PI": 0,
     "ELC": 132167,
     "HYD_FCELL": 0,
     "GAS": 0,
@@ -9434,12 +9451,11 @@
     "TOTAL": 387578,
     "PET": 226256,
     "PET_X_HYB": 50717,
-    "ELC_PET_HYB": 102094,
-    "ELC_PET_PI": 73445,
+    "ELC_PET_HYB": 175539,
+    "ELC_PET_PI": 0,
     "DIE": 3993,
     "DIE_X_HYB": 3993,
     "ELC_DIE_HYB": 0,
-    "ELC_DIE_PI": 0,
     "ELC": 155962,
     "HYD_FCELL": 1,
     "GAS": 0,
@@ -10006,20 +10022,20 @@
     "OTH": 6
    },
    "2025": {
-    "TOTAL": 224886,
-    "PET": 133977,
-    "PET_X_HYB": 54852,
+    "TOTAL": 225243,
+    "PET": 133978,
+    "PET_X_HYB": 54853,
     "ELC_PET_HYB": 47762,
     "ELC_PET_PI": 31363,
-    "DIE": 18095,
-    "DIE_X_HYB": 12648,
+    "DIE": 18450,
+    "DIE_X_HYB": 13003,
     "ELC_DIE_HYB": 2687,
     "ELC_DIE_PI": 2760,
-    "ELC": 52435,
+    "ELC": 52436,
     "HYD_FCELL": 0,
     "GAS": 0,
     "LPG": 20349,
-    "OTH": 21
+    "OTH": 30
    }
   },
   "RO": {
@@ -10347,7 +10363,6 @@
     "PET": 42949,
     "PET_X_HYB": 25372,
     "ELC_PET_HYB": 17577,
-    "ELC_PET_PI": 1939,
     "DIE": 7896,
     "DIE_X_HYB": 7896,
     "ELC_DIE_HYB": 0,
@@ -10484,17 +10499,17 @@
    },
    "2025": {
     "TOTAL": 92565,
-    "PET": 69104,
+    "PET": 69962,
     "PET_X_HYB": 38089,
-    "ELC_PET_HYB": 27099,
-    "ELC_PET_PI": 3825,
-    "DIE": 17403,
-    "DIE_X_HYB": 12074,
-    "ELC_DIE_HYB": 5069,
-    "ELC_DIE_PI": 260,
+    "ELC_PET_HYB": 27877,
+    "ELC_PET_PI": 3996,
+    "DIE": 17084,
+    "DIE_X_HYB": 12704,
+    "ELC_DIE_HYB": 4291,
+    "ELC_DIE_PI": 89,
     "ELC": 4377,
     "HYD_FCELL": 1,
-    "LPG": 1680
+    "LPG": 1675
    }
   },
   "FI": {

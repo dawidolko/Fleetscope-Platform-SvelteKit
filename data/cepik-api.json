@@ -5,10 +5,10 @@
   "measure": "Passenger cars registered in Poland for the first time in the month",
   "lastAttempt": {
    "month": "2026-11",
-   "at": "2026-12-01"
+   "at": "2026-12-03"
   },
   "status": "unavailable",
-  "fetchedAt": "2026-12-01T16:49:32.106Z"
+  "fetchedAt": "2026-12-03T13:23:04.536Z"
  },
  "months": {}
 }
