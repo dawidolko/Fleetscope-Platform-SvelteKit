@@ -5,13 +5,16 @@
  * the first time, voivodeship by voivodeship, and keeps only the counts made
  * by lib/cepik-records.mjs. The API allows 100 requests a minute but answers
  * 429 well below that on long runs, so this job stays at 30 and waits out a
- * 429 with up to five patient retries. When the API does not answer, the job keeps the previous
- * figures, records the failed attempt in data/cepik-api.json and exits
- * cleanly, so the site can say the source is not responding.
+ * 429 with up to five patient retries. A 404 for a later page is asked for
+ * twice more after a pause and then taken as the end of that voivodeship's
+ * list, since the API can answer a page past the last one that way. When
+ * the API does not answer, the job keeps the previous figures, records the
+ * failed attempt in data/cepik-api.json and exits cleanly, so the site can
+ * say the source is not responding.
  *
  *   node scripts/fetch/cepik-api.mjs [YYYY-MM]
  */
-import { getJsonLegacyTls as getJson, createThrottle } from './lib/http.mjs';
+import { getJsonLegacyTls as getJson, createThrottle, HttpError, sleep } from './lib/http.mjs';
 import { VOIVODESHIPS } from './lib/regions.mjs';
 import { createAggregate, addRecord, summarise } from './lib/cepik-records.mjs';
 import { readSnapshot, writeSnapshot } from './lib/snapshot.mjs';
@@ -47,6 +50,20 @@ function pageUrl(voivodeship, range, page) {
   return `${API}/pojazdy?${query}`;
 }
 
+async function fetchPage(url, page) {
+  for (let attempt = 0; ; attempt += 1) {
+    await throttle();
+    try {
+      return await getJson(url, { timeoutMs: 90000, retries: 5 });
+    } catch (error) {
+      const missing = error instanceof HttpError && error.status === 404 && page > 1;
+      if (!missing) throw error;
+      if (attempt >= 2) return null;
+      await sleep(30000 * (attempt + 1));
+    }
+  }
+}
+
 async function fetchMonth(month) {
   const range = monthRange(month);
   const aggregate = createAggregate();
@@ -54,11 +71,8 @@ async function fetchMonth(month) {
     let page = 1;
     let records = 0;
     for (;;) {
-      await throttle();
-      const json = await getJson(pageUrl(voivodeship.code, range, page), {
-        timeoutMs: 90000,
-        retries: 5,
-      });
+      const json = await fetchPage(pageUrl(voivodeship.code, range, page), page);
+      if (!json) break;
       const rows = Array.isArray(json.data) ? json.data : [];
       for (const row of rows) addRecord(aggregate, voivodeship.code, row.attributes ?? {});
       records += rows.length;
