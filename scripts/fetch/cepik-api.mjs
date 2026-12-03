@@ -3,8 +3,9 @@
  *
  * For the last full month it pages through the cars registered in Poland for
  * the first time, voivodeship by voivodeship, and keeps only the counts made
- * by lib/cepik-records.mjs. The API allows 100 requests a minute; this job
- * stays at 60. When the API does not answer, the job keeps the previous
+ * by lib/cepik-records.mjs. The API allows 100 requests a minute but answers
+ * 429 well below that on long runs, so this job stays at 30 and waits out a
+ * 429 with up to five patient retries. When the API does not answer, the job keeps the previous
  * figures, records the failed attempt in data/cepik-api.json and exits
  * cleanly, so the site can say the source is not responding.
  *
@@ -18,7 +19,7 @@ import { readSnapshot, writeSnapshot } from './lib/snapshot.mjs';
 const API = 'https://api.cepik.gov.pl';
 const PAGE_SIZE = 500;
 const MAX_PAGES_PER_VOIVODESHIP = 400;
-const throttle = createThrottle(60);
+const throttle = createThrottle(30);
 
 export function lastFullMonth(now = new Date()) {
   const date = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - 1, 1));
@@ -56,7 +57,7 @@ async function fetchMonth(month) {
       await throttle();
       const json = await getJson(pageUrl(voivodeship.code, range, page), {
         timeoutMs: 90000,
-        retries: 2,
+        retries: 5,
       });
       const rows = Array.isArray(json.data) ? json.data : [];
       for (const row of rows) addRecord(aggregate, voivodeship.code, row.attributes ?? {});
