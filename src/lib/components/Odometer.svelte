@@ -1,6 +1,6 @@
 <!--
-  An odometer readout: each digit of a whole number in its own drum window,
-  grouped by thousands. The plain number is given to screen readers once.
+  A figure written into the comb boxes of an official form: one digit per
+  box, grouped by thousands. The plain number is given to screen readers once.
 -->
 <script lang="ts">
   let { value, label }: { value: number; label: string } = $props();
@@ -28,25 +28,30 @@
 <style>
   .drums {
     display: inline-flex;
-    gap: 0.45rem;
+    gap: 0.5rem;
     flex-wrap: wrap;
   }
 
   .group {
     display: inline-flex;
-    gap: 2px;
+    border: 1.5px solid var(--line-strong);
+    border-radius: 2px;
+    background: var(--surface);
   }
 
   .digit {
     display: inline-grid;
     place-items: center;
-    width: 1.35em;
-    height: 1.75em;
+    width: 1.15em;
+    height: 1.55em;
     font-size: clamp(1.3rem, 4vw, 1.9rem);
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
     color: var(--ink);
-    background: linear-gradient(var(--surface-2), var(--bg) 50%, var(--surface-2));
-    border: 1px solid var(--line);
-    border-radius: 4px;
+    background: linear-gradient(transparent 70%, var(--accent-soft) 70%);
+  }
+
+  .digit + .digit {
+    border-left: 1px solid var(--line);
   }
 </style>

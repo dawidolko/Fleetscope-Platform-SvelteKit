@@ -38,18 +38,27 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    min-height: 44px;
-    padding: 0.4rem 0.75rem;
-    border-radius: 999px;
-    border: 1px solid var(--line);
-    background: var(--surface-2);
+    height: var(--control-h);
+    padding: 0 0.8rem;
+    border-radius: var(--radius-small);
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
     color: var(--ink);
     cursor: pointer;
     font-size: var(--step--1);
+    font-weight: 600;
+  }
+
+  .theme:hover {
+    border-color: var(--accent);
+  }
+
+  .theme :global(svg) {
+    color: var(--accent-ink);
   }
 
   .theme[aria-pressed='true'] {
-    color: var(--amber-ink);
-    border-color: var(--amber);
+    color: var(--accent-ink);
+    border-color: var(--accent);
   }
 </style>

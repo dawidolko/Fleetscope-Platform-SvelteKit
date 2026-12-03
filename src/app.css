@@ -1,24 +1,30 @@
 /*
  * Global styles and design tokens for Fleetscope.
  *
- * The look is an instrument cluster: graphite panels with amber and warm white
- * numerals at night (dark theme), brushed-aluminium greys with deep amber ink
- * by day (light theme). Amber is the reading, red is the redline (a fall),
- * teal is the electric mode. Text pairs meet WCAG 2.2 AA in both themes:
- * ink on surface is above 12:1, muted ink above 6:1, amber ink above 7:1.
+ * The look is the registration office's own paperwork laid over an atlas:
+ * figures sit in the comb boxes of an official form, labels carry the field
+ * codes of the Polish registration certificate (B, D.1, D.3, J, P.3), the date
+ * of every dataset is a rubber stamp, and panels rest on a faint graticule.
+ * The palette is civic and calm: registry paper and slate ink, petrol teal for
+ * the reading and the map ramp, stamp red only for a fall, green for electric.
+ * Source Serif 4 sets the titles as on an atlas sheet, Public Sans (a civic
+ * typeface) sets everything else, numbers in tabular figures. Text pairs meet
+ * WCAG 2.2 AA in both themes: ink above 12:1, muted ink above 6:1, accent ink
+ * above 6:1, control borders above 3:1.
  */
 :root {
-  --font-display: 'Barlow Semi Condensed', 'Arial Narrow', sans-serif;
-  --font-body: 'Barlow', 'Segoe UI', system-ui, sans-serif;
+  --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-body: 'Public Sans', 'Segoe UI', system-ui, sans-serif;
   --step--1: 0.875rem;
   --step-0: 1rem;
   --step-1: 1.25rem;
   --step-2: 1.563rem;
   --step-3: 1.953rem;
   --step-4: 2.441rem;
-  --step-5: 3.4rem;
-  --radius-bezel: 14px;
-  --radius-small: 6px;
+  --step-5: 3.2rem;
+  --radius-bezel: 6px;
+  --radius-small: 4px;
+  --control-h: 44px;
   --gutter: clamp(1rem, 3vw, 2rem);
   --measure: 68ch;
   --page: 1200px;
@@ -27,52 +33,100 @@
 :root,
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #191b1f;
-  --surface: #22252a;
-  --surface-2: #2c3036;
-  --line: #41474f;
-  --ink: #f1ede4;
-  --ink-muted: #b9b4a9;
-  --amber: #ffb53a;
-  --amber-ink: #ffbf52;
-  --amber-soft: #3a2e19;
-  --red: #ff7a5c;
-  --charge: #6fd6c8;
-  --focus: #ffd27a;
-  --on-amber: #1a1406;
-  --ramp-1: #3d3220;
-  --ramp-2: #6e5019;
-  --ramp-3: #a87013;
-  --ramp-4: #e39a14;
-  --ramp-5: #ffd07a;
-  --ramp-none: #2a2d32;
-  --map-line: #191b1f;
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px rgba(0, 0, 0, 0.35);
+  --bg: #0f171e;
+  --surface: #16212a;
+  --surface-2: #1e2b36;
+  --line: #384754;
+  --line-strong: #5d6d7b;
+  --ink: #e7eef3;
+  --ink-muted: #a7b4bf;
+  --accent: #4fb8b4;
+  --accent-ink: #6fcbc6;
+  --accent-soft: #15333a;
+  --red: #ff8f7f;
+  --charge: #8fd694;
+  --focus: #8fe0da;
+  --on-accent: #06201f;
+  --stamp: #ff8f7f;
+  --ramp-1: #173238;
+  --ramp-2: #1f5359;
+  --ramp-3: #2a7c7f;
+  --ramp-4: #43a8a5;
+  --ramp-5: #8fdcd6;
+  --ramp-none: #22303a;
+  --map-line: #0f171e;
+  --graticule: rgb(143 224 218 / 0.06);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5' fill='none' stroke='%236fcbc6' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 6px 18px rgba(0, 0, 0, 0.3);
 }
 
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: #e4e7ea;
-  --surface: #f6f7f8;
-  --surface-2: #d9dde1;
-  --line: #9ea5ad;
-  --ink: #16191d;
-  --ink-muted: #474e57;
-  --amber: #d98a00;
-  --amber-ink: #874600;
-  --amber-soft: #f6e6c8;
-  --red: #b0261c;
-  --charge: #006b62;
-  --focus: #874600;
-  --on-amber: #16191d;
-  --ramp-1: #f7e7c6;
-  --ramp-2: #efc37b;
-  --ramp-3: #d99a2e;
-  --ramp-4: #a96906;
-  --ramp-5: #6a4000;
-  --ramp-none: #cfd4d9;
-  --map-line: #f6f7f8;
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset, 0 8px 24px rgba(30, 40, 50, 0.12);
+  --bg: #eef1f4;
+  --surface: #ffffff;
+  --surface-2: #e2e7ec;
+  --line: #c3cbd3;
+  --line-strong: #7b8794;
+  --ink: #15212c;
+  --ink-muted: #475564;
+  --accent: #0f6b70;
+  --accent-ink: #0b5a5f;
+  --accent-soft: #d8ecea;
+  --red: #b42318;
+  --charge: #246b35;
+  --focus: #0b5a5f;
+  --on-accent: #ffffff;
+  --stamp: #b42318;
+  --ramp-1: #e0efee;
+  --ramp-2: #a8d5d2;
+  --ramp-3: #5fb0ab;
+  --ramp-4: #237f80;
+  --ramp-5: #0b4f55;
+  --ramp-none: #d5dbe0;
+  --map-line: #ffffff;
+  --graticule: rgb(15 107 112 / 0.07);
+  --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5 10 12.5 15 7.5' fill='none' stroke='%230b5a5f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --shadow: 0 1px 2px rgba(21, 33, 44, 0.06), 0 6px 16px rgba(21, 33, 44, 0.07);
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/fonts/source-serif-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-017F;
+}
+
+@font-face {
+  font-family: 'Source Serif 4';
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url('/fonts/source-serif-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/public-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-017F;
+}
+
+@font-face {
+  font-family: 'Public Sans';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/public-sans-latin.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC,
+    U+2122, U+2190-2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 *,
@@ -88,7 +142,11 @@ html {
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(var(--graticule) 1px, transparent 1px),
+    linear-gradient(90deg, var(--graticule) 1px, transparent 1px);
+  background-size: 72px 72px;
   color: var(--ink);
   font-family: var(--font-body);
   font-size: var(--step-0);
@@ -101,14 +159,16 @@ h2,
 h3 {
   font-family: var(--font-display);
   font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: 0.005em;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
   margin: 0 0 0.5em;
+  text-wrap: balance;
 }
 
 h1 {
-  font-size: clamp(var(--step-3), 5vw, var(--step-5));
+  font-size: clamp(var(--step-3), 4.6vw, var(--step-5));
   font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 h2 {
@@ -125,7 +185,7 @@ p {
 }
 
 a {
-  color: var(--amber-ink);
+  color: var(--accent-ink);
   text-underline-offset: 0.18em;
   text-decoration-thickness: 1px;
 }
@@ -148,7 +208,7 @@ input {
 }
 
 .num {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum';
 }
@@ -188,46 +248,135 @@ input {
 .control {
   display: inline-flex;
   flex-direction: column;
-  gap: 0.3rem;
+  min-width: 0;
+  max-width: 100%;
+  gap: 0.35rem;
   font-size: var(--step--1);
+  font-weight: 600;
   color: var(--ink-muted);
 }
 
 .control select,
 .control input {
-  min-height: 44px;
+  height: var(--control-h);
   min-width: 12rem;
-  padding: 0.5rem 0.75rem;
+  max-width: 100%;
+  padding: 0 0.85rem;
   border-radius: var(--radius-small);
-  border: 1px solid var(--line);
-  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  background-color: var(--surface);
   color: var(--ink);
   font-size: var(--step-0);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+
+.control select {
+  appearance: none;
+  padding-right: 2.75rem;
+  background-image: var(--chevron);
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1.1rem;
+  cursor: pointer;
+}
+
+.control select:hover:not(:disabled),
+.control input:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+.control select:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.control select:focus-visible,
+.control input:focus-visible {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.control input::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+}
+
+.code {
+  display: inline-block;
+  min-width: 1.6em;
+  padding: 0.05rem 0.3rem;
+  border: 1px solid currentColor;
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  text-align: center;
+  color: var(--accent-ink);
+  vertical-align: 0.1em;
+}
+
+.stamp-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.7rem;
+  border: 2px solid currentColor;
+  outline: 1px solid currentColor;
+  outline-offset: 2px;
+  border-radius: 3px;
+  color: var(--stamp);
+  font-weight: 700;
+  font-size: var(--step--1);
+  line-height: 1.25;
+  transform: rotate(-1.5deg);
+  transform-origin: left center;
 }
 
 .button {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.5rem 1rem;
+  min-height: var(--control-h);
+  padding: 0.45rem 1.05rem;
   border-radius: var(--radius-small);
-  border: 1px solid var(--line);
-  background: var(--surface-2);
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
   color: var(--ink);
   cursor: pointer;
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .button:hover {
-  border-color: var(--amber);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.button:active {
+  background: var(--accent-soft);
 }
 
 .button[aria-pressed='true'] {
-  background: var(--amber);
-  border-color: var(--amber);
-  color: var(--on-amber);
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--on-accent);
+}
+
+.button.primary:hover {
+  filter: brightness(1.08);
+  color: var(--on-accent);
 }
 
 .segmented {
@@ -235,9 +384,9 @@ input {
   flex-wrap: wrap;
   gap: 0.25rem;
   padding: 0.25rem;
-  border-radius: calc(var(--radius-small) + 4px);
+  border-radius: calc(var(--radius-small) + 3px);
   background: var(--surface-2);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
 }
 
 .segmented .button {
@@ -247,8 +396,8 @@ input {
 }
 
 .segmented .button[aria-pressed='true'] {
-  background: var(--amber);
-  color: var(--on-amber);
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 table.data {
@@ -282,12 +431,19 @@ table.data th.n {
 
 table.data thead th {
   color: var(--ink-muted);
-  font-weight: 500;
+  font-weight: 600;
+  background: var(--surface-2);
+  border-bottom-color: var(--line);
+}
+
+table.data tbody tr:hover th,
+table.data tbody tr:hover td {
+  background: var(--accent-soft);
 }
 
 table.data tr[aria-current='true'] td,
 table.data tr[aria-current='true'] th {
-  background: var(--amber-soft);
+  background: var(--accent-soft);
 }
 
 .table-scroll {
@@ -298,9 +454,53 @@ table.data tr[aria-current='true'] th {
 details.data-table summary {
   cursor: pointer;
   min-height: 44px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  color: var(--amber-ink);
+  gap: 0.4rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-small);
+  background: var(--surface);
+  color: var(--accent-ink);
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+details.data-table summary:hover {
+  border-color: var(--accent);
+}
+
+details.data-table[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: '';
+  flex: none;
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  margin-right: 0.15rem;
+  background: var(--chevron) center / 1rem no-repeat;
+  transform: rotate(-90deg);
+  transition: transform 0.15s;
+}
+
+details[open] > summary::before {
+  transform: none;
+}
+
+.bezel.card {
+  border-top: 3px solid var(--accent);
 }
 
 .up {
@@ -343,14 +543,6 @@ html {
     transform 0.15s,
     border-color 0.15s,
     box-shadow 0.15s;
-}
-
-.button:hover {
-  transform: translateY(-1px);
-}
-
-.button:active {
-  transform: translateY(0);
 }
 
 ::view-transition-old(root),

@@ -14,6 +14,20 @@
     <link rel="icon" href="%sveltekit.assets%/favicon.ico" sizes="32x32" />
     <link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
     <link rel="manifest" href="%sveltekit.assets%/site.webmanifest" />
+    <link
+      rel="preload"
+      href="%sveltekit.assets%/fonts/public-sans-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="%sveltekit.assets%/fonts/source-serif-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <script>
       (function () {
         var theme;
@@ -28,7 +42,7 @@
         document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
-    <script src="%sveltekit.assets%/a11y/a11y-panel.js" data-accent="#8a4b00" defer></script>
+    <script src="%sveltekit.assets%/a11y/a11y-panel.js" data-accent="#0b5a5f" defer></script>
     %sveltekit.head%
   </head>
   <body data-sveltekit-preload-data="hover">

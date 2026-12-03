@@ -120,10 +120,8 @@
     margin: 0 0 0.5rem;
     font-family: var(--font-display);
     font-weight: 600;
-    color: var(--ink-muted);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-size: var(--step--1);
+    color: var(--ink);
+    font-size: var(--step-0);
   }
 
   ul {
@@ -139,7 +137,7 @@
     left: -2px;
     top: 0;
     width: 2px;
-    background: var(--amber);
+    background: var(--accent);
     transition: transform 0.25s ease;
   }
 
@@ -161,8 +159,10 @@
   }
 
   li a[aria-current='location'] {
-    color: var(--amber-ink);
+    color: var(--accent-ink);
     font-weight: 600;
+    background: var(--surface);
+    border-radius: 0 8px 8px 0;
   }
 
   .mobile {
@@ -195,8 +195,13 @@
       font-weight: 600;
     }
 
+    summary::before {
+      order: 3;
+    }
+
     .current {
-      color: var(--amber-ink);
+      margin-left: auto;
+      color: var(--accent-ink);
       font-weight: 500;
       overflow: hidden;
       text-overflow: ellipsis;

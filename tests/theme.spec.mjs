@@ -24,7 +24,7 @@ const browser = await chromium.launch();
   const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
   check(
     'a dark system gets the dark theme at first paint',
-    (await theme(page)) === 'dark' && background === 'rgb(25, 27, 31)',
+    (await theme(page)) === 'dark' && background === 'rgb(15, 23, 30)',
     background,
   );
   await context.close();

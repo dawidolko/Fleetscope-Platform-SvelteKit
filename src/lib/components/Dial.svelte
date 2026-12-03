@@ -130,7 +130,7 @@
 
   .reading {
     fill: none;
-    stroke: var(--amber);
+    stroke: var(--accent);
     stroke-width: 10;
     stroke-linecap: round;
   }
@@ -147,8 +147,9 @@
 
   .tick-label {
     fill: var(--ink-muted);
-    font-family: var(--font-display);
-    font-size: 17px;
+    font-family: var(--font-body);
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
     text-anchor: middle;
   }
 
@@ -160,12 +161,12 @@
 
   .needle {
     transform-origin: 160px 160px;
-    fill: var(--amber);
+    fill: var(--accent);
   }
 
   .hub {
     fill: var(--bg);
-    stroke: var(--amber);
+    stroke: var(--accent);
     stroke-width: 4;
   }
 
@@ -173,7 +174,7 @@
     position: absolute;
     left: 0;
     right: 0;
-    top: 60%;
+    top: 62%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -182,10 +183,11 @@
   }
 
   .readout {
-    font-size: clamp(2.2rem, 8vw, 3.2rem);
+    font-size: clamp(1.8rem, 5.4vw, 2.3rem);
     font-weight: 700;
-    color: var(--amber-ink);
+    color: var(--ink);
     line-height: 1;
+    font-variant-numeric: tabular-nums;
   }
 
   .caption {

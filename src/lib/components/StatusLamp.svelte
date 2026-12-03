@@ -44,7 +44,7 @@
   }
 
   .lamp.warn {
-    color: var(--amber-ink);
+    color: var(--accent-ink);
   }
 
   .lamp.ok {

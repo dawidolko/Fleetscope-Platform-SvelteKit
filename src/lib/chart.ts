@@ -7,7 +7,7 @@ export interface ChartColors {
   ink: string;
   muted: string;
   line: string;
-  amber: string;
+  accent: string;
   red: string;
   charge: string;
   surface: string;
@@ -18,7 +18,7 @@ export function axisStyle(c: ChartColors) {
   return {
     axisLine: { lineStyle: { color: c.line } },
     axisTick: { lineStyle: { color: c.line } },
-    axisLabel: { color: c.muted, fontFamily: 'Barlow Semi Condensed, sans-serif', fontSize: 12 },
+    axisLabel: { color: c.muted, fontFamily: 'Public Sans, sans-serif', fontSize: 12 },
     splitLine: { lineStyle: { color: c.line, opacity: 0.45 } },
   };
 }
@@ -28,7 +28,7 @@ export function tooltipStyle(c: ChartColors) {
     trigger: 'axis',
     backgroundColor: c.surface,
     borderColor: c.line,
-    textStyle: { color: c.ink, fontFamily: 'Barlow, sans-serif' },
+    textStyle: { color: c.ink, fontFamily: 'Public Sans, sans-serif' },
   };
 }
 
@@ -36,7 +36,7 @@ export function legendStyle(c: ChartColors) {
   return {
     top: 0,
     left: 0,
-    textStyle: { color: c.ink, fontFamily: 'Barlow, sans-serif' },
+    textStyle: { color: c.ink, fontFamily: 'Public Sans, sans-serif' },
     itemWidth: 18,
     itemHeight: 10,
   };

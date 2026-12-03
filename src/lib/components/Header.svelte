@@ -147,8 +147,8 @@
   }
 
   ul a[aria-current='page'] {
-    border-bottom-color: var(--amber);
-    color: var(--amber-ink);
+    border-bottom-color: var(--accent);
+    color: var(--accent-ink);
   }
 
   .tools {
@@ -161,25 +161,38 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    border: 1px solid var(--line);
-    border-radius: 999px;
+    min-width: var(--control-h);
+    height: var(--control-h);
+    padding: 0 0.6rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-small);
+    background: var(--surface);
     color: var(--ink);
     text-decoration: none;
-    font-family: var(--font-display);
-    font-weight: 600;
+    font-weight: 700;
+    font-size: var(--step--1);
+    letter-spacing: 0.04em;
+  }
+
+  .lang:hover {
+    border-color: var(--accent);
+    color: var(--accent-ink);
   }
 
   .menu {
     display: none;
     margin-left: auto;
-    min-height: 44px;
+    height: var(--control-h);
     padding: 0 1rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-small);
+    background: var(--surface);
+    font-weight: 600;
     cursor: pointer;
+  }
+
+  .menu:hover {
+    border-color: var(--accent);
   }
 
   @media (max-width: 760px) {
@@ -211,7 +224,7 @@
     }
 
     ul a[aria-current='page'] {
-      border-left-color: var(--amber);
+      border-left-color: var(--accent);
     }
   }
 </style>

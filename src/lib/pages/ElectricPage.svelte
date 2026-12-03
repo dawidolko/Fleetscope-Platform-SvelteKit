@@ -23,6 +23,7 @@
   import Pagination from '$lib/components/Pagination.svelte';
 
   import ApiNotice from '$lib/components/ApiNotice.svelte';
+  import Carousel from '$lib/components/Carousel.svelte';
 
   let { data }: { data: ReturnType<typeof electricData> } = $props();
   const i18n = $derived(useI18n());
@@ -89,6 +90,36 @@
   );
   const maxShare = $derived(Math.max(...ranking.map((r) => r.share as number), 0.01));
 
+  const poland = $derived(data.countries.find((c) => c.code === 'PL'));
+  const plLatest = $derived(poland?.years.filter((row) => row.total).at(-1));
+  const plRank = $derived(ranking.findIndex((r) => r.code === 'PL') + 1);
+  const euPlLatest = $derived(eu?.years.find((row) => row.year === plLatest?.year));
+  const figures = $derived([
+    {
+      code: 'P.3',
+      label: t('ev.figShare', { year: plLatest?.year ?? '–' }),
+      value: formatPercent(i18n.locale, plugShare(plLatest)),
+      detail: t('home.dialReference', {
+        value: formatPercent(i18n.locale, plugShare(euPlLatest)),
+      }),
+    },
+    {
+      code: 'P.3',
+      label: t('ev.figBev', { year: plLatest?.year ?? '–' }),
+      value: formatNumber(i18n.locale, plLatest?.bev),
+    },
+    {
+      code: 'P.3',
+      label: t('ev.figPhev', { year: plLatest?.year ?? '–' }),
+      value: formatNumber(i18n.locale, plLatest?.phev),
+    },
+    {
+      label: t('ev.figRank', { total: ranking.length }),
+      value: plRank > 0 ? `${plRank}${i18n.locale === 'pl' ? '.' : ''}` : '–',
+    },
+  ]);
+  const timeline = $derived([...withTotals].reverse());
+
   const buildNew = (c: ChartColors) => ({
     grid: { ...GRID, top: 48 },
     tooltip: tooltipStyle(c),
@@ -124,7 +155,7 @@
         stack: 'plug',
         name: t('ev.phev'),
         data: withTotals.map((r) => r.phev),
-        itemStyle: { color: c.amber },
+        itemStyle: { color: c.accent },
       },
       {
         type: 'line',
@@ -174,12 +205,13 @@
         data: fleetRows.map((r) =>
           r.fleetPhev !== null && r.fleet ? r.fleetPhev / r.fleet : null,
         ),
-        lineStyle: { color: c.amber, width: 2.5, type: 'dashed' },
-        itemStyle: { color: c.amber },
+        lineStyle: { color: c.accent, width: 2.5, type: 'dashed' },
+        itemStyle: { color: c.accent },
       },
     ],
   });
   const sections = $derived([
+    { id: 'ev-years', label: t('ev.yearsNav') },
     { id: 'ev-new', label: t('ev.newNav') },
     { id: 'ev-fleet', label: t('ev.fleetNav') },
     { id: 'ev-rank', label: t('ev.rankTitle') },
@@ -215,10 +247,12 @@
     period: data.stamps.eurostat.period,
     date: formatDate(i18n.locale, data.stamps.eurostat.fetchedAt),
   })}
+  photo="page-electric"
+  position="50% 60%"
+  title={t('ev.h1')}
+  lead={t('ev.lead')}
+  {figures}
 >
-  <h1>{t('ev.h1')}</h1>
-  <p class="lead">{t('ev.lead')}</p>
-
   <div class="controls">
     <label class="control">
       {t('common.country')}
@@ -269,6 +303,32 @@
         )}
       />
     </div>
+  </section>
+
+  <section aria-labelledby="ev-years">
+    <Carousel label={t('ev.yearsTitle', { country: name(country) })} width="min(72%, 13.5rem)">
+      {#snippet head()}
+        <h2 id="ev-years">{t('ev.yearsTitle', { country: name(country) })}</h2>
+        <p class="muted">{t('ev.yearsIntro')}</p>
+      {/snippet}
+      {#each timeline as row (row.year)}
+        <li class="year-card">
+          <span class="year num">{row.year}</span>
+          <span class="year-share num">{formatPercent(i18n.locale, plugShare(row))}</span>
+          <span class="year-meta">{t('ev.yearsShare')}</span>
+          <dl>
+            <div>
+              <dt>{t('ev.bev')}</dt>
+              <dd class="num">{formatNumber(i18n.locale, row.bev)}</dd>
+            </div>
+            <div>
+              <dt>{t('ev.phev')}</dt>
+              <dd class="num">{formatNumber(i18n.locale, row.phev)}</dd>
+            </div>
+          </dl>
+        </li>
+      {/each}
+    </Carousel>
   </section>
 
   <section aria-labelledby="ev-new">
@@ -394,6 +454,65 @@
 </PageLayout>
 
 <style>
+  .muted {
+    color: var(--ink-muted);
+  }
+
+  .year-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    height: 100%;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--charge);
+    border-radius: var(--radius-bezel);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+  }
+
+  .year {
+    font-size: var(--step-1);
+    font-weight: 600;
+    color: var(--ink-muted);
+  }
+
+  .year-share {
+    font-size: var(--step-3);
+    font-weight: 700;
+    color: var(--charge);
+    line-height: 1.1;
+  }
+
+  .year-meta {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  .year-card dl {
+    display: grid;
+    gap: 0.35rem;
+    margin: 0.6rem 0 0;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .year-card dl div {
+    display: flex;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: var(--step--1);
+  }
+
+  .year-card dt {
+    color: var(--ink-muted);
+  }
+
+  .year-card dd {
+    margin: 0;
+    font-weight: 600;
+  }
+
   .controls {
     display: flex;
     flex-wrap: wrap;
@@ -411,7 +530,7 @@
 
   .readouts {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1.5rem;
     padding: 1.5rem;
   }
@@ -438,7 +557,7 @@
 
   @media (max-width: 860px) {
     .top {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
       justify-items: center;
     }
 

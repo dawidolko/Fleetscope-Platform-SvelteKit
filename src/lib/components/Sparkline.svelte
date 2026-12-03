@@ -29,7 +29,7 @@
   <polyline
     {points}
     fill="none"
-    stroke="var(--amber)"
+    stroke="var(--accent)"
     stroke-width="2"
     vector-effect="non-scaling-stroke"
     stroke-linejoin="round"

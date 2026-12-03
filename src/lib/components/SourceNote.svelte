@@ -41,7 +41,7 @@
   .source-note {
     margin-top: 1.5rem;
     padding: 0.85rem 1rem;
-    border-left: 3px solid var(--amber);
+    border-left: 3px solid var(--accent);
     background: var(--surface);
     font-size: var(--step--1);
     color: var(--ink-muted);
@@ -72,8 +72,8 @@
 
   .stale {
     color: var(--ink);
-    border: 1px solid var(--amber);
-    border-radius: 999px;
+    border: 1px solid var(--stamp);
+    border-radius: 2px;
     padding: 0 0.5rem;
   }
 </style>

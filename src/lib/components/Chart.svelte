@@ -10,6 +10,8 @@
   import type { EChartsCoreOption } from 'echarts/core';
   import { readVar } from '$lib/classify';
   import type { ChartColors } from '$lib/chart';
+  import { useI18n } from '$lib/context';
+  import { formatNumber } from '$lib/format';
 
   let {
     build,
@@ -21,11 +23,12 @@
     height?: number;
   } = $props();
 
+  const i18n = $derived(useI18n());
   let container: HTMLDivElement | undefined = $state();
   let chart: { setOption: (o: EChartsCoreOption, n?: boolean) => void } | undefined;
 
   function colors(): ChartColors {
-    const amber = readVar('--amber');
+    const accent = readVar('--accent');
     const ink = readVar('--ink');
     const charge = readVar('--charge');
     const muted = readVar('--ink-muted');
@@ -33,11 +36,32 @@
       ink,
       muted,
       line: readVar('--line'),
-      amber,
+      accent,
       red: readVar('--red'),
       charge,
       surface: readVar('--surface'),
-      series: [amber, ink, charge, muted, readVar('--ramp-3'), readVar('--red')],
+      series: [accent, ink, charge, muted, readVar('--ramp-3'), readVar('--red')],
+    };
+  }
+
+  function localAxes(axes: unknown) {
+    const number = (v: number) => formatNumber(i18n.locale, v);
+    const fix = (axis: Record<string, unknown>) => {
+      if (axis.type !== 'value') return axis;
+      const label = (axis.axisLabel ?? {}) as Record<string, unknown>;
+      return label.formatter ? axis : { ...axis, axisLabel: { ...label, formatter: number } };
+    };
+    if (Array.isArray(axes)) return axes.map(fix);
+    return axes && typeof axes === 'object' ? fix(axes as Record<string, unknown>) : axes;
+  }
+
+  function localTooltip(tooltip: unknown) {
+    if (!tooltip || typeof tooltip !== 'object') return tooltip;
+    const value = tooltip as Record<string, unknown>;
+    if (value.valueFormatter) return value;
+    return {
+      ...value,
+      valueFormatter: (v: number) => (typeof v === 'number' ? formatNumber(i18n.locale, v) : v),
     };
   }
 
@@ -45,10 +69,13 @@
     if (!chart) return;
     const c = colors();
     const option = build(c) as Record<string, unknown>;
+    if (option.xAxis) option.xAxis = localAxes(option.xAxis);
+    if (option.yAxis) option.yAxis = localAxes(option.yAxis);
+    if (option.tooltip) option.tooltip = localTooltip(option.tooltip);
     chart.setOption(
       {
         animation: false,
-        textStyle: { fontFamily: 'Barlow, sans-serif', color: c.ink },
+        textStyle: { fontFamily: 'Public Sans, sans-serif', color: c.ink },
         aria: { enabled: true, label: { description: label } },
         ...option,
       },

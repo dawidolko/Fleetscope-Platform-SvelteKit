@@ -126,9 +126,9 @@
     gap: 0.5rem;
     min-height: 44px;
     padding: 0 1rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-small);
+    background: var(--surface);
     color: var(--ink);
     font: inherit;
     cursor: pointer;
@@ -138,7 +138,7 @@
   }
 
   .top:hover {
-    border-color: var(--amber);
+    border-color: var(--accent);
   }
 
   .top:active {

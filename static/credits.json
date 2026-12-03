@@ -5,7 +5,9 @@
     "author": "Kiwiev",
     "source": "https://commons.wikimedia.org/wiki/File:Cars_in_traffic_in_Auckland,_New_Zealand_-_copyright-free_photo_released_to_public_domain.jpg",
     "license": "CC0 1.0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "titlePl": "Samochody w ruchu w Auckland w Nowej Zelandii",
+    "licensePl": "CC0 1.0"
   },
   {
     "file": "closing-interchange",
@@ -13,6 +15,88 @@
     "author": "Alfred Twu",
     "source": "https://commons.wikimedia.org/wiki/File:36-san-diego-highway-94-805-interchange.jpg",
     "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "titlePl": "Węzeł autostrad 94 i 805 w San Diego",
+    "licensePl": "CC0 1.0"
+  },
+  {
+    "file": "page-registrations",
+    "title": "Rows of car headlights",
+    "titlePl": "Rzędy reflektorów samochodów",
+    "author": "Nabeel Syed",
+    "source": "https://commons.wikimedia.org/wiki/File:Rows_of_car_headlights_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licensePl": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "page-map",
+    "title": "Gray SUV mountains banff",
+    "titlePl": "Szary SUV w górach Banff",
+    "author": "Ezra Jeffrey",
+    "source": "https://commons.wikimedia.org/wiki/File:Gray_SUV_mountains_banff_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licensePl": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "page-electric",
+    "title": "Lidl Charging Station for electric cars in Tomaszów Mazowiecki, Poland",
+    "titlePl": "Stacja ładowania aut elektrycznych przy Lidlu w Tomaszowie Mazowieckim",
+    "author": "WrS.tm.pl",
+    "source": "https://commons.wikimedia.org/wiki/File:Lidl_Charging_Station_for_electric_cars_in_Tomasz%C3%B3w_Mazowiecki,_Poland.jpg",
+    "license": "Public domain",
+    "licensePl": "domena publiczna",
+    "licenseUrl": "https://commons.wikimedia.org/wiki/File:Lidl_Charging_Station_for_electric_cars_in_Tomasz%C3%B3w_Mazowiecki,_Poland.jpg"
+  },
+  {
+    "file": "page-europe",
+    "title": "Driving through California during golden hour",
+    "titlePl": "Jazda przez Kalifornię o złotej godzinie",
+    "author": "Grant Porter",
+    "source": "https://commons.wikimedia.org/wiki/File:Driving_through_California_during_golden_hour_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licensePl": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "page-my-car",
+    "title": "Car dashboard on highway",
+    "titlePl": "Deska rozdzielcza auta na autostradzie",
+    "author": "Arkady Lifshits",
+    "source": "https://commons.wikimedia.org/wiki/File:Car_dashboard_on_highway_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licensePl": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "page-sources",
+    "title": "Headlights and Tail Lights",
+    "titlePl": "Światła przednie i tylne",
+    "author": "Alex Bruski",
+    "source": "https://commons.wikimedia.org/wiki/File:Headlights_and_Tail_Lights_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licensePl": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "page-support",
+    "title": "Evening car trip",
+    "titlePl": "Wieczorna podróż autem",
+    "author": "Patrick Tomasso",
+    "source": "https://commons.wikimedia.org/wiki/File:Evening_car_trip_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licensePl": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  {
+    "file": "page-accessibility",
+    "title": "Road trip along the green mountains",
+    "titlePl": "Podróż wśród zielonych gór",
+    "author": "Paul Hermann",
+    "source": "https://commons.wikimedia.org/wiki/File:Road_trip_along_the_green_mountains_(Unsplash).jpg",
+    "license": "CC0 1.0",
+    "licensePl": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/"
   }
 ]
