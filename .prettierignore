@@ -8,3 +8,5 @@ data/*.json
 tests/fixtures
 docs/screenshots
 .github/FUNDING.yml
+# Search Console verification file: Google checks its exact content.
+google*.html
