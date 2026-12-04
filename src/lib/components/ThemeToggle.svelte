@@ -57,8 +57,7 @@
     color: var(--accent-ink);
   }
 
-  .theme[aria-pressed='true'] {
-    color: var(--accent-ink);
-    border-color: var(--accent);
+  .theme:active {
+    background: var(--surface-2);
   }
 </style>

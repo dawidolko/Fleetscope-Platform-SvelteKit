@@ -1,8 +1,8 @@
 <!--
-  The "On this page" navigation: a sticky list on wide screens and a
-  collapsible bar on phones. It links to section ids, follows the reader down
-  the page (scroll-spy, aria-current="location") and slides an indicator to the
-  current entry. Entries whose section is not on the page right now are hidden.
+  The "On this page" navigation: a sticky row of register tabs on wide screens,
+  the current one lifted like the tab of a filed card with its teal band, and
+  a collapsible bar on phones. It links to section ids and follows the reader
+  down the page (scroll-spy, aria-current="location"). Entries whose section is not on the page right now are hidden.
 -->
 <script lang="ts">
   import { onMount } from 'svelte';
@@ -89,7 +89,7 @@
   </ul>
 {/snippet}
 
-<div class="page-nav">
+<div class="page-nav" class:single={items.length < 2}>
   <nav class="desktop" aria-label={i18n.t('pagenav.label')}>
     <p class="title">{i18n.t('pagenav.title')}</p>
     {@render links()}
@@ -110,43 +110,61 @@
     min-width: 0;
   }
 
+  .page-nav.single {
+    display: none;
+  }
+
   .desktop {
     position: sticky;
-    top: 1rem;
-    padding-top: 0.25rem;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: flex-end;
+    gap: 1.25rem;
+    padding-top: 0.75rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line-strong);
+    box-shadow: 0 0 0 100vmax var(--bg);
+    clip-path: inset(0 -100vmax);
   }
 
   .title {
-    margin: 0 0 0.5rem;
-    font-family: var(--font-display);
-    font-weight: 600;
-    color: var(--ink);
-    font-size: var(--step-0);
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   ul {
     position: relative;
+    display: flex;
+    gap: 0.25rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
     list-style: none;
     margin: 0;
-    padding: 0 0 0 0;
-    border-left: 2px solid var(--line);
+    padding: 0;
   }
 
   .indicator {
-    position: absolute;
-    left: -2px;
-    top: 0;
-    width: 2px;
-    background: var(--accent);
-    transition: transform 0.25s ease;
+    display: none;
   }
 
   li a {
     display: flex;
     align-items: center;
     min-height: 44px;
-    padding: 0 0.75rem;
+    margin-bottom: -1px;
+    padding: 0 1rem;
+    border: 1px solid transparent;
+    border-bottom: 0;
+    border-radius: 6px 6px 0 0;
+    white-space: nowrap;
     color: var(--ink-muted);
+    font-weight: 600;
+    font-size: var(--step--1);
     text-decoration: none;
     transition:
       color 0.15s,
@@ -155,14 +173,14 @@
 
   li a:hover {
     color: var(--ink);
-    background: var(--surface);
+    background: var(--surface-2);
   }
 
   li a[aria-current='location'] {
-    color: var(--accent-ink);
-    font-weight: 600;
+    color: var(--ink);
     background: var(--surface);
-    border-radius: 0 8px 8px 0;
+    border-color: var(--line-strong);
+    box-shadow: inset 0 3px 0 var(--accent);
   }
 
   .mobile {
@@ -208,8 +226,21 @@
       white-space: nowrap;
     }
 
-    .mobile nav {
+    .mobile nav ul {
+      flex-direction: column;
+      overflow: visible;
       padding: 0 var(--gutter) 0.75rem;
+    }
+
+    .mobile li a {
+      white-space: normal;
+      border-radius: var(--radius-small);
+      margin: 0;
+    }
+
+    .mobile li a[aria-current='location'] {
+      box-shadow: inset 3px 0 0 var(--accent);
+      border-color: transparent;
     }
   }
 </style>

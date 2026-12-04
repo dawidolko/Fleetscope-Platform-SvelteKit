@@ -307,10 +307,15 @@
   }
 
   .pickers {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     gap: 1rem 1.5rem;
     margin: 1.5rem 0 1rem;
+  }
+
+  .pickers :global(.control select) {
+    width: 100%;
+    min-width: 0;
   }
 
   section {

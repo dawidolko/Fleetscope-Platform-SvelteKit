@@ -60,6 +60,7 @@ There is no backend and no tracking. Scheduled jobs fetch the sources once a mon
 Fleetscope is the registration office's paperwork laid over an atlas, because what it shows comes from a register and is read on maps.
 
 - **Register cards.** Figures sit on paper cards with a teal band, and labels carry the field codes of the Polish registration certificate where they apply: B for the first registration, D.1 for the make, D.3 for the model, P.3 for the fuel. The whole fleet is written into the comb boxes of a form, one digit per box.
+- **Register tabs.** Each inner page lists its sections as a sticky row of index tabs; the current one is lifted with the teal band of a register card.
 - **Rubber stamps.** The month and fetch date of the data are stamped at the top of every page, in stamp red.
 - **An atlas sheet.** The page rests on a faint graticule; maps are drawn by MapLibre from local GeoJSON with a five-step petrol-teal ramp and a key, with no base map.
 - **A civic palette and type.** Registry paper and slate ink, petrol teal for the reading, stamp red only for a fall, green for electric. Titles are Source Serif 4, as on an atlas sheet; everything else is Public Sans with tabular figures. Both are self-hosted subsets.
