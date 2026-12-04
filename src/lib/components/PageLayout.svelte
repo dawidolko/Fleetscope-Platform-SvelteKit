@@ -1,8 +1,8 @@
 <!--
   The frame of every inner page: the photographic header with the title, the
   source and date of the data and the page's live figures, then the section
-  navigation beside (wide screens) or above (phones) the content, the page
-  content, and the slider of related pages before the footer. Sections fade
+  navigation as a row of register tabs above the content, the page content
+  at full width, and the slider of related pages before the footer. Sections fade
   in as they scroll into view.
 -->
 <script lang="ts">
@@ -60,9 +60,9 @@
 <style>
   .layout {
     display: grid;
-    grid-template-columns: 13rem minmax(0, 1fr);
-    gap: 2rem;
-    padding-top: 2.5rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding-top: 1.5rem;
     align-items: start;
   }
 
