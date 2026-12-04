@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- Inner pages: the "On this page" sidebar becomes a sticky row of register tabs, the current section lifted like the tab of a filed card with its teal band, so charts, maps and tables get the full width; a page with a single section shows no tabs.
+- My car: the make, model and year pickers share one grid and one width.
+- The theme toggle keeps the same border as the language switch in the dark theme.
+
 ## 1.0.0 (2026-12-03)
 
 - A new identity: the registration office meets a data atlas. Register cards with the field codes of the registration certificate (B, D.1, D.3, P.3), the whole fleet written into the comb boxes of a form, data dates as rubber stamps, a graticule under every page, and a calm civic palette of registry paper, slate ink, petrol teal and stamp red. Source Serif 4 for titles and Public Sans for text and figures replace Barlow. A new mark (a folded atlas sheet), icons and sharing image.
