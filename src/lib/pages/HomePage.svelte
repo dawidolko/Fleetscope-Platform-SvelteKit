@@ -13,6 +13,7 @@
   import { pathFor } from '$lib/routes';
   import { axisStyle, tooltipStyle, GRID, type ChartColors } from '$lib/chart';
   import Seo from '$lib/components/Seo.svelte';
+  import { AUTHOR_NAME, AUTHOR_URL, REPO_URL } from '$lib/config';
   import Dial from '$lib/components/Dial.svelte';
   import Odometer from '$lib/components/Odometer.svelte';
   import Readout from '$lib/components/Readout.svelte';
@@ -69,7 +70,31 @@
   });
 </script>
 
-<Seo id="home" title={t('home.title')} description={t('home.description')} />
+<Seo
+  id="home"
+  title={t('home.title')}
+  description={t('home.description')}
+  jsonLd={[
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      '@id': `${AUTHOR_URL}/#person`,
+      name: AUTHOR_NAME,
+      url: AUTHOR_URL,
+      jobTitle: 'Fullstack / AI Developer',
+      sameAs: ['https://github.com/dawidolko', REPO_URL],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: [1, 2, 3, 4].map((n) => ({
+        '@type': 'Question',
+        name: t(`home.faq${n}q`),
+        acceptedAnswer: { '@type': 'Answer', text: t(`home.faq${n}a`) },
+      })),
+    },
+  ]}
+/>
 
 <svelte:head>
   <link

@@ -112,7 +112,17 @@ const errors = [];
   await page.waitForFunction(() => location.search.includes('page=2'));
   check('pagination writes the page into the address', page.url().includes('page=2'));
   await page.getByRole('link', { name: 'Regions of two countries next to each other' }).click();
-  await page.waitForTimeout(900);
+  await page
+    .waitForFunction(
+      () =>
+        document
+          .querySelector('.page-nav .desktop a[aria-current="location"]')
+          ?.textContent?.trim()
+          .startsWith('Regions'),
+      undefined,
+      { timeout: 3000 },
+    )
+    .catch(() => undefined);
   const current = await page.locator('.page-nav .desktop a[aria-current="location"]').textContent();
   check(
     'the section navigation follows the scroll',
