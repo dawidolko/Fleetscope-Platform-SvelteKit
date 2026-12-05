@@ -2,7 +2,12 @@
  * Crawl of the built site (build/): every internal link and every hreflang or
  * canonical address resolves to a built page, hreflang pairs are reciprocal,
  * every old Polish address in src/lib/redirects.json redirects to the right
- * page with noindex, and the sitemap lists no redirect page.
+ * page with noindex, and the sitemap lists no redirect page. Every sitemap
+ * page also passes the search checks: a unique title of 50 to 60 characters
+ * ending in the brand, a description of 140 to 160, one h1, a
+ * self-referencing canonical, Open Graph tags, JSON-LD that parses with the
+ * schema.org context and holds no raw "<", a BreadcrumbList on inner pages
+ * that matches the visible trail, and FAQPage questions shown on the page.
  *
  *   npm run build
  *   npm run test:crawl
@@ -71,6 +76,75 @@ for (const [from, to] of Object.entries(redirects)) {
   if (!exists(to)) problems.push(`${from} redirects to missing ${to}`);
   if (sitemap.includes(`${SITE}${from}`)) problems.push(`${from} is in the sitemap`);
 }
+
+const decode = (text) =>
+  text
+    .replace(/<[^>]+>/g, '')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&#x27;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&')
+    .trim();
+const meta = (html, key) => {
+  const tag = html.match(new RegExp(`<meta (?:name|property)="${key}" content="([^"]*)"`));
+  return tag ? decode(tag[1]) : null;
+};
+const titles = new Map();
+const types = new Map();
+const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1].slice(SITE.length));
+for (const route of locs) {
+  const html = readFileSync(join(BUILD, route, 'index.html'), 'utf8');
+  const title = decode(html.match(/<title>([^<]*)<\/title>/)?.[1] ?? '');
+  if (title.length < 50 || title.length > 60 || !title.endsWith('| Fleetscope'))
+    problems.push(`${route} title "${title}" (${title.length})`);
+  titles.set(title, [...(titles.get(title) ?? []), route]);
+  const description = meta(html, 'description') ?? '';
+  if (description.length < 140 || description.length > 160)
+    problems.push(`${route} description is ${description.length} chars`);
+  const h1 = (html.match(/<h1[\s>]/g) ?? []).length;
+  if (h1 !== 1) problems.push(`${route} has ${h1} h1 elements`);
+  if (!html.includes(`<link rel="canonical" href="${SITE}${route}"`))
+    problems.push(`${route} canonical is not self-referencing`);
+  for (const key of ['og:title', 'og:description', 'og:url', 'og:type', 'og:locale', 'og:image'])
+    if (!meta(html, key)) problems.push(`${route} has no ${key}`);
+  const items = [];
+  for (const [, raw] of html.matchAll(
+    /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
+  )) {
+    if (raw.includes('<')) problems.push(`${route} JSON-LD holds a raw "<"`);
+    try {
+      const data = JSON.parse(raw);
+      for (const item of Array.isArray(data) ? data : [data]) {
+        if (item['@context'] !== 'https://schema.org') problems.push(`${route} JSON-LD context`);
+        types.set(item['@type'], (types.get(item['@type']) ?? 0) + 1);
+        items.push(item);
+      }
+    } catch (error) {
+      problems.push(`${route} JSON-LD does not parse: ${error.message}`);
+    }
+  }
+  const crumbs = items.find((item) => item['@type'] === 'BreadcrumbList');
+  const home = route === '/' || route === '/en/';
+  if (!home && !crumbs) problems.push(`${route} has no BreadcrumbList`);
+  if (crumbs) {
+    const nav = html.match(/<nav class="crumbs[^"]*"[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+    const visible = [...nav.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => decode(m[1]));
+    const names = crumbs.itemListElement.map((entry) => entry.name);
+    if (names.join('|') !== visible.join('|'))
+      problems.push(`${route} BreadcrumbList ${names.join(' > ')} is not the visible trail`);
+    if (crumbs.itemListElement.at(-1)?.item !== `${SITE}${route}`)
+      problems.push(`${route} breadcrumb does not end at the page`);
+  }
+  const faq = items.find((item) => item['@type'] === 'FAQPage');
+  if (home && !faq) problems.push(`${route} has no FAQPage`);
+  for (const question of faq?.mainEntity ?? [])
+    if (!decode(html).includes(question.name))
+      problems.push(`${route} FAQ question "${question.name}" is not on the page`);
+}
+for (const [title, list] of titles)
+  if (list.length > 1) problems.push(`title "${title}" is shared by ${list.join(', ')}`);
+console.log(`JSON-LD: ${[...types].map(([type, count]) => `${type} ${count}`).join(', ')}`);
 
 console.log(
   `Crawled ${pages.length} pages, ${hreflangs.size} with hreflang, ${Object.keys(redirects).length} redirects.`,

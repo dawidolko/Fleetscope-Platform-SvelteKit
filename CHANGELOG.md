@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Search: every page has a title of 50 to 60 characters with the brand at the end (the home page too) and a description of 140 to 160 that ends with what to do next, in both languages.
+- Inner pages show a breadcrumb trail above the page header and carry the same trail as BreadcrumbList data; the home page adds the author (Person) and its visible FAQ (FAQPage).
+- JSON-LD goes through one serialiser that escapes `<`, `>`, `&` and the line separators, so no data value can close its script tag.
+- The crawl test checks titles, descriptions, one h1, canonicals, Open Graph tags, JSON-LD and breadcrumb and FAQ data against the page on every sitemap URL.
 - Inner pages: the "On this page" sidebar becomes a sticky row of register tabs, the current section lifted like the tab of a filed card with its teal band, so charts, maps and tables get the full width; a page with a single section shows no tabs.
 - My car: the make, model and year pickers share one grid and one width.
 - The theme toggle keeps the same border as the language switch in the dark theme.

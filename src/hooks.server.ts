@@ -9,6 +9,6 @@ import { localeFromPath } from '$lib/routes';
 export const handle: Handle = async ({ event, resolve }) => {
   const locale = localeFromPath(event.url.pathname);
   return resolve(event, {
-    transformPageChunk: ({ html }) => html.replace('%fleetscope.lang%', locale),
+    transformPageChunk: ({ html }) => html.replace('%fleetscope.lang%', () => locale),
   });
 };

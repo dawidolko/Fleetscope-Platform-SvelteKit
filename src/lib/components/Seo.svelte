@@ -1,12 +1,16 @@
 <!--
   Per-page metadata: title, description, canonical address, hreflang links
-  for both languages, Open Graph and Twitter cards, and JSON-LD. Every page
-  passes its id, so the alternate addresses come from the routes table.
+  for both languages, Open Graph and Twitter cards, and JSON-LD (the site,
+  the page, the breadcrumb trail the layout shows, and whatever the page
+  adds). Every page passes its id, so the alternate addresses come from the
+  routes table. The brand goes at the end of every title.
 -->
 <script lang="ts">
   import { useI18n } from '$lib/context';
   import { PAGES, type PageId } from '$lib/routes';
   import { SITE_NAME, SITE_URL, AUTHOR_NAME, AUTHOR_URL } from '$lib/config';
+  import { crumbsFor } from '$lib/crumbs';
+  import { serializeJsonLd } from '$lib/json-ld';
 
   let {
     id,
@@ -16,7 +20,8 @@
   }: { id: PageId; title: string; description: string; jsonLd?: object[] } = $props();
 
   const i18n = $derived(useI18n());
-  const fullTitle = $derived(id === 'home' ? `${SITE_NAME}: ${title}` : `${title} | ${SITE_NAME}`);
+  const fullTitle = $derived(`${title} | ${SITE_NAME}`);
+  const crumbs = $derived(crumbsFor(id, i18n.locale, i18n.t));
   const canonical = $derived(`${SITE_URL}${PAGES[id][i18n.locale]}`);
   const image = `${SITE_URL}/og-default.png`;
   const graph = $derived([
@@ -37,11 +42,24 @@
       inLanguage: i18n.locale,
       isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: `${SITE_URL}/` },
     },
+    ...(crumbs.length
+      ? [
+          {
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: crumbs.map((crumb, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: crumb.name,
+              item: `${SITE_URL}${crumb.path}`,
+            })),
+          },
+        ]
+      : []),
     ...jsonLd,
   ]);
   const script = $derived(
-    `<script type="application/ld+json">${JSON.stringify(graph).replace(/</g, '\\u003c')}</` +
-      'script>',
+    `<script type="application/ld+json">${serializeJsonLd(graph)}</` + 'script>',
   );
 </script>
 
