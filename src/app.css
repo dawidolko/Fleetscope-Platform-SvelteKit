@@ -575,8 +575,8 @@ html {
 .pwa-toast {
   position: fixed;
   z-index: 60;
-  inset-inline: var(--gutter);
-  bottom: var(--gutter);
+  inset-inline: 76px 16px;
+  bottom: 16px;
   margin-inline: auto;
   max-width: 32rem;
   display: flex;

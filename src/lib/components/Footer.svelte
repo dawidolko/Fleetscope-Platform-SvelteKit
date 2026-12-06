@@ -3,7 +3,9 @@
   the support choice (GitHub Sponsors or Buy Coffee), the author, the install
   button and back to top. The Patronite link appears only once PATRONITE_URL
   is set in $lib/config. The install button stays hidden until static/pwa.js
-  marks the page installable in <html data-pwa>.
+  marks the page installable in <html data-pwa>. Below 1360 px the footer
+  ends with room for the floating support and accessibility buttons, so they
+  never cover its last row.
 -->
 <script lang="ts">
   import { page } from '$app/state';
@@ -95,6 +97,12 @@
     background: var(--surface);
     font-size: var(--step--1);
     color: var(--ink-muted);
+  }
+
+  @media (max-width: 1360px) {
+    .site-footer {
+      padding-bottom: 8rem;
+    }
   }
 
   .grid {

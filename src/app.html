@@ -3,7 +3,8 @@
   <!--
     Document shell for every prerendered page. The inline script sets the theme
     before the first paint, so a dark-mode reader never sees a light flash, and
-    the accessibility panel is loaded on every page from static/a11y/. The
+    the accessibility panel is loaded on every page from static/a11y/, with the
+    shared floating support button (static/support/) right above it. The
     manifest follows the page language, and static/pwa.js registers the
     service worker and drives the footer's install button.
   -->
@@ -46,6 +47,7 @@
       })();
     </script>
     <script src="%sveltekit.assets%/a11y/a11y-panel.js" data-accent="#0b5a5f" defer></script>
+    <script src="%sveltekit.assets%/support/support-button.js" defer></script>
     <script src="%sveltekit.assets%/pwa.js" defer></script>
     %sveltekit.head%
   </head>

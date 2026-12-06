@@ -10,7 +10,14 @@ import svelteConfig from './svelte.config.js';
 
 export default ts.config(
   {
-    ignores: ['build/**', '.svelte-kit/**', 'node_modules/**', 'static/a11y/**', 'data/**'],
+    ignores: [
+      'build/**',
+      '.svelte-kit/**',
+      'node_modules/**',
+      'static/a11y/**',
+      'static/support/**',
+      'data/**',
+    ],
   },
   js.configs.recommended,
   ...ts.configs.recommended,

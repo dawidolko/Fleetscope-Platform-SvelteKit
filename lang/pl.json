@@ -412,5 +412,10 @@
   "footer.newTab": "(otwiera się w nowej karcie)",
   "footer.install": "Zainstaluj aplikację",
   "sup.coffee": "Jednorazowe wsparcie przez buycoffee.to: symboliczna kawa.",
-  "sup.coffeeCta": "Postaw kawę na buycoffee.to"
+  "sup.coffeeCta": "Postaw kawę na buycoffee.to",
+  "navSupport.label": "Wesprzyj",
+  "navSupport.title": "Wesprzyj projekt",
+  "navSupport.pitch": "Podoba Ci się? Wesprzyj rozwój",
+  "navSupport.sponsorsNote": "co miesiąc lub jednorazowo",
+  "navSupport.coffeeNote": "jednorazowo, BLIK lub kartą"
 }

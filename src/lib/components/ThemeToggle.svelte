@@ -57,6 +57,21 @@
     color: var(--accent-ink);
   }
 
+  @media (max-width: 1100px) and (min-width: 1001px) {
+    .theme {
+      padding: 0 0.7rem;
+    }
+
+    .theme span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+  }
+
   .theme:active {
     background: var(--surface-2);
   }

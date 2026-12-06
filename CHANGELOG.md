@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Support in the navigation: a heart pill ("Wesprzyj" / "Support") before the language switch opens a small panel with GitHub Sponsors and Buy Coffee on hover, focus, click or tap, and closes on Escape or a click elsewhere; between 1001 and 1100 px it shows only the heart, and the folded menu ends with the two options as full-width buttons. The navigation now folds into the menu up to 1000 px (it used to wrap onto two lines between 761 and 1100 px), and the theme switch shows only its icon between 1001 and 1100 px.
+- The shared floating support button sits above the accessibility button (`static/support/`), and the footer leaves room for both below 1360 px so they never cover its last row. The service worker caches it at install with the start pages.
 - Support: the footer offers two equal choices, GitHub Sponsors and Buy Coffee (buycoffee.to), with their marks, under one short line; both open in a new tab. The support page lists Buy Coffee next to GitHub Sponsors, and `.github/FUNDING.yml` carries both.
 - Fleetscope can be installed as an app: a manifest per language with a maskable icon, a service worker that keeps pages and data network-first (offline falls back to the last copy) and caches only hashed build files, a notice with a reload button when a new version is deployed, and an "Install app" button in the footer that appears only where the browser offers installation (with a Share hint on iOS).
 - Search: every page has a title of 50 to 60 characters with the brand at the end (the home page too) and a description of 140 to 160 that ends with what to do next, in both languages.

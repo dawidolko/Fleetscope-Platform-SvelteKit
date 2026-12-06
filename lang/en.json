@@ -412,5 +412,10 @@
   "footer.newTab": "(opens in a new tab)",
   "footer.install": "Install app",
   "sup.coffee": "A one-off contribution through buycoffee.to: a symbolic coffee.",
-  "sup.coffeeCta": "Buy a coffee on buycoffee.to"
+  "sup.coffeeCta": "Buy a coffee on buycoffee.to",
+  "navSupport.label": "Support",
+  "navSupport.title": "Support the project",
+  "navSupport.pitch": "Like it? Support development",
+  "navSupport.sponsorsNote": "monthly or one-time",
+  "navSupport.coffeeNote": "one-time, BLIK or card"
 }

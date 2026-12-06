@@ -1,6 +1,6 @@
 <!--
-  Site header: the mark, the main navigation, the language switch and the
-  theme switch. Below 760 px the navigation folds into a menu button. The
+  Site header: the mark, the main navigation, the support pill, the language
+  switch and the theme switch. Up to 1000 px the navigation folds into a menu button. The
   language link reloads the page, so <html lang> and the accessibility panel
   switch language with it.
 -->
@@ -11,6 +11,7 @@
   import { NAV, PAGES, findPage, pathFor } from '$lib/routes';
   import Logo from './Logo.svelte';
   import ThemeToggle from './ThemeToggle.svelte';
+  import NavSupport from './NavSupport.svelte';
 
   const i18n = $derived(useI18n());
   const current = $derived(findPage(page.url.pathname));
@@ -78,6 +79,7 @@
         {/each}
       </ul>
       <div class="tools">
+        <NavSupport />
         <a class="lang" href={otherPath} hreflang={other} lang={other} data-sveltekit-reload>
           {other.toUpperCase()}<span class="visually-hidden">: {i18n.t('nav.switchLanguage')}</span>
         </a>
@@ -195,7 +197,21 @@
     border-color: var(--accent);
   }
 
-  @media (max-width: 760px) {
+  @media (max-width: 1100px) {
+    .bar {
+      gap: 0.75rem;
+    }
+
+    nav {
+      gap: 0.5rem;
+    }
+
+    ul a {
+      padding: 0 0.45rem;
+    }
+  }
+
+  @media (max-width: 1000px) {
     .menu {
       display: inline-flex;
       align-items: center;
@@ -225,6 +241,10 @@
 
     ul a[aria-current='page'] {
       border-left-color: var(--accent);
+    }
+
+    .tools {
+      flex-wrap: wrap;
     }
   }
 </style>

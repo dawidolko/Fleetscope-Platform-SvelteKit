@@ -7,13 +7,20 @@
  * cache-first, because a new deploy gives them new names. Cross-origin
  * requests (APIs, third-party scripts) are never touched. The cache name
  * carries the build version stamped in after the build, and an activated
- * worker deletes the caches of older versions. A new worker waits until the
+ * worker deletes the caches of older versions. The start pages, this
+ * helper and the floating support button are cached at install. A new worker waits until the
  * page asks it to take over, after the reader accepts the update notice.
  */
 const VERSION = '__PWA_VERSION__';
 const PREFIX = 'fleetscope-';
 const CACHE = PREFIX + VERSION;
 const START_PAGES = ['/', '/en/'];
+const PRECACHE = [
+  ...START_PAGES,
+  '/pwa.js',
+  '/support/support-button.js',
+  '/support/support-button.css',
+];
 const IMMUTABLE = /^\/_app\/immutable\//;
 
 self.addEventListener('install', (event) => {
@@ -21,9 +28,7 @@ self.addEventListener('install', (event) => {
     caches
       .open(CACHE)
       .then((cache) =>
-        Promise.allSettled(
-          START_PAGES.map((url) => cache.add(new Request(url, { cache: 'reload' }))),
-        ),
+        Promise.allSettled(PRECACHE.map((url) => cache.add(new Request(url, { cache: 'reload' })))),
       ),
   );
 });
