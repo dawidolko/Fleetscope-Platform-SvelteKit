@@ -1,13 +1,16 @@
 <!--
   Site footer: the data sources with their attribution, the secondary pages,
-  the support links and the author. The Patronite link appears only once
-  PATRONITE_URL is set in $lib/config.
+  the support choice (GitHub Sponsors or Buy Coffee), the author, the install
+  button and back to top. The Patronite link appears only once PATRONITE_URL
+  is set in $lib/config. The install button stays hidden until static/pwa.js
+  marks the page installable in <html data-pwa>.
 -->
 <script lang="ts">
   import { page } from '$app/state';
   import { useI18n } from '$lib/context';
   import { PAGES, findPage, pathFor } from '$lib/routes';
-  import { AUTHOR_NAME, AUTHOR_URL, PATRONITE_URL, REPO_URL, SPONSORS_URL } from '$lib/config';
+  import { AUTHOR_NAME, AUTHOR_URL, PATRONITE_URL, REPO_URL } from '$lib/config';
+  import SupportLinks from './SupportLinks.svelte';
 
   const i18n = $derived(useI18n());
   const current = $derived(findPage(page.url.pathname));
@@ -44,13 +47,10 @@
     </section>
     <section aria-labelledby="footer-support">
       <h2 id="footer-support">{i18n.t('footer.support')}</h2>
-      <p>{i18n.t('footer.supportText')}</p>
-      <ul>
-        <li><a href={SPONSORS_URL} rel="noopener noreferrer">GitHub Sponsors</a></li>
-        {#if PATRONITE_URL}
-          <li><a href={PATRONITE_URL} rel="noopener noreferrer">Patronite</a></li>
-        {/if}
-      </ul>
+      <SupportLinks />
+      {#if PATRONITE_URL}
+        <p><a href={PATRONITE_URL} rel="noopener noreferrer">Patronite</a></p>
+      {/if}
     </section>
   </div>
   <div class="wrap base">
@@ -59,12 +59,32 @@
         'footer.license',
       )}
     </p>
-    <button type="button" class="top" onclick={toTop}>
-      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
-        <path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" />
-      </svg>
-      {i18n.t('footer.top')}
-    </button>
+    <div class="actions">
+      <button type="button" class="top install" data-pwa-install>
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">
+          <path
+            d="M12 3v12m-5-5 5 5 5-5M5 20h14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+        {i18n.t('footer.install')}
+      </button>
+      <button type="button" class="top" onclick={toTop}>
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" focusable="false">
+          <path
+            d="M8 13V3M3.5 7.5 8 3l4.5 4.5"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          />
+        </svg>
+        {i18n.t('footer.top')}
+      </button>
+    </div>
   </div>
 </footer>
 
@@ -120,6 +140,12 @@
     margin: 0;
   }
 
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
   .top {
     display: inline-flex;
     align-items: center;
@@ -135,6 +161,14 @@
     transition:
       border-color 0.15s,
       transform 0.15s;
+  }
+
+  .top.install {
+    display: none;
+  }
+
+  :global(html[data-pwa]) .top.install {
+    display: inline-flex;
   }
 
   .top:hover {

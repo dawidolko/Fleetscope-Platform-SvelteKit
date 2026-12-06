@@ -44,8 +44,7 @@
   "footer.sourcesLink": "Źródła, licencje i daty",
   "footer.site": "Serwis",
   "footer.code": "Kod źródłowy na GitHubie",
-  "footer.support": "Wsparcie",
-  "footer.supportText": "Fleetscope jest bezpłatny, bez reklam i bez śledzenia.",
+  "footer.support": "Wesprzyj projekt",
   "footer.top": "Wróć na górę",
   "footer.language": "English version",
   "footer.author": "Autor:",
@@ -407,5 +406,11 @@
   "a11y.figKeyboard": "Obsługa klawiaturą",
   "a11y.figKeyboardValue": "pełna",
   "crumbs.label": "Ścieżka nawigacji",
-  "crumbs.home": "Strona główna"
+  "crumbs.home": "Strona główna",
+  "footer.supportText": "Podoba Ci się? Wesprzyj rozwój Fleetscope.",
+  "footer.coffee": "Buy Coffee",
+  "footer.newTab": "(otwiera się w nowej karcie)",
+  "footer.install": "Zainstaluj aplikację",
+  "sup.coffee": "Jednorazowe wsparcie przez buycoffee.to: symboliczna kawa.",
+  "sup.coffeeCta": "Postaw kawę na buycoffee.to"
 }

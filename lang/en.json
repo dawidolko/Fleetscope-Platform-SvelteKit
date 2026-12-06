@@ -44,8 +44,7 @@
   "footer.sourcesLink": "Sources, licences and dates",
   "footer.site": "Site",
   "footer.code": "Source code on GitHub",
-  "footer.support": "Support",
-  "footer.supportText": "Fleetscope is free, with no ads and no tracking.",
+  "footer.support": "Support the project",
   "footer.top": "Back to top",
   "footer.language": "Switch to Polish",
   "footer.author": "Built by",
@@ -407,5 +406,11 @@
   "a11y.figKeyboard": "Keyboard use",
   "a11y.figKeyboardValue": "complete",
   "crumbs.label": "Breadcrumbs",
-  "crumbs.home": "Home"
+  "crumbs.home": "Home",
+  "footer.supportText": "Like it? Support Fleetscope's development.",
+  "footer.coffee": "Buy Coffee",
+  "footer.newTab": "(opens in a new tab)",
+  "footer.install": "Install app",
+  "sup.coffee": "A one-off contribution through buycoffee.to: a symbolic coffee.",
+  "sup.coffeeCta": "Buy a coffee on buycoffee.to"
 }

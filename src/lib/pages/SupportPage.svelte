@@ -2,11 +2,11 @@
   Support: how to help keep Fleetscope free, without ads and without
   tracking. A photo header with the plain facts (no ads, no trackers, free,
   open code), what support pays for, then the ways to give: GitHub Sponsors
-  always, Patronite only once PATRONITE_URL is set, and reporting a problem.
+  and Buy Coffee always, Patronite only once PATRONITE_URL is set, and reporting a problem.
 -->
 <script lang="ts">
   import { useI18n } from '$lib/context';
-  import { PATRONITE_URL, REPO_URL, SPONSORS_URL } from '$lib/config';
+  import { COFFEE_URL, PATRONITE_URL, REPO_URL, SPONSORS_URL } from '$lib/config';
   import Seo from '$lib/components/Seo.svelte';
   import PageHero from '$lib/components/PageHero.svelte';
   import NextSteps from '$lib/components/NextSteps.svelte';
@@ -32,7 +32,7 @@
 >
   {#snippet actions()}
     <a class="button" href={SPONSORS_URL} rel="noopener noreferrer">{t('sup.sponsorsCta')}</a>
-    <a class="button" href={REPO_URL} rel="noopener noreferrer">{t('sup.codeCta')}</a>
+    <a class="button" href={COFFEE_URL} rel="noopener noreferrer">{t('sup.coffeeCta')}</a>
   {/snippet}
 </PageHero>
 
@@ -57,6 +57,11 @@
         <h3>GitHub Sponsors</h3>
         <p>{t('sup.sponsors')}</p>
         <a class="button" href={SPONSORS_URL} rel="noopener noreferrer">{t('sup.sponsorsCta')}</a>
+      </li>
+      <li class="way primary">
+        <h3>Buy Coffee</h3>
+        <p>{t('sup.coffee')}</p>
+        <a class="button" href={COFFEE_URL} rel="noopener noreferrer">{t('sup.coffeeCta')}</a>
       </li>
       {#if PATRONITE_URL}
         <li class="way">

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Support: the footer offers two equal choices, GitHub Sponsors and Buy Coffee (buycoffee.to), with their marks, under one short line; both open in a new tab. The support page lists Buy Coffee next to GitHub Sponsors, and `.github/FUNDING.yml` carries both.
+- Fleetscope can be installed as an app: a manifest per language with a maskable icon, a service worker that keeps pages and data network-first (offline falls back to the last copy) and caches only hashed build files, a notice with a reload button when a new version is deployed, and an "Install app" button in the footer that appears only where the browser offers installation (with a Share hint on iOS).
 - Search: every page has a title of 50 to 60 characters with the brand at the end (the home page too) and a description of 140 to 160 that ends with what to do next, in both languages.
 - Inner pages show a breadcrumb trail above the page header and carry the same trail as BreadcrumbList data; the home page adds the author (Person) and its visible FAQ (FAQPage).
 - JSON-LD goes through one serialiser that escapes `<`, `>`, `&` and the line separators, so no data value can close its script tag.

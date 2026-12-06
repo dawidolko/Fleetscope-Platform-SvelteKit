@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build && node .tools/scripts/write-redirects.mjs",
+    "build": "vite build && node .tools/scripts/write-redirects.mjs && node .tools/scripts/stamp-sw.mjs build",
     "preview": "vite preview --port 4173 --strictPort",
     "serve": "node .tools/scripts/serve.mjs 4791",
     "check:secrets": "node .tools/scripts/check-secrets.mjs",

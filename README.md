@@ -218,7 +218,7 @@ Pushing to `main` runs [`deploy.yml`](.github/workflows/deploy.yml): verify (sec
 
 ## 💖 Support
 
-Fleetscope is free, has no ads and no tracking. If it answered a question for you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko). The same link is in the footer of every page and on the [support page](https://fleetscope.dawidolko.pl/support/).
+Fleetscope is free, has no ads and no tracking. If it answered a question for you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko). Both links are in the footer of every page and on the [support page](https://fleetscope.dawidolko.pl/support/).
 
 ## 📄 License
 

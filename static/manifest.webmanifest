@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Fleetscope: czym naprawdę jeździ Polska",
+  "short_name": "Fleetscope",
+  "description": "Dane o rejestracjach pojazdów z CEPiK i Eurostatu jako mapy, wskaźniki i tabele.",
+  "lang": "pl-PL",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0f171e",
+  "theme_color": "#0f171e",
+  "categories": ["education", "utilities"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
