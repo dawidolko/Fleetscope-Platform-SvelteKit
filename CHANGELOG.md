@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.1.0 (2026-12-07)
 
 - Support in the navigation: a heart pill ("Wesprzyj" / "Support") before the language switch opens a small panel with GitHub Sponsors and Buy Coffee on hover, focus, click or tap, and closes on Escape or a click elsewhere; between 1001 and 1100 px it shows only the heart, and the folded menu ends with the two options as full-width buttons. The navigation now folds into the menu up to 1000 px (it used to wrap onto two lines between 761 and 1100 px), and the theme switch shows only its icon between 1001 and 1100 px.
 - The shared floating support button sits above the accessibility button (`static/support/`), and the footer leaves room for both below 1360 px so they never cover its last row. The service worker caches it at install with the start pages.
