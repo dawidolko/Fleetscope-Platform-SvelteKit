@@ -4,7 +4,7 @@
 
 # Fleetscope
 
-> 🚗 **What the roads really drive** - official vehicle registration data from Poland's CEPiK register and from Eurostat, laid out as maps, register cards and tables
+> **What the roads really drive** - official vehicle registration data from Poland's CEPiK register and from Eurostat, laid out as maps, register cards and tables
 
 **Fleetscope** turns registration statistics into answers people actually ask: how many cars Poland registers every month and where, how fast cars that plug in are growing, how the Polish fleet compares with the rest of Europe, and how many cars like mine were registered. It is published in Polish and English.
 
@@ -21,25 +21,21 @@ There is no backend and no tracking. Scheduled jobs fetch the sources once a mon
 ![WCAG](https://img.shields.io/badge/WCAG%202.2-AA-16A34A?logo=accessibleicon&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-**[Live site](https://fleetscope.dawidolko.pl/)** · [Screenshots](#️-screenshots) · [Getting started](#-getting-started) · [Data sources](#-data-sources)
+**[Live site](https://fleetscope.dawidolko.pl/)** · [Screenshots](#screenshots) · [Getting started](#getting-started) · [Data sources](#data-sources)
 
----
+## Features
 
-## 🎯 Key Features
+- **Dashboard**: A speedometer dial for the share of new cars in Poland that plug in, against the EU average, an odometer of the whole Polish car fleet, the latest month of first registrations against a year earlier, car density against the EU, and two years of registrations month by month
+- **Poland map**: Every voivodeship coloured by first registrations in the latest month, per 1,000 inhabitants over twelve months, the change against the twelve months before, or cars per 1,000 inhabitants; a panel with the last 24 months and a full table
+- **Registrations**: Every month since January 2014, for 17 vehicle types and 16 voivodeships, with the last four years side by side
+- **The electric curve**: Battery electric, plug-in hybrid and non-plug hybrid cars for any EU or EFTA country: new registrations, their share of new cars and of the whole fleet, and a country ranking
+- **Europe side by side**: Car density, the battery electric and diesel shares of the fleet, cars over 20 years old and the battery electric share of new cars for 31 countries, and car density for every NUTS 2 region, with any two countries' regions next to each other
+- **Cars like mine**: Make, model and production year counted by voivodeship from the CEPiK API (fills in once the API answers, see [Data sources](#data-sources))
+- **Shareable views**: Every filter lives in the address, a button copies the link, and `?embed=1` hides the header and footer for an iframe
+- **Bilingual**: Polish at `/`, English at `/en/`, with `hreflang`, `lang` and canonical addresses; every visible string is in `lang/pl.json` and `lang/en.json`
+- **Accessible**: WCAG 2.2 AA in both themes, checked by axe on every page; every map and chart has a table with the same figures
 
-- 🧭 **Dashboard** - A speedometer dial for the share of new cars in Poland that plug in, against the EU average, an odometer of the whole Polish car fleet, the latest month of first registrations against a year earlier, car density against the EU, and two years of registrations month by month
-- 🗺️ **Poland map** - Every voivodeship coloured by first registrations in the latest month, per 1,000 inhabitants over twelve months, the change against the twelve months before, or cars per 1,000 inhabitants; a panel with the last 24 months and a full table
-- 📈 **Registrations** - Every month since January 2014, for 17 vehicle types and 16 voivodeships, with the last four years side by side
-- ⚡ **The electric curve** - Battery electric, plug-in hybrid and non-plug hybrid cars for any EU or EFTA country: new registrations, their share of new cars and of the whole fleet, and a country ranking
-- 🇪🇺 **Europe side by side** - Car density, the battery electric and diesel shares of the fleet, cars over 20 years old and the battery electric share of new cars for 31 countries, and car density for every NUTS 2 region, with any two countries' regions next to each other
-- 🔎 **Cars like mine** - Make, model and production year counted by voivodeship from the CEPiK API (fills in once the API answers, see [Data sources](#-data-sources))
-- 🔗 **Shareable views** - Every filter lives in the address, a button copies the link, and `?embed=1` hides the header and footer for an iframe
-- 🌐 **Bilingual** - Polish at `/`, English at `/en/`, with `hreflang`, `lang` and canonical addresses; every visible string is in `lang/pl.json` and `lang/en.json`
-- ♿ **Accessible** - WCAG 2.2 AA in both themes, checked by axe on every page; every map and chart has a table with the same figures
-
----
-
-## 🖼️ Screenshots
+## Screenshots
 
 | Dashboard - dark theme                                                                                                                                     | Dashboard - light theme                                                     |
 | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------- |
@@ -53,9 +49,7 @@ There is no backend and no tracking. Scheduled jobs fetch the sources once a mon
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | ![Car density for every NUTS 2 region of Europe on one map](docs/readme/europe-dark.webp) | ![The dashboard on a phone in the dark theme](docs/readme/mobile-home-dark.webp) ![The Poland map on a phone in the light theme](docs/readme/mobile-map-light.webp) |
 
----
-
-## 🎨 Design
+## Design
 
 Fleetscope is the registration office's paperwork laid over an atlas, because what it shows comes from a register and is read on maps.
 
@@ -66,9 +60,7 @@ Fleetscope is the registration office's paperwork laid over an atlas, because wh
 - **A civic palette and type.** Registry paper and slate ink, petrol teal for the reading, stamp red only for a fall, green for electric. Titles are Source Serif 4, as on an atlas sheet; everything else is Public Sans with tabular figures. Both are self-hosted subsets.
 - **Little motion.** The dial's needle sweeps once on load and sections fade in as they scroll into view; all of it stops for readers who prefer reduced motion.
 
----
-
-## 🛠️ Technology Stack
+## Technology Stack
 
 ### Frontend
 
@@ -93,9 +85,7 @@ Fleetscope is the registration office's paperwork laid over an atlas, because wh
 - **GitHub Pages**, deployed with `actions/deploy-pages` behind the quality gates
 - Custom domain **fleetscope.dawidolko.pl** (`static/CNAME`)
 
----
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -127,9 +117,7 @@ npm run serve      # serve build/ at http://localhost:4791
 
 No keys are needed: every source is public. The support links are in `src/lib/config.ts`; `PATRONITE_URL` is empty by default, and while it is empty no Patronite link is rendered.
 
----
-
-## 📡 Data Sources
+## Data Sources
 
 | Source                                                                                              | What it gives                                                                      | Access                                | Terms                                                         |
 | --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------- |
@@ -150,9 +138,7 @@ npm run test:data          # shape check of the snapshots
 
 The [Fetch data](.github/workflows/fetch-data.yml) workflow runs on the 3rd of every month, commits changed snapshots and starts a deploy.
 
----
-
-## ♿ Accessibility
+## Accessibility
 
 The site targets WCAG 2.2 Level AA in both themes.
 
@@ -164,9 +150,7 @@ The site targets WCAG 2.2 Level AA in both themes.
 
 `tests/a11y.spec.mjs` runs axe against every page in both languages and both themes. Automated testing catches only part of the problems; the [accessibility statement](https://fleetscope.dawidolko.pl/accessibility/) lists the known limits.
 
----
-
-## 🧪 Testing
+## Testing
 
 ```bash
 npm run verify        # secrets, typecheck, lint, formatting, unit and data tests, build
@@ -186,9 +170,7 @@ npm run test:browser  # theme, interaction, layout and axe suites (needs npm run
 | `tests/layout.spec.mjs`             | No sideways scroll or off-screen element at six widths, menu keys, back to top, CSP   |
 | `tests/a11y.spec.mjs`               | axe on every page, both themes and phone width                                        |
 
----
-
-## 📁 Project Structure
+## Project Structure
 
 ```
 Fleetscope-Platform-SvelteKit/
@@ -208,26 +190,20 @@ Fleetscope-Platform-SvelteKit/
 └── tests/                 Unit, data and browser suites
 ```
 
----
-
-## 🚢 Deployment
+## Deployment
 
 Pushing to `main` runs [`deploy.yml`](.github/workflows/deploy.yml): verify (secrets, typecheck, lint, formatting, unit and data tests) → build and browser tests (theme, interaction, axe) → deploy to GitHub Pages. A build that fails any gate never reaches the live site. The Pages source is "GitHub Actions" and the custom domain is fleetscope.dawidolko.pl.
 
----
-
-## 💖 Support
+## Support
 
 Fleetscope is free, has no ads and no tracking. If it answered a question for you, you can support further work through [GitHub Sponsors](https://github.com/sponsors/dawidolko) or [Buy Coffee](https://buycoffee.to/dawidolko). Both links are in the footer of every page and on the [support page](https://fleetscope.dawidolko.pl/support/).
 
-## 📄 License
+## License
 
-The code is open source under the [MIT License](LICENSE). The data belongs to its sources and is used under their terms listed above.
+[MIT](LICENSE) © [Dawid Olko](https://dawidolko.pl). The data belongs to its sources and is used under their terms listed above.
 
----
+## Author
 
-## 👨‍💻 Author
+**Dawid Olko**, Fullstack / AI Developer
 
-**Dawid Olko** · Fullstack / AI Developer
-
-[Website](https://dawidolko.pl) · [GitHub](https://github.com/dawidolko)
+[Website](https://dawidolko.pl) · [Portfolio](https://olkodawid.dawidolko.pl) · [CV](https://cv.dawidolko.pl) · [LinkedIn](https://www.linkedin.com/in/dawidolko/) · [GitHub](https://github.com/dawidolko)
