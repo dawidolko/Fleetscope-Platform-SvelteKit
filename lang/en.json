@@ -34,7 +34,7 @@
   "source.stale": "Data may be out of date: the last refresh is more than three months old.",
   "home.stamp": "CEPiK data up to {month}, fetched {date}.",
   "source.more": "How these figures are made",
-  "seo.ogAlt": "Fleetscope: a folded map and a registration card with its field codes on a grid, with the words what the roads really drive",
+  "seo.ogAlt": "The home page of Fleetscope in Polish: what really drives on Polish roads, beside a gauge with the share of plug-in cars",
   "api.title": "The CEPiK API is not responding",
   "api.lastAttempt": "The last scheduled attempt, on {date}, got no answer from api.cepik.gov.pl. The job tries again every month.",
   "api.never": "The job has not reached api.cepik.gov.pl yet.",

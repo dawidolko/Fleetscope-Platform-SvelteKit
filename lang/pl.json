@@ -34,7 +34,7 @@
   "source.stale": "Dane mogą być nieaktualne: ostatnie odświeżenie było ponad trzy miesiące temu.",
   "home.stamp": "Najnowsze dane CEPiK za {month}, pobrane {date}.",
   "source.more": "Skąd są te liczby",
-  "seo.ogAlt": "Fleetscope: złożona mapa i karta rejestracyjna z kodami pól na tle siatki z napisem co naprawdę jeździ po polskich drogach",
+  "seo.ogAlt": "Strona główna Fleetscope: co naprawdę jeździ po polskich drogach, obok zegar z udziałem aut na wtyczkę",
   "api.title": "API CEPiK nie odpowiada",
   "api.lastAttempt": "Ostatnia zaplanowana próba, {date}, nie dostała odpowiedzi od api.cepik.gov.pl. Zadanie ponawia próbę co miesiąc.",
   "api.never": "Zadanie jeszcze nie połączyło się z api.cepik.gov.pl.",
