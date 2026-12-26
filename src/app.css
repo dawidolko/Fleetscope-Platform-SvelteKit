@@ -11,6 +11,8 @@
  * typeface) sets everything else, numbers in tabular figures. Text pairs meet
  * WCAG 2.2 AA in both themes: ink above 12:1, muted ink above 6:1, accent ink
  * above 6:1, control borders above 3:1.
+ * @media (max-width: 34rem): On a phone the notice is two rows: the words with the close button, then the
+ * action over the full width.
  */
 :root {
   --font-display: 'Source Serif 4', Georgia, 'Times New Roman', serif;
@@ -615,7 +617,6 @@ html {
   color: var(--on-accent);
 }
 
-/* On a phone the notice is two rows: the words with the close button, then the action over the full width. */
 @media (max-width: 34rem) {
   .pwa-toast {
     display: grid;
