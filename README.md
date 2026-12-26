@@ -12,7 +12,7 @@ There is no backend and no tracking. Scheduled jobs fetch the sources once a mon
 
 [![Deploy](https://github.com/dawidolko/Fleetscope-Platform-SvelteKit/actions/workflows/deploy.yml/badge.svg)](https://github.com/dawidolko/Fleetscope-Platform-SvelteKit/actions/workflows/deploy.yml)
 [![Fetch data](https://github.com/dawidolko/Fleetscope-Platform-SvelteKit/actions/workflows/fetch-data.yml/badge.svg)](https://github.com/dawidolko/Fleetscope-Platform-SvelteKit/actions/workflows/fetch-data.yml)
-![Version](https://img.shields.io/badge/version-0.9.0-blue)
+![Version](https://img.shields.io/github/v/release/dawidolko/Fleetscope-Platform-SvelteKit?label=version&color=blue)
 ![SvelteKit](https://img.shields.io/badge/SvelteKit-2-FF3E00?logo=svelte&logoColor=white)
 ![Svelte](https://img.shields.io/badge/Svelte-5-FF3E00?logo=svelte&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
