@@ -2,8 +2,8 @@
   The Poland map: voivodeships coloured by one of four measures (first
   registrations in the latest month, per 1,000 inhabitants over twelve
   months, the change against the twelve months before, and cars per 1,000
-  inhabitants), a panel for the selected voivodeship, its counties when the
-  CEPiK API snapshot has them, and the full table. The measure and the
+  inhabitants), a panel for the selected voivodeship, the county map when the
+  CEPiK API snapshot has the figures, and the full table. The measure and the
   voivodeship live in the address.
 -->
 <script lang="ts">
@@ -11,14 +11,7 @@
   import { onMount } from 'svelte';
   import type { mapData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
-  import {
-    formatChange,
-    formatDate,
-    formatMonth,
-    formatNumber,
-    formatPercent,
-    monthName,
-  } from '$lib/format';
+  import { formatChange, formatDate, formatMonth, formatNumber, monthName } from '$lib/format';
   import { classify } from '$lib/classify';
   import { readInt, readParams, writeParams } from '$lib/url-state';
   import { axisStyle, tooltipStyle, GRID, type ChartColors } from '$lib/chart';
@@ -26,12 +19,12 @@
   import MapView from '$lib/components/MapView.svelte';
   import Legend from '$lib/components/Legend.svelte';
   import Chart from '$lib/components/Chart.svelte';
+  import CountySection from '$lib/components/CountySection.svelte';
   import Change from '$lib/components/Change.svelte';
   import ShareLink from '$lib/components/ShareLink.svelte';
   import SourceNote from '$lib/components/SourceNote.svelte';
   import PageLayout from '$lib/components/PageLayout.svelte';
   import Pagination from '$lib/components/Pagination.svelte';
-  import ApiNotice from '$lib/components/ApiNotice.svelte';
   import Carousel from '$lib/components/Carousel.svelte';
 
   let { data }: { data: ReturnType<typeof mapData> } = $props();
@@ -44,8 +37,6 @@
   let region = $state('14');
   let page = $state(1);
   let size = $state(10);
-  let cpage = $state(1);
-  let csize = $state(10);
   let ready = false;
 
   onMount(() => {
@@ -56,8 +47,6 @@
     if (r && data.voivodeships.some((v) => v.code === r)) region = r;
     page = readInt(params, 'page', 1);
     size = readInt(params, 'size', 10, [10, 25, 50]);
-    cpage = readInt(params, 'cpage', 1);
-    csize = readInt(params, 'csize', 10, [10, 25, 50]);
     ready = true;
   });
 
@@ -67,8 +56,6 @@
       region,
       page: String(page),
       size: String(size),
-      cpage: String(cpage),
-      csize: String(csize),
     };
     if (ready) {
       writeParams(values, {
@@ -76,8 +63,6 @@
         region: '14',
         page: '1',
         size: '10',
-        cpage: '1',
-        csize: '10',
       });
     }
   });
@@ -115,7 +100,6 @@
   const current = $derived(
     data.voivodeships.find((v) => v.code === region) ?? data.voivodeships[0],
   );
-  const counties = $derived(data.counties.filter((c) => c.voivodeship === region));
   const names = $derived(Object.fromEntries(data.voivodeships.map((v) => [v.code, v.name])));
   const metricNote = $derived(
     metric === 'cars'
@@ -314,49 +298,13 @@
     </Carousel>
   </section>
 
-  <section class="counties" aria-labelledby="counties-title">
-    <h2 id="counties-title">{t('map.countiesTitle', { name: current.name })}</h2>
-    {#if counties.length}
-      <p>{t('map.countiesText', { month: formatMonth(i18n.locale, data.countiesMonth) })}</p>
-      <div class="table-scroll" use:scrollRegion={t('common.tableRegion')}>
-        <table class="data">
-          <thead>
-            <tr>
-              <th scope="col">{t('map.county')}</th>
-              <th scope="col" class="n">{t('map.countyCars')}</th>
-              <th scope="col">{t('map.countyMakes')}</th>
-              <th scope="col" class="n">{t('map.countyElectric')}</th>
-              <th scope="col" class="n">{t('map.countyYear')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {#each counties.slice((cpage - 1) * csize, cpage * csize) as c (c.county)}
-              <tr>
-                <th scope="row">{c.county}</th>
-                <td class="n">{formatNumber(i18n.locale, c.total)}</td>
-                <td>
-                  {c.makes
-                    .slice(0, 3)
-                    .map(([make]) => make)
-                    .join(', ')}
-                </td>
-                <td class="n">{formatPercent(i18n.locale, (c.fuel.electric ?? 0) / c.total)}</td>
-                <td class="n">{formatNumber(i18n.locale, c.meanYear, 1)}</td>
-              </tr>
-            {/each}
-          </tbody>
-        </table>
-      </div>
-      <Pagination
-        total={counties.length}
-        bind:page={cpage}
-        bind:size={csize}
-        label={t('pager.label')}
-      />
-    {:else}
-      <ApiNotice status={data.stamps.api} what={t('map.countiesPending')} />
-    {/if}
-  </section>
+  <CountySection
+    counties={data.counties}
+    month={data.countiesMonth}
+    bind:region
+    regions={data.voivodeships}
+    status={data.stamps.api}
+  />
 
   <section class="all" aria-labelledby="table-title">
     <h2 id="table-title">{t('map.tableTitle')}</h2>
@@ -408,6 +356,15 @@
         period: current.carsYear ?? '–',
         fetchedAt: data.stamps.eurostat.fetchedAt,
       },
+      ...(data.countiesMonth && data.stamps.api.lastSuccess
+        ? [
+            {
+              name: t('src.apiTitle'),
+              period: formatMonth(i18n.locale, data.countiesMonth),
+              fetchedAt: data.stamps.api.lastSuccess,
+            },
+          ]
+        : []),
     ]}
   />
 </PageLayout>
@@ -537,7 +494,6 @@
     color: var(--accent-ink);
   }
 
-  .counties,
   .all {
     margin-top: 3rem;
   }

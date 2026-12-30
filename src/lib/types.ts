@@ -53,6 +53,12 @@ export interface CountySummary {
   meanYear: number | null;
 }
 
+export interface County extends CountySummary {
+  code: string;
+  name: string;
+  joined: boolean;
+}
+
 export interface ModelCount {
   make: string;
   model: string;

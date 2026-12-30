@@ -27,10 +27,11 @@ There is no backend and no tracking. Scheduled jobs fetch the sources once a mon
 
 - **Dashboard**: A speedometer dial for the share of new cars in Poland that plug in, against the EU average, an odometer of the whole Polish car fleet, the latest month of first registrations against a year earlier, car density against the EU, and two years of registrations month by month
 - **Poland map**: Every voivodeship coloured by first registrations in the latest month, per 1,000 inhabitants over twelve months, the change against the twelve months before, or cars per 1,000 inhabitants; a panel with the last 24 months and a full table
+- **County map**: Every county by cars registered in the month, by the electric or the imported share or by the average production year; a panel with its place in the country, types of drive and leading makes, and a table per voivodeship
 - **Registrations**: Every month since January 2014, for 17 vehicle types and 16 voivodeships, with the last four years side by side
-- **The electric curve**: Battery electric, plug-in hybrid and non-plug hybrid cars for any EU or EFTA country: new registrations, their share of new cars and of the whole fleet, and a country ranking
+- **The electric curve**: Battery electric, plug-in hybrid and non-plug hybrid cars for any EU or EFTA country: new registrations, their share of new cars and of the whole fleet, a country ranking, and the electric share in every Polish voivodeship
 - **Europe side by side**: Car density, the battery electric and diesel shares of the fleet, cars over 20 years old and the battery electric share of new cars for 31 countries, and car density for every NUTS 2 region, with any two countries' regions next to each other
-- **Cars like mine**: Make, model and production year counted by voivodeship from the CEPiK API (fills in once the API answers, see [Data sources](#data-sources))
+- **Cars like mine**: Make, model and production year counted by voivodeship from the CEPiK API
 - **Shareable views**: Every filter lives in the address, a button copies the link, and `?embed=1` hides the header and footer for an iframe
 - **Bilingual**: Polish at `/`, English at `/en/`, with `hreflang`, `lang` and canonical addresses; every visible string is in `lang/pl.json` and `lang/en.json`
 - **Accessible**: WCAG 2.2 AA in both themes, checked by axe on every page; every map and chart has a table with the same figures
@@ -44,6 +45,10 @@ There is no backend and no tracking. Scheduled jobs fetch the sources once a mon
 | Poland map                                                                                                                          | The electric curve                                                                                                 |
 | ----------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------ |
 | ![The voivodeship map coloured by first registrations per 1,000 inhabitants, with the Mazowieckie panel](docs/readme/map-dark.webp) | ![The electric curve for Poland with the dial, the readouts and the yearly chart](docs/readme/electric-light.webp) |
+
+| Counties                                                                                                            |
+| ------------------------------------------------------------------------------------------------------------------- |
+| ![The county map coloured by the share of electric cars, with the panel of Kraków](docs/readme/counties-light.webp) |
 
 | Europe by region                                                                          | Phone                                                                                                                                                               |
 | ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -119,14 +124,15 @@ No keys are needed: every source is public. The support links are in `src/lib/co
 
 ## Data Sources
 
-| Source                                                                                              | What it gives                                                                      | Access                                | Terms                                                         |
-| --------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------- |
-| CEPiK statistics on [dane.gov.pl](https://dane.gov.pl/pl/dataset/487) (Ministry of Digital Affairs) | First registrations per month since 2014, by voivodeship and by vehicle type       | Public, no key                        | CC BY 4.0, attribution required                               |
-| [CEPiK API](https://api.cepik.gov.pl/doc) (Ministry of Digital Affairs)                             | Anonymised single-vehicle records: make, model, year, fuel, county                 | Public, no key, 100 requests a minute | Open government data, attribution required                    |
-| [Eurostat](https://ec.europa.eu/eurostat)                                                           | Car density, fleet and new cars by fuel, fleet by age, NUTS 2 fleet and population | Public, no key                        | Free reuse with attribution (Commission Decision 2011/833/EU) |
-| Eurostat GISCO, NUTS 2024                                                                           | Map outlines                                                                       | Public download                       | © EuroGeographics for the administrative boundaries           |
+| Source                                                                                                 | What it gives                                                                      | Access                                | Terms                                                         |
+| ------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------- | ------------------------------------- | ------------------------------------------------------------- |
+| CEPiK statistics on [dane.gov.pl](https://dane.gov.pl/pl/dataset/487) (Ministry of Digital Affairs)    | First registrations per month since 2014, by voivodeship and by vehicle type       | Public, no key                        | CC BY 4.0, attribution required                               |
+| [CEPiK API](https://api.cepik.gov.pl/doc) (Ministry of Digital Affairs)                                | Anonymised single-vehicle records: make, model, year, fuel, county                 | Public, no key, 100 requests a minute | Open government data, attribution required                    |
+| [Eurostat](https://ec.europa.eu/eurostat)                                                              | Car density, fleet and new cars by fuel, fleet by age, NUTS 2 fleet and population | Public, no key                        | Free reuse with attribution (Commission Decision 2011/833/EU) |
+| Eurostat GISCO, NUTS 2024                                                                              | Map outlines                                                                       | Public download                       | © EuroGeographics for the administrative boundaries           |
+| [GUGiK, State Register of Borders](https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/) | County outlines                                                                    | Public download, no key               | Source named as GUGiK, Państwowy Rejestr Granic               |
 
-**State on 2026-12-01:** the CEPiK statistics and Eurostat are connected; the first snapshot runs to October 2026. The CEPiK API answered every request with `504` (`API-ERR-100001`), so the county table, the monthly electric curve per voivodeship and the cars like mine view show a "not responding" notice with the date of the last attempt. The monthly job tries again and fills them in on its first successful run. Details in [.docs/data-sources.md](.docs/data-sources.md).
+**State on 2026-12-30:** every source is connected. The monthly statistics run to October 2026 and the CEPiK API has delivered November 2026, which fills the county map, the electric share per voivodeship and the cars like mine view. When the API does not answer, the job keeps the previous figures and those views name the date of the last attempt. Details in [.docs/data-sources.md](.docs/data-sources.md).
 
 ### How to refresh
 

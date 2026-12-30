@@ -8,6 +8,9 @@
 
 ## Next
 
-- **CEPiK API data.** The job runs every month. On the first successful run the county table, the monthly electric curve per voivodeship and the cars like mine view fill in; check the record fields against `scripts/fetch/lib/cepik-records.mjs` then.
-- **County outlines.** Once county figures exist, add powiat outlines (GUGiK PRG, open data) to draw the county map next to the table.
-- **v1.0.0.** Release once the CEPiK API has delivered at least one month.
+- **Months side by side.** The CEPiK API job runs every month. Once it has delivered several months, show how a county changes over time.
+
+## Done after v1.0.0
+
+- **CEPiK API data.** The scheduled run of 2026-12-04 delivered November 2026: county figures and the cars like mine view.
+- **County map.** Outlines from GUGiK PRG, coloured by four measures, with a panel and a table.

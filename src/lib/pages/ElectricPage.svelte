@@ -2,15 +2,16 @@
   The electric curve. For a chosen country (Poland by default) it reads from
   Eurostat the new battery electric and plug-in hybrid cars year by year,
   their share of all new cars and of the whole fleet, and ranks the EU and
-  EFTA countries by the latest battery electric share. The month-by-month
-  curve per Polish region waits for the CEPiK API snapshot.
+  EFTA countries by the latest battery electric share. The Polish regions come
+  from the latest month of the CEPiK API snapshot.
 -->
 <script lang="ts">
   import { scrollRegion } from '$lib/scroll-region';
   import { onMount } from 'svelte';
   import type { electricData } from '$lib/server/data';
   import { useI18n } from '$lib/context';
-  import { countryName, formatDate, formatNumber, formatPercent } from '$lib/format';
+  import { countryName, formatDate, formatMonth, formatNumber, formatPercent } from '$lib/format';
+  import { pathFor } from '$lib/routes';
   import { readInt, readParams, writeParams } from '$lib/url-state';
   import { axisStyle, legendStyle, tooltipStyle, GRID, type ChartColors } from '$lib/chart';
   import Seo from '$lib/components/Seo.svelte';
@@ -439,7 +440,45 @@
 
   <section aria-labelledby="ev-monthly">
     <h2 id="ev-monthly">{t('ev.monthlyTitle')}</h2>
-    <ApiNotice status={data.stamps.api} what={t('ev.monthlyPending')} />
+    {#if data.regions.rows.length}
+      <p>
+        {t('ev.monthlyText', { month: formatMonth(i18n.locale, data.regions.month) })}
+        <a href={`${pathFor('map', i18n.locale)}?cmetric=electric#counties-title`}>
+          {t('ev.monthlyMap')}
+        </a>
+      </p>
+      <div class="table-scroll" use:scrollRegion={t('common.tableRegion')}>
+        <table class="data rank regions">
+          <thead>
+            <tr>
+              <th scope="col">{t('map.voivodeship')}</th>
+              <th scope="col" class="n">{t('ev.monthlyShare')}</th>
+              <th scope="col" class="n">{t('ev.monthlyElectric')}</th>
+              <th scope="col" class="n">{t('ev.monthlyCars')}</th>
+              <th scope="col"><span class="visually-hidden">{t('ev.bar')}</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            {#each data.regions.rows as row (row.code)}
+              <tr>
+                <th scope="row">{row.name}</th>
+                <td class="n">{formatPercent(i18n.locale, row.share)}</td>
+                <td class="n">{formatNumber(i18n.locale, row.electric)}</td>
+                <td class="n">{formatNumber(i18n.locale, row.total)}</td>
+                <td class="bar-cell" aria-hidden="true">
+                  <span
+                    class="bar"
+                    style={`width: ${(row.share / data.regions.rows[0].share) * 100}%`}
+                  ></span>
+                </td>
+              </tr>
+            {/each}
+          </tbody>
+        </table>
+      </div>
+    {:else}
+      <ApiNotice status={data.stamps.api} what={t('ev.monthlyPending')} />
+    {/if}
   </section>
 
   <SourceNote
@@ -449,6 +488,15 @@
         period: latest?.year ?? '–',
         fetchedAt: data.stamps.eurostat.fetchedAt,
       },
+      ...(data.regions.month && data.stamps.api.lastSuccess
+        ? [
+            {
+              name: t('src.apiTitle'),
+              period: formatMonth(i18n.locale, data.regions.month),
+              fetchedAt: data.stamps.api.lastSuccess,
+            },
+          ]
+        : []),
     ]}
   />
 </PageLayout>

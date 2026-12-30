@@ -40,6 +40,7 @@
     "fetch:eurostat": "node scripts/fetch/eurostat.mjs",
     "fetch:all": "npm run fetch:cepik-stats && npm run fetch:eurostat && npm run fetch:cepik-api",
     "geo:build": "node .tools/scripts/build-boundaries.mjs",
+    "geo:counties": "node .tools/scripts/build-counties.mjs",
     "brand:assets": "node .tools/scripts/generate-brand-assets.mjs",
     "screenshots": "node .tools/scripts/screenshots.mjs"
   },
