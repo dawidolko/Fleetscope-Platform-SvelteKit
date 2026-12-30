@@ -41,8 +41,8 @@ const errors = [];
     (await page.textContent('#panel-title')) === 'Pomorskie',
   );
   await page.locator('#map-view .map-frame').hover();
-  await page.waitForSelector('.maplibregl-canvas');
-  check('the map draws', (await page.locator('.maplibregl-canvas').count()) === 1);
+  await page.waitForSelector('#map-view .maplibregl-canvas');
+  check('the map draws', (await page.locator('#map-view .maplibregl-canvas').count()) === 1);
   await page.close();
 }
 
