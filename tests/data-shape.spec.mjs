@@ -2,12 +2,14 @@
  * Shape check of the committed data snapshots. It fails when a source changes
  * the shape of what it returns, before a broken snapshot reaches the site:
  * sixteen voivodeships with twelve months per year, passenger cars among the
- * vehicle types, Eurostat figures for Poland and the EU, and plausible ranges.
+ * vehicle types, Eurostat figures for Poland and the EU, plausible ranges, and
+ * an outline on the county map for the counties the records name.
  *
  *   npm run test:data
  */
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { countyKey } from '../scripts/fetch/lib/counties.mjs';
 
 const load = (name) => JSON.parse(readFileSync(new URL(`../data/${name}.json`, import.meta.url)));
 const stats = load('cepik-stats');
@@ -68,5 +70,16 @@ check(() => {
   assert.equal(typeof api.months, 'object');
   if (api.meta.status === 'ok') assert.ok(Object.keys(api.months).length > 0);
 }, 'cepik api status');
+check(() => {
+  const areas = new Set(
+    JSON.parse(
+      readFileSync(new URL('../static/geo/poland-counties.json', import.meta.url)),
+    ).features.map(({ properties }) => countyKey(properties.id.slice(0, 2), properties.name)),
+  );
+  for (const [month, { counties }] of Object.entries(api.months)) {
+    const placed = counties.filter((c) => areas.has(countyKey(c.voivodeship, c.county))).length;
+    assert.ok(placed / counties.length > 0.98, `${month}: ${placed} of ${counties.length}`);
+  }
+}, 'counties have an outline');
 
 console.log(`Data snapshots: ${checks} checks passed.`);

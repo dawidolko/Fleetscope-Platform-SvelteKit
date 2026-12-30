@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+The counties of Poland on a map.
+
+- The Poland map page shows all counties at once, coloured by the cars registered in the month, by the electric or the imported share or by the average production year. A county opens a panel with its place among all counties, its types of drive and its leading makes. It can be chosen on the map, in a list or in the table, and the link to the page keeps the choice.
+- The electric curve lists the share of electric cars in every voivodeship for the latest month of the CEPiK API. The page said the API was not responding although the November figures had arrived.
+- The table lists the counties of the chosen voivodeship from the highest figure down and writes their names as the official register does.
+- County outlines come from the State Register of Borders (GUGiK). The 45 counties around cities that have no records of their own in the CEPiK data are drawn as one area with their city, and the page says so.
+- An unknown make in the CEPiK records no longer appears as "?" among the leading makes of a county.
+
 ## 1.1.2 (2026-12-26)
 
 New pictures for shared links.

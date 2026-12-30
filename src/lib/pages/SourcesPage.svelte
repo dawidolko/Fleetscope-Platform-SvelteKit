@@ -144,6 +144,12 @@
       {t('src.geoNotice')}
       <span lang="en">© EuroGeographics for the administrative boundaries.</span>
     </p>
+    <p>
+      {t('src.geoCounties')}
+      <a href="https://www.geoportal.gov.pl/pl/dane/panstwowy-rejestr-granic-prg/">
+        geoportal.gov.pl
+      </a>
+    </p>
   </section>
 
   <section class="source bezel" aria-labelledby="src-credits">

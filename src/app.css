@@ -449,6 +449,7 @@ table.data tr[aria-current='true'] th {
 }
 
 .table-scroll {
+  position: relative;
   overflow-x: auto;
   max-width: 100%;
 }

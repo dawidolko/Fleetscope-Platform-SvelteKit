@@ -23,7 +23,7 @@ ec.europa.eu/eurostat ──────────┘        (monthly, GitHub 
 2. `scripts/fetch/eurostat.mjs` reads six Eurostat datasets in JSON-stat (`scripts/fetch/lib/jsonstat.mjs`) and writes `data/eurostat.json`.
 3. `scripts/fetch/cepik-api.mjs` pages through the single-vehicle records of the last full month from api.cepik.gov.pl, keeps only counts (`scripts/fetch/lib/cepik-records.mjs`) and writes `data/cepik-api.json`. When the API does not answer, it records the attempt and keeps the previous figures.
 4. `src/lib/server/data.ts` cuts each page's slice from the snapshots; the `+page.server.ts` of every route returns it, so a page only carries what it shows.
-5. `.tools/scripts/build-boundaries.mjs` (run by hand) builds the outlines in `static/geo/` from Eurostat GISCO NUTS 2024 with mapshaper.
+5. `.tools/scripts/build-boundaries.mjs` (run by hand) builds the outlines in `static/geo/` from Eurostat GISCO NUTS 2024 with mapshaper. `.tools/scripts/build-counties.mjs` (also by hand) builds `poland-counties.json` from the GUGiK State Register of Borders.
 
 ## Pages
 
@@ -34,7 +34,7 @@ One Svelte component per page in `src/lib/pages/`, shared by the Polish route (`
 | Dashboard              | `/`                            | `/en/`                               | CEPiK statistics, Eurostat                               |
 | Poland map             | `/map/`                        | `/en/map/`                           | CEPiK statistics, Eurostat regions, CEPiK API (counties) |
 | Registrations          | `/registrations/`              | `/en/registrations/`                 | CEPiK statistics                                         |
-| Electric curve         | `/electric/`                   | `/en/electric/`                      | Eurostat, CEPiK API (monthly per region)                 |
+| Electric curve         | `/electric/`                   | `/en/electric/`                      | Eurostat, CEPiK API (share per voivodeship)              |
 | Europe                 | `/europe/`                     | `/en/europe/`                        | Eurostat                                                 |
 | Cars like mine         | `/my-car/`                     | `/en/my-car/`                        | CEPiK API                                                |
 | Sources                | `/sources/`                    | `/en/sources/`                       | snapshot metadata                                        |
@@ -44,7 +44,8 @@ One Svelte component per page in `src/lib/pages/`, shared by the Polish route (`
 
 - **Snapshots in git.** The site builds without network access and every figure has a commit that introduced it.
 - **CEPiK statistics from dane.gov.pl.** The register's monthly totals are published there as CSV under CC BY 4.0 and answer reliably; the CEPiK API is used only for what the totals do not have (county, make, model, fuel, year).
-- **Voivodeships, not counties, on the map.** The monthly statistics stop at voivodeship level. County figures come from the CEPiK API and are shown as a table; county outlines can be added when the API delivers data.
+- **Two maps of Poland.** The monthly statistics stop at voivodeship level and go back to 2014, so they have their own map. County figures come from the CEPiK API, one month so far, and have a second map (`CountySection`), whose outlines load only when it comes near the screen.
+- **335 areas for 380 counties.** The CEPiK records name 335 counties: 45 land counties around a city never appear. `scripts/fetch/lib/counties.mjs` lists the pairs and the outlines draw each as one area. The country total of November 2026 (112,891 cars) is in line with the monthly statistics of the year before (108,830), so the cars of the 45 counties are not missing from the data.
 - **Filters in the address.** Every filter is written to the query string with `replaceState` and read back after hydration, so any view can be linked or embedded (`?embed=1` hides the header and footer).
 - **Maps are a convenience.** Every map has a table with the same figures and a keyboard way to choose an area; the canvas is hidden from assistive technology.
 - **Installable, never stale.** `static/manifest.webmanifest` (Polish, starts at `/`) and `static/manifest-en.webmanifest` (English, starts at `/en/`) share one id and scope, and the page links the one of its language. `static/sw.js` fetches pages and data network-first with a cached copy for offline use, serves only `/_app/immutable/` cache-first and never touches other origins; `.tools/scripts/stamp-sw.mjs` writes the commit into its cache name after the build, so each deploy drops the old cache. `static/pwa.js` registers it, offers a reload when a new deploy is waiting, and drives the footer's install button (hidden when installed or unsupported, a Share hint on iOS).

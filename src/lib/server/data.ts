@@ -9,11 +9,14 @@
 import cepikStatsJson from '$data/cepik-stats.json';
 import eurostatJson from '$data/eurostat.json';
 import cepikApiJson from '$data/cepik-api.json';
+import countiesGeo from '../../../static/geo/poland-counties.json';
 import regionsGeo from '../../../static/geo/europe-regions.json';
+import { JOINED_COUNTIES, countyKey } from '../../../scripts/fetch/lib/counties.mjs';
 import type {
   ApiStatus,
   CepikApiSnapshot,
   CepikStatsSnapshot,
+  County,
   EurostatSnapshot,
   ModelCount,
   YearSeries,
@@ -167,6 +170,28 @@ function latestCommonYear(nuts: string[], field: 'cars' | 'population'): string 
   return common.sort().at(-1) ?? null;
 }
 
+const joinedCities = new Set(Object.values(JOINED_COUNTIES));
+const countyAreas = new Map(
+  (countiesGeo as { features: { properties: { id: string; name: string } }[] }).features.map(
+    ({ properties }) => [countyKey(properties.id.slice(0, 2), properties.name), properties],
+  ),
+);
+
+function countiesOf(month: string): County[] {
+  return cepikApi.months[month].counties
+    .map((county) => {
+      const area = countyAreas.get(countyKey(county.voivodeship, county.county));
+      return {
+        ...county,
+        makes: county.makes.filter(([make]) => make !== '?').slice(0, 5),
+        code: area?.id ?? countyKey(county.voivodeship, county.county),
+        name: area?.name ?? county.county,
+        joined: area !== undefined && joinedCities.has(area.id),
+      };
+    })
+    .sort((a, b) => a.name.localeCompare(b.name, 'pl'));
+}
+
 export function mapData() {
   const latest = stats.meta.latestMonth;
   const voivodeships = stats.voivodeships.map((v) => {
@@ -203,7 +228,7 @@ export function mapData() {
   return {
     latestMonth: latest,
     voivodeships,
-    counties: lastApiMonth ? cepikApi.months[lastApiMonth].counties : [],
+    counties: lastApiMonth ? countiesOf(lastApiMonth) : [],
     countiesMonth: lastApiMonth ?? null,
     stamps: sourceStamps(),
   };
@@ -239,6 +264,21 @@ export interface ElectricYear {
   fleetPhev: number | null;
 }
 
+function electricRegions() {
+  const month = apiStatus().months.at(-1) ?? null;
+  const counties = month ? cepikApi.months[month].counties : [];
+  const rows = stats.voivodeships
+    .map(({ code, name }) => {
+      const own = counties.filter((county) => county.voivodeship === code);
+      const total = own.reduce((sum, county) => sum + county.total, 0);
+      const electric = own.reduce((sum, county) => sum + (county.fuel.electric ?? 0), 0);
+      return { code, name, total, electric, share: total ? electric / total : null };
+    })
+    .filter((row): row is typeof row & { share: number } => row.share !== null)
+    .sort((a, b) => b.share - a.share);
+  return { month, rows };
+}
+
 export function electricData() {
   const countries = eurostat.countries
     .map((code) => {
@@ -264,7 +304,7 @@ export function electricData() {
       return { code, years: rows };
     })
     .filter((country) => country.years.some((row) => row.total !== null));
-  return { countries, stamps: sourceStamps() };
+  return { countries, regions: electricRegions(), stamps: sourceStamps() };
 }
 
 function shareOf(record: Record<string, number> | undefined, keys: string[]): number | null {

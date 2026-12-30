@@ -40,9 +40,51 @@ const errors = [];
     'the keyboard chooses a voivodeship from the table',
     (await page.textContent('#panel-title')) === 'Pomorskie',
   );
-  await page.locator('.map-frame').hover();
+  await page.locator('#map-view .map-frame').hover();
   await page.waitForSelector('.maplibregl-canvas');
   check('the map draws', (await page.locator('.maplibregl-canvas').count()) === 1);
+  await page.close();
+}
+
+{
+  const page = await browser.newPage();
+  page.on('pageerror', (error) => errors.push(error.message));
+  const requested = [];
+  page.on('request', (request) => requested.push(request.url()));
+  await page.goto(`${BASE}/en/map/?county=1261&cmetric=electric&csize=25`, {
+    waitUntil: 'networkidle',
+  });
+  check(
+    'a linked county restores the county, its voivodeship and the measure',
+    (await page.textContent('#county-title')) === 'Kraków' &&
+      (await page.textContent('#panel-title')) === 'Małopolskie' &&
+      (await page
+        .locator('.counties')
+        .getByRole('button', { name: 'Electric', exact: true })
+        .getAttribute('aria-pressed')) === 'true',
+  );
+  check(
+    'the county outlines wait until the map is near',
+    !requested.some((url) => url.includes('poland-counties.json')),
+  );
+  await page.locator('#county-view').scrollIntoViewIfNeeded();
+  await page.waitForSelector('#county-view .preview path');
+  const areas = await page.locator('#county-view .preview path').count();
+  check('the county map draws every area', areas === 335, String(areas));
+  await page.locator('.counties').getByRole('button', { name: 'Tatrzański', exact: true }).focus();
+  await page.keyboard.press('Enter');
+  check(
+    'the keyboard chooses a county from the table',
+    (await page.textContent('#county-title')) === 'Tatrzański' &&
+      page.url().includes('county=1217'),
+    page.url(),
+  );
+  await page.locator('.counties select').first().selectOption({ label: 'Gdynia' });
+  check(
+    'a county from another voivodeship moves the page to that one',
+    (await page.textContent('#panel-title')) === 'Pomorskie' && page.url().includes('region=22'),
+    page.url(),
+  );
   await page.close();
 }
 

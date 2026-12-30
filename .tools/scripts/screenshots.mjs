@@ -30,6 +30,14 @@ const SHOTS = [
     scrollTo: 'h1',
   },
   {
+    name: 'counties-light',
+    path: '/en/map/?county=1261&cmetric=electric',
+    width: 1440,
+    height: 900,
+    scheme: 'light',
+    scrollTo: '#counties-title',
+  },
+  {
     name: 'electric-light',
     path: '/en/electric/',
     width: 1440,

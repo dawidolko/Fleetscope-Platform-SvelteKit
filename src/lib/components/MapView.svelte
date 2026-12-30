@@ -2,8 +2,9 @@
   Choropleth map from a local GeoJSON outline file, with no base map and no
   tile server. A light SVG preview paints at once; MapLibre GL (zoom and pan)
   loads on the first pointer, touch or focus on the map, so the page stays
-  fast. Each area is coloured by its class; a click selects it. The map is a pointer convenience: every page that shows one also
-  has a table with the same figures and a keyboard way to select an area, so
+  fast. A lazy map fetches its outlines only when it comes near the screen.
+  Each area is coloured by its class; a click selects it. The map is a
+  pointer convenience: every page that shows one also has a table with the same figures and a keyboard way to select an area, so
   the canvas itself is hidden from assistive technology.
 -->
 <script lang="ts">
@@ -22,6 +23,8 @@
     format,
     label,
     height = 460,
+    attribution = '© EuroGeographics for the administrative boundaries',
+    lazy = false,
   }: {
     outline: string;
     values: Record<string, number | null>;
@@ -32,6 +35,8 @@
     format: (value: number | null) => string;
     label: string;
     height?: number;
+    attribution?: string;
+    lazy?: boolean;
   } = $props();
 
   const i18n = $derived(useI18n());
@@ -201,7 +206,7 @@
         instance.addControl(
           new maplibregl.AttributionControl({
             compact: true,
-            customAttribution: '© EuroGeographics for the administrative boundaries',
+            customAttribution: attribution,
           }),
         );
         instance.on('load', () => {
@@ -284,8 +289,22 @@
   onMount(() => {
     canFullscreen = document.fullscreenEnabled;
     document.addEventListener('fullscreenchange', onFullscreenChange);
-    loadPreview();
+    let near: IntersectionObserver | undefined;
+    if (lazy && frame) {
+      near = new IntersectionObserver(
+        (entries) => {
+          if (!entries.some((entry) => entry.isIntersecting)) return;
+          near?.disconnect();
+          loadPreview();
+        },
+        { rootMargin: '600px 0px' },
+      );
+      near.observe(frame);
+    } else {
+      loadPreview();
+    }
     return () => {
+      near?.disconnect();
       document.removeEventListener('fullscreenchange', onFullscreenChange);
       disposed = true;
       observer?.disconnect();
