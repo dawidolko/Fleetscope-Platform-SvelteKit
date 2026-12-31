@@ -120,7 +120,7 @@ npm run serve      # serve build/ at http://localhost:4791
 
 ### Configuration
 
-No keys are needed: every source is public. The support links are in `src/lib/config.ts`; `PATRONITE_URL` is empty by default, and while it is empty no Patronite link is rendered.
+No keys are needed: every source is public. The support links (GitHub Sponsors and Buy Coffee) are in `src/lib/config.ts`.
 
 ## Data Sources
 

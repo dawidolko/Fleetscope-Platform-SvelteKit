@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Support has two choices, GitHub Sponsors and Buy Coffee. The empty place kept for a Patronite link is gone, together with its texts.
+
 ## 1.2.0 (2026-12-31)
 
 The counties of Poland on a map.

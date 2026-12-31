@@ -1,8 +1,7 @@
 <!--
   Site footer: the data sources with their attribution, the secondary pages,
   the support choice (GitHub Sponsors or Buy Coffee), the author, the install
-  button and back to top. The Patronite link appears only once PATRONITE_URL
-  is set in $lib/config. The install button stays hidden until static/pwa.js
+  button and back to top. The install button stays hidden until static/pwa.js
   marks the page installable in <html data-pwa>. Below 1360 px the footer
   ends with room for the floating support and accessibility buttons, so they
   never cover its last row.
@@ -11,7 +10,7 @@
   import { page } from '$app/state';
   import { useI18n } from '$lib/context';
   import { PAGES, findPage, pathFor } from '$lib/routes';
-  import { AUTHOR_NAME, AUTHOR_URL, PATRONITE_URL, REPO_URL } from '$lib/config';
+  import { AUTHOR_NAME, AUTHOR_URL, REPO_URL } from '$lib/config';
   import SupportLinks from './SupportLinks.svelte';
 
   const i18n = $derived(useI18n());
@@ -50,9 +49,6 @@
     <section aria-labelledby="footer-support">
       <h2 id="footer-support">{i18n.t('footer.support')}</h2>
       <SupportLinks />
-      {#if PATRONITE_URL}
-        <p><a href={PATRONITE_URL} rel="noopener noreferrer">Patronite</a></p>
-      {/if}
     </section>
   </div>
   <div class="wrap base">

@@ -1,12 +1,12 @@
 <!--
   Support: how to help keep Fleetscope free, without ads and without
   tracking. A photo header with the plain facts (no ads, no trackers, free,
-  open code), what support pays for, then the ways to give: GitHub Sponsors
-  and Buy Coffee always, Patronite only once PATRONITE_URL is set, and reporting a problem.
+  open code), what support pays for, then the ways to help: GitHub Sponsors,
+  Buy Coffee and reporting a problem.
 -->
 <script lang="ts">
   import { useI18n } from '$lib/context';
-  import { COFFEE_URL, PATRONITE_URL, REPO_URL, SPONSORS_URL } from '$lib/config';
+  import { COFFEE_URL, REPO_URL, SPONSORS_URL } from '$lib/config';
   import Seo from '$lib/components/Seo.svelte';
   import PageHero from '$lib/components/PageHero.svelte';
   import NextSteps from '$lib/components/NextSteps.svelte';
@@ -63,15 +63,6 @@
         <p>{t('sup.coffee')}</p>
         <a class="button" href={COFFEE_URL} rel="noopener noreferrer">{t('sup.coffeeCta')}</a>
       </li>
-      {#if PATRONITE_URL}
-        <li class="way">
-          <h3>Patronite</h3>
-          <p>{t('sup.patronite')}</p>
-          <a class="button" href={PATRONITE_URL} rel="noopener noreferrer">
-            {t('sup.patroniteCta')}
-          </a>
-        </li>
-      {/if}
       <li class="way">
         <h3>{t('sup.codeTitle')}</h3>
         <p>{t('sup.code')}</p>
